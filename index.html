@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP With C# · Interactive course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap">
+<style>
+:root{--ur:#00628B;--ur-lt:#00A1DE;--ink:#14191D;--ink2:#30383E;--muted:#5E666E;--paper:#F7F4EC;--surface:#FBF9F4;--linen:#EFECE2;--panel:#EEF3F5;--rule:#D8D2C5;--line:#D8D2C5;--ok:#1B7F3B;--warn:#9A4B0C;--sans:"Century Gothic","Didact Gothic","Questrial",Futura,"Trebuchet MS",sans-serif;--serif:"Newsreader",Georgia,"Times New Roman",serif;--mono:"JetBrains Mono",Consolas,Menlo,monospace;--ur:#00628B;--ur-lt:#00A1DE;--ok:#1B7F3B;--bad:#B3261E;--gold:#E5BE01}
+*{box-sizing:border-box}
+body{margin:0;font:16.5px/1.55 var(--sans);color:var(--ink2);background:var(--paper);-webkit-font-smoothing:antialiased}
+/* Editorial hardcover title header — centered measure, hairline rules, zero plastic stripes */
+header{background:#11161A;color:#F5F2EA;padding:48px 6vw 38px;border-bottom:1px solid #26313A}
+.h-inner{max-width:1120px;margin:0 auto}
+header .eyebrow{font-family:var(--mono);color:#8BA6B5;letter-spacing:.2em;font-size:11.5px;font-weight:600;text-transform:uppercase;margin:0 0 14px;display:flex;align-items:center;gap:12px}
+header .eyebrow::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.14)}
+header h1{font-family:var(--serif);font-size:clamp(32px,4.6vw,50px);font-weight:600;margin:0 0 14px;line-height:1.06;letter-spacing:-.018em;color:#FAF8F2}
+header p{margin:0;color:#C4CDD4;max-width:60ch;font-size:17px;line-height:1.55}
+header .who{margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:#8BA6B5}
+main{padding:32px 6vw 72px;max-width:calc(1120px + 12vw);margin:0 auto}
+h2{font-family:var(--serif);color:var(--ink);font-size:29px;font-weight:600;margin:46px 0 14px;letter-spacing:-.015em;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+/* Top colophon & index search strip — sharp architectural hairlines, no rounded SaaS cards */
+.dash{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;margin-top:0}
+@media(max-width:820px){.dash{grid-template-columns:1fr}}
+.box{background:var(--surface);border:1px solid var(--rule);border-radius:2px;padding:18px 20px}
+.box h3{font-family:var(--mono);margin:0 0 10px;color:var(--muted);font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.resume-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:15.5px;color:var(--ink2)}
+.cta{display:inline-block;background:var(--ink);color:#FAF8F2;text-decoration:none;font-weight:700;padding:8px 16px;border-radius:2px;font-size:14.5px;letter-spacing:.02em;transition:background .16s ease}
+.cta:hover{background:var(--ur)}
+.stat-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:13.5px;color:var(--muted)}
+.stat-row b{color:var(--ink)}
+.bar{height:3px;background:#DFD9CC;border-radius:0;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--ur);width:0;transition:width .3s}
+.bar.ok i{background:var(--ok)}
+.review-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{display:inline-block;padding:2px 8px;border-radius:2px;font-family:var(--mono);font-size:11.5px;font-weight:600;text-decoration:none;background:var(--paper);border:1px solid var(--rule);color:var(--ur)}
+.chip.ok{background:#E8F4EC;border-color:#A7D7B8;color:var(--ok)}
+.chip.warn{background:#FEF3C7;border-color:#E5B75C;color:var(--warn)}
+/* Search */
+.search-wrap{position:relative}
+#search-input{width:100%;padding:9px 12px;font:15.5px var(--sans);border:1px solid var(--rule);border-radius:2px;background:#fff;color:var(--ink);transition:border-color .15s}
+#search-input:focus{outline:none;border-color:var(--ink)}
+#search-results{margin-top:10px;display:grid;gap:6px}
+.sr{display:block;padding:8px 12px;border-radius:2px;background:#fff;border:1px solid var(--rule);text-decoration:none;color:var(--ink2);font-size:14.5px}
+.sr:hover{border-color:var(--ink);background:var(--linen)}
+.sr b{color:var(--ur)}
+.sr small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+/* Printed Book Table of Contents Ledger (replaces generic SaaS cards) */
+.toc-kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:-8px 0 14px}
+.grid{display:grid;grid-template-columns:1fr;gap:0;border-top:2px solid var(--ink);border-bottom:1.5px solid var(--ink);background:var(--surface)}
+.card{display:grid;grid-template-columns:86px minmax(0,1fr) auto 26px;grid-template-rows:auto auto;column-gap:22px;row-gap:5px;align-items:baseline;padding:19px 18px;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:transparent;color:var(--ink);text-decoration:none;transition:background .15s ease}
+.card:last-child{border-bottom:0}
+.card-top{display:contents}
+.card .code{grid-column:1;grid-row:1 / 3;align-self:center;font-family:var(--serif);font-size:31px;font-weight:600;color:var(--ink);line-height:1;letter-spacing:-.02em;transition:color .15s ease}
+.card .code::before{content:"CH.";display:block;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.18em;color:var(--muted);margin-bottom:3px}
+.card b{grid-column:2;grid-row:1;font-family:var(--serif);font-size:21.5px;font-weight:600;line-height:1.22;color:var(--ink);letter-spacing:-.01em;transition:color .15s ease}
+.card .card-prog{grid-column:2;grid-row:2;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted);margin:0}
+.card .card-prog .bar{width:84px;height:2px;margin:0;flex:none;background:#DED8CA}
+.card .meta-pill{grid-column:3;grid-row:1;justify-self:end;font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:400;white-space:nowrap}
+.card .card-q{grid-column:3;grid-row:2;justify-self:end;display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.card::after{content:"→";grid-column:4;grid-row:1 / 3;align-self:center;justify-self:end;font-family:var(--serif);font-size:20px;color:var(--muted);transition:transform .16s ease,color .16s ease}
+a.card:hover{background:var(--linen)}
+a.card:hover .code,a.card:hover b{color:var(--ur)}
+a.card:hover::after{color:var(--ur);transform:translateX(4px)}
+a.card:focus-visible{outline:2px solid var(--ur);outline-offset:-2px}
+.qtag{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.03em;padding:1px 6px;border-radius:2px;background:transparent;color:var(--muted);border:1px solid var(--rule)}
+.qtag.ok{background:#E8F4EC;color:var(--ok);border-color:#A7D7B8}
+.qtag.warn{background:#FEF3C7;color:var(--warn);border-color:#E5B75C}
+.card.off{background:#F1EEE6;color:#7A8084}.card.off .code{color:#8E949A}.card.off::after{content:""}
+@media(max-width:700px){
+  .card{grid-template-columns:58px minmax(0,1fr) 20px;grid-template-rows:auto auto auto;column-gap:12px;row-gap:6px;padding:16px 12px}
+  .card .code{grid-row:1 / 4;font-size:24px}
+  .card b{grid-column:2;grid-row:1;font-size:18.5px}
+  .card .meta-pill{grid-column:2;grid-row:2;justify-self:start;white-space:normal;font-size:11.5px}
+  .card .card-prog{grid-column:2;grid-row:3;flex-wrap:wrap;gap:6px 10px}
+  .card .card-q{grid-column:2;grid-row:4;justify-self:start}
+  .card::after{grid-column:3;grid-row:1 / 4;font-size:17px}
+}
+ul{padding-left:20px}li{margin:5px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--surface);border:1px solid var(--rule)}
+th{background:#182026;color:#F5F2EA;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-align:left;padding:10px 12px;font-weight:600}
+td{border-bottom:1px solid var(--rule);padding:9px 12px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--linen);padding:1px 5px;border-radius:2px;color:var(--ink)}
+.wrap{overflow-x:auto}
+footer{padding:24px 6vw;color:var(--muted);font-family:var(--mono);font-size:12.5px;border-top:1px solid var(--rule)}
+.f-inner{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.reset-btn{background:none;border:0;color:var(--ink);cursor:pointer;font:inherit;text-decoration:underline;padding:0}
+.reset-btn:hover{color:var(--ur)}
+/* Knowledge checklist */
+.ck-sub{margin:-4px 0 14px;color:var(--muted);font-size:15.5px}
+.ck-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.ck-filters,.ck-actions{display:flex;flex-wrap:wrap;gap:6px}
+.ck-fbtn,.ck-abtn{font:13px var(--mono);font-weight:600;padding:5px 11px;border-radius:2px;border:1px solid var(--rule);background:var(--surface);color:var(--ink2);cursor:pointer}
+.ck-fbtn:hover,.ck-abtn:hover{border-color:var(--ink);color:var(--ink)}
+.ck-fbtn.on{background:var(--ink);border-color:var(--ink);color:#FAF8F2}
+.ck-list-wrap{display:grid;gap:0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);background:var(--surface)}
+.ck-group{border:0;border-bottom:1px solid var(--rule);border-radius:0;background:transparent;overflow:hidden}
+.ck-group:last-child{border-bottom:0}
+.ck-group summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;background:transparent;cursor:pointer;font-weight:700;color:var(--ink);transition:background .15s}
+.ck-group summary:hover{background:var(--linen)}
+.ck-group summary::-webkit-details-marker{display:none}
+.ck-group summary::before{content:"▸";color:var(--muted);font-size:13px;width:12px;flex:none;transition:transform .15s}
+.ck-group[open] summary::before{transform:rotate(90deg);color:var(--ur)}
+.ck-gcode{font-family:var(--serif);color:var(--ink);font-size:17px;font-weight:600;min-width:38px;flex:none}
+.ck-gtitle{flex:1;font-size:15.5px;min-width:0}
+.ck-gstat{font-family:var(--mono);font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:2px;background:var(--paper);border:1px solid var(--rule);color:var(--muted);white-space:nowrap}
+.ck-gstat.ok{background:#E8F4EC;border-color:#A7D7B8;color:var(--ok)}
+.ck-rows{display:grid;gap:6px;padding:4px 14px 14px 38px}
+.ck-row{display:flex;align-items:flex-start;gap:10px;padding:7px 10px;border-radius:2px;border:1px solid var(--rule);background:var(--paper);font-size:14.5px;line-height:1.4;cursor:pointer}
+.ck-row:hover{border-color:var(--ink)}
+.ck-row.done{background:#EBF5EE;border-color:#A7D7B8}
+.ck-row input{margin-top:3px;width:16px;height:16px;accent-color:var(--ok);flex:none;cursor:pointer}
+.ck-row .ck-text{flex:1;color:var(--ink);min-width:0}
+.ck-row .ck-rev{flex:none;font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--ur);text-decoration:none;white-space:nowrap;padding:1px 7px;border-radius:2px;background:#fff;border:1px solid var(--rule)}
+.ck-row .ck-rev:hover{border-color:var(--ur);background:var(--linen)}
+.ck-empty{padding:14px 16px;border-radius:2px;background:var(--surface);border:1px solid var(--rule);color:var(--ink2);font-size:15px}
+@media(max-width:600px){.ck-row{flex-wrap:wrap}.ck-rows{padding:4px 10px 12px}.ck-group summary{flex-wrap:wrap}}
+@media print{
+  body{font-size:13px;color:#000}
+  header{background:#fff;color:#000;padding:10px 0 12px;border-bottom:2px solid #000}
+  header .eyebrow,header .who,header p{color:#333}
+  main{padding:10px 0}
+  .dash,.sessions-sec,.extra-sec,.ck-toolbar,.ck-rev,.reset-btn{display:none!important}
+  .ck-group{break-inside:avoid;border-color:#bbb;margin-bottom:8px}
+  .ck-group summary{background:#f3f6f8;padding:6px 10px}
+  .ck-rows{padding:6px 10px;gap:4px}
+  .ck-row{padding:4px 8px;font-size:12.5px;background:#fff;border-color:#ddd}
+  .ck-row.done{background:#f2faf4}
+  footer{padding:10px 0;border-top:1px solid #bbb}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="h-inner">
+<p class="eyebrow">Interactive Self-Directed Course · .NET 10</p>
+<h1>OOP With C#</h1>
+<p>Master object-oriented programming in C# on .NET 10 from first compilation through SOLID architecture. Every session teaches one core language or runtime mechanism deeply using the Kigali Campus Library Kiosk as a single evolving codebase, with interactive simulations, clickable debugging traps, and self-contained scored checks.</p>
+<p class="who">Pelin Mutanguha · .NET 10</p>
+</div>
+</header>
+<main>
+
+<div class="dash">
+  <div class="box" id="resume-box">
+    <h3>Your study progress</h3>
+    <div class="resume-row" id="resume-row">
+      <span>Start from the first session or pick any session below. Progress, quiz scores, and checklist marks stay saved on this device.</span>
+      <a class="cta" href="01a/">Start Session 01A →</a>
+    </div>
+    <div class="bar" id="overall-bar"><i></i></div>
+    <div class="stat-row" id="overall-stats"></div>
+    <div class="review-chips" id="review-chips"></div>
+  </div>
+  <div class="box search-wrap">
+    <h3>Find a concept or error</h3>
+    <input id="search-input" type="search" placeholder="Search concepts, C# keywords, CS error codes, or kiosk classes (e.g. virtual, Task.WhenAll, CS0266)..." aria-label="Search all slides">
+    <div id="search-results"></div>
+  </div>
+</div>
+
+<section class="sessions-sec">
+<h2>Table of contents</h2>
+<p class="toc-kicker">Nine self-contained interactive chapters · click any chapter to open its folio</p>
+<div class="grid">
+<a class="card" data-sid="01a" href="01a/"><div class="card-top"><span class="code">01A</span><span class="meta-pill">~40 min · Start here</span></div><b>.NET Toolchain, Types &amp; First Program</b><div class="card-prog" data-sid="01a"></div><div class="card-q" data-sid="01a"></div></a>
+<a class="card" data-sid="01b" href="01b/"><div class="card-top"><span class="code">01B</span><span class="meta-pill">~35 min · after Session 01A</span></div><b>Control Flow, Methods &amp; Debugging</b><div class="card-prog" data-sid="01b"></div><div class="card-q" data-sid="01b"></div></a>
+<a class="card" data-sid="02a" href="02a/"><div class="card-top"><span class="code">02A</span><span class="meta-pill">~40 min · after Session 01B</span></div><b>Classes, Properties &amp; Object State</b><div class="card-prog" data-sid="02a"></div><div class="card-q" data-sid="02a"></div></a>
+<a class="card" data-sid="02b" href="02b/"><div class="card-top"><span class="code">02B</span><span class="meta-pill">~40 min · after Session 02A</span></div><b>Constructors, Guard Clauses &amp; Exceptions</b><div class="card-prog" data-sid="02b"></div><div class="card-q" data-sid="02b"></div></a>
+<a class="card" data-sid="03" href="03/"><div class="card-top"><span class="code">03</span><span class="meta-pill">~45 min · after Session 02B</span></div><b>Inheritance &amp; Polymorphism</b><div class="card-prog" data-sid="03"></div><div class="card-q" data-sid="03"></div></a>
+<a class="card" data-sid="04" href="04/"><div class="card-top"><span class="code">04</span><span class="meta-pill">~45 min · after Session 03</span></div><b>Interfaces, Contracts &amp; Dependency Inversion</b><div class="card-prog" data-sid="04"></div><div class="card-q" data-sid="04"></div></a>
+<a class="card" data-sid="05" href="05/"><div class="card-top"><span class="code">05</span><span class="meta-pill">~45 min · after Session 04</span></div><b>Collections, Generics, Delegates &amp; Events</b><div class="card-prog" data-sid="05"></div><div class="card-q" data-sid="05"></div></a>
+<a class="card" data-sid="06" href="06/"><div class="card-top"><span class="code">06</span><span class="meta-pill">~45 min · after Session 05</span></div><b>LINQ &amp; Asynchronous Programming</b><div class="card-prog" data-sid="06"></div><div class="card-q" data-sid="06"></div></a>
+<a class="card" data-sid="07" href="07/"><div class="card-top"><span class="code">07</span><span class="meta-pill">~45 min · after Session 06</span></div><b>SOLID Principles &amp; Foundational Design Patterns</b><div class="card-prog" data-sid="07"></div><div class="card-q" data-sid="07"></div></a>
+</div>
+</section>
+
+<section class="ck-sec" id="checklist">
+<h2>Knowledge checklist</h2>
+<p class="ck-sub">Check off each capability once you can explain or implement it without notes. Marks stay in sync with the closing checklist slide in every session deck.</p>
+<div class="ck-toolbar">
+  <div class="ck-filters" role="group" aria-label="Filter checklist">
+    <button type="button" class="ck-fbtn on" data-f="all" id="ck-f-all">All</button>
+    <button type="button" class="ck-fbtn" data-f="todo" id="ck-f-todo">Still to learn</button>
+    <button type="button" class="ck-fbtn" data-f="done" id="ck-f-done">Mastered</button>
+  </div>
+  <div class="ck-actions">
+    <button type="button" class="ck-abtn" id="ck-expand">Expand all</button>
+    <button type="button" class="ck-abtn" id="ck-collapse">Collapse all</button>
+    <button type="button" class="ck-abtn" id="ck-print">Print / Save PDF</button>
+  </div>
+</div>
+<div class="ck-list-wrap" id="hub-checklist"></div>
+</section>
+
+<div class="extra-sec">
+<h2>Stuck on a .NET 10 error?</h2>
+<p style="margin-top:0">Jump straight to the slide that explains what caused the error and how to fix it.</p>
+<div class="wrap"><table>
+<tr><th style="width:30%">Error or symptom</th><th>What happened</th><th style="width:16%">Explained in</th></tr>
+<tr><td><code>CS0266: Cannot implicitly convert type &#x27;double&#x27; to &#x27;decimal&#x27;</code></td><td>Writing decimal price = 25.00; or multiplying a decimal by 0.10 without the m suffix fails to compile.</td><td><a href="01a/#s3">Session 01A →</a></td></tr>
+<tr><td><code>CS0103: The name &#x27;...&#x27; does not exist in the current context</code></td><td>Identifier typo, PascalCase vs camelCase mismatch, or using a local variable outside the block that declared it.</td><td><a href="01a/">Session 01A →</a></td></tr>
+<tr><td><code>CS8600 / CS8602: Possible null reference assignment or dereference</code></td><td>Assigning Console.ReadLine() directly to a non-nullable string without ?? &quot;&quot; or a null check under Nullable enable.</td><td><a href="01a/#s3">Session 01A →</a></td></tr>
+<tr><td><code>CS0161: Not all code paths return a value</code></td><td>A non-void method (such as TryCheckout) has an if/else or switch branch that reaches the closing brace without returning.</td><td><a href="01b/#s6">Session 01B →</a></td></tr>
+<tr><td><code>FormatException: Input string was not in a correct format</code></td><td>Calling int.Parse on unvalidated user console input crashes at runtime instead of branching cleanly with int.TryParse.</td><td><a href="01b/#s6">Session 01B →</a></td></tr>
+<tr><td><code>CS0272: Property or indexer cannot be used because the set accessor is inaccessible</code></td><td>Code outside Book or Member tries to assign a { get; private set; } property directly instead of calling a state-changing method.</td><td><a href="02a/#s4">Session 02A →</a></td></tr>
+<tr><td><code>NullReferenceException: Object reference not set to an instance of an object</code></td><td>Calling a method or reading a property on a reference-type variable that still holds null instead of an allocated heap instance.</td><td><a href="02a/#s3">Session 02A →</a></td></tr>
+<tr><td><code>ArgumentException vs InvalidOperationException / CS0160 unreachable catch</code></td><td>Throwing the wrong exception for state vs input violations, or placing catch (Exception) before a specific catch block.</td><td><a href="02b/#s12">Session 02B →</a></td></tr>
+<tr><td><code>CS0108 (member hiding) vs CS0506 (cannot override non-virtual member)</code></td><td>Writing new or omitting override hides the base member (warning CS0108) so List&lt;Member&gt; runs base behavior; writing override on a non-virtual base member fails to compile (error CS0506).</td><td><a href="03/#s4">Session 03 →</a></td></tr>
+<tr><td><code>CS0144 / CS0509: Cannot instantiate abstract type or derive from sealed type</code></td><td>Writing new Member(...) on an abstract base class or trying to inherit from a sealed leaf class like Staff.</td><td><a href="03/#s3">Session 03 →</a></td></tr>
+<tr><td><code>CS0535: Class does not implement interface member</code></td><td>A class declares : INotificationSender or : IScannable, IPrintable but omits a required method or mismatches its signature.</td><td><a href="04/#s2">Session 04 →</a></td></tr>
+<tr><td><code>CS0070: Event can only appear on the left hand side of += or -=</code></td><td>External code attempts to invoke or overwrite Catalog&lt;T&gt;.ItemAdded directly instead of subscribing with +=.</td><td><a href="05/#s5">Session 05 →</a></td></tr>
+<tr><td><code>KeyNotFoundException: The given key was not present in the dictionary</code></td><td>Indexing dictionary[key] directly without checking TryGetValue when an ISBN or branch name is missing.</td><td><a href="05/#s2">Session 05 →</a></td></tr>
+<tr><td><code>InvalidOperationException: Sequence contains no elements</code></td><td>Calling LINQ .First() or .Average() on an empty sequence instead of guarding with .Any() or using .FirstOrDefault().</td><td><a href="06/#s3">Session 06 →</a></td></tr>
+<tr><td><code>Sequential await inside foreach / .Result deadlock / async void crash</code></td><td>Awaiting independent I/O calls one by one instead of Task.WhenAll, blocking threads with .Result/.Wait(), or throwing inside async void.</td><td><a href="06/#s5">Session 06 →</a></td></tr>
+<tr><td><code>Rigid new dependencies or LSP-breaking subclass throws NotSupportedException</code></td><td>Constructing concrete collaborators inside a service or overriding a base contract to fail unexpectedly breaks substitution and testability.</td><td><a href="07/#s7">Session 07 →</a></td></tr>
+</table></div>
+
+
+<h2>How to read a chapter</h2>
+<ul>
+<li>Move forward with <b>→</b> or <b>Space</b>, back with <b>←</b>. <b>O</b> opens the chapter outline, <b>F</b> goes full screen, <b>⌂</b> comes back here.</li>
+<li>Blue question boxes are checks: click an answer to see if it is right and why. Every session includes self-contained scored quizzes with their own context summary.</li>
+<li>Click buggy lines in <b>Spot the bug</b> slides, drive live simulations, and use the <b>Read more ↗</b> links in every slide footer to explore official documentation.</li>
+<li>Use the closing <b>Knowledge checklist</b> slide in each deck (or the full filterable checklist above) to track what you can do unaided and jump straight back to any gap.</li>
+<li>On a phone each deck becomes one long page you scroll.</li>
+<li>Terminal panels show real output from .NET 10 runs; any sketch or illustration says so.</li>
+</ul>
+
+<h2>Hands-on practice &amp; continuity reference</h2>
+<p style="margin-top:0">Each deck above stands on its own. If you are also completing the course drills or Classroom50 labs, this table maps them to the concepts they exercise.</p>
+<div class="wrap"><table>
+<tr><th>Practice ref</th><th>Concept &amp; session</th><th>Key takeaway</th><th>Status</th></tr>
+<tr><td><b>unit-01</b> · Unit 01 — .NET Ecosystem &amp; C# Fundamentals</td><td>.NET toolchain, top-level statements, built-in types, and control flow (<a href="01a/">Session 01A</a>)</td><td>Compile and run a .NET 10 console app with typed variables, decimal arithmetic, and a checkout loop before classes exist.</td><td><a href="https://classroom50.org" target="_blank" rel="noopener">Classroom50 ↗</a></td></tr>
+<tr><td><b>kk-d01-kiosk-day-one</b> · Drill 01: Kiosk day one</td><td>Typed variables, decimal literals, if/else branching, and loops (<a href="01a/">Session 01A</a>)</td><td>Practice type-safe console input, decimal formatting, and loop-driven checkout limits in top-level statements.</td><td><a href="https://classroom50.org" target="_blank" rel="noopener">Classroom50 ↗</a></td></tr>
+<tr><td><b>kk-d02-checkout-methods</b> · Drill 02: Checkout methods</td><td>Methods with parameters, return values, and static helpers (<a href="01b/">Session 01B</a>)</td><td>Extract repeated checkout branches into focused methods with clear signatures and return values.</td><td><a href="https://classroom50.org" target="_blank" rel="noopener">Classroom50 ↗</a></td></tr>
+<tr><td><b>unit-02</b> · Unit 02 — Encapsulation, Object State &amp; Error Handling</td><td>Encapsulation, object state, constructors, and exception handling (<a href="02a/">Session 02A</a>)</td><td>Replace loose variables with guarded Book and Member classes, private setters, and a custom InvalidMemberException.</td><td><a href="https://classroom50.org" target="_blank" rel="noopener">Classroom50 ↗</a></td></tr>
+<tr><td><b>kk-d03-book-and-member</b> · Drill 03: Book and Member classes</td><td>Classes, objects, constructors, and properties with private set (<a href="02a/">Session 02A</a>)</td><td>Protect object state with private setters and domain mutation methods instead of public fields.</td><td><a href="https://classroom50.org" target="_blank" rel="noopener">Classroom50 ↗</a></td></tr>
+<tr><td><b>kk-d04-guards-and-exceptions</b> · Drill 04: Guards and exceptions</td><td>Guard clauses, custom exceptions, and try/catch/finally (<a href="02b/">Session 02B</a>)</td><td>Reject invalid inputs at construction with ArgumentException/custom exceptions and recover cleanly in catch blocks.</td><td><a href="https://classroom50.org" target="_blank" rel="noopener">Classroom50 ↗</a></td></tr>
+<tr><td><b>unit-03</b> · Unit 03 — Inheritance &amp; Polymorphism</td><td>Inheritance hierarchies, abstract/sealed classes, and polymorphism (<a href="03/">Session 03</a>)</td><td>Promote Member to an abstract base class with Student and sealed Staff subclasses to eliminate external kind branching.</td><td><a href="https://classroom50.org" target="_blank" rel="noopener">Classroom50 ↗</a></td></tr>
+<tr><td><b>kk-d05-member-types</b> · Drill 05: Student and Staff members</td><td>Base/derived classes, base(...), abstract class, protected constructor (<a href="03/">Session 03</a>)</td><td>Chain derived constructors with base(...) and enforce invariants in an abstract base class.</td><td><a href="https://classroom50.org" target="_blank" rel="noopener">Classroom50 ↗</a></td></tr>
+<tr><td><b>kk-d06-overrides</b> · Drill 06: Overriding and sealed classes</td><td>virtual/override dispatch, sealed classes, List&lt;Member&gt;, and is pattern matching (<a href="03/">Session 03</a>)</td><td>Dispatch borrowing limits polymorphically through List&lt;Member&gt; and safely downcast with is pattern matching.</td><td><a href="https://classroom50.org" target="_blank" rel="noopener">Classroom50 ↗</a></td></tr>
+<tr><td><b>unit-04</b> · Unit 04 — Interfaces &amp; Contracts</td><td>Interfaces, multiple contracts, and constructor dependency injection (<a href="04/">Session 04</a>)</td><td>Decouple LibraryDesk from concrete senders by injecting INotificationSender and implementing multiple contracts on one type.</td><td><a href="https://classroom50.org" target="_blank" rel="noopener">Classroom50 ↗</a></td></tr>
+<tr><td><b>kk-d07-notifications</b> · Drill 07: Interfaces and your first tests</td><td>Interface contracts, constructor injection, fake sender, and xUnit tests (<a href="04/">Session 04</a>)</td><td>Verify LibraryDesk notification behavior deterministically with an in-memory fake and xUnit assertions.</td><td><a href="https://classroom50.org" target="_blank" rel="noopener">Classroom50 ↗</a></td></tr>
+<tr><td><b>kk-d08-scanning</b> · Drill 08: Two contracts and your own fake</td><td>Multiple interface implementation and fake audit logger testing (<a href="04/">Session 04</a>)</td><td>Implement unrelated capability contracts on one class and write a custom test double to assert audit calls.</td><td><a href="https://classroom50.org" target="_blank" rel="noopener">Classroom50 ↗</a></td></tr>
+<tr><td><b>unit-05</b> · Unit 05 — Collections, Generics &amp; Events</td><td>Collections (List, Dictionary, HashSet), generic Catalog&lt;T&gt;, delegates, and events (<a href="05/">Session 05</a>)</td><td>Build a reusable generic Catalog&lt;T&gt; with lambda-based Find and an ItemAdded event that decouples subscribers from publishers.</td><td><a href="https://classroom50.org" target="_blank" rel="noopener">Classroom50 ↗</a></td></tr>
+<tr><td><b>unit-06</b> · Unit 06 — LINQ &amp; Asynchronous Programming</td><td>LINQ queries, deferred execution, async/await, and Task.WhenAll concurrency (<a href="06/">Session 06</a>)</td><td>Write declarative LINQ catalog summaries and run concurrent multi-branch availability checks with Task.WhenAll.</td><td><a href="https://classroom50.org" target="_blank" rel="noopener">Classroom50 ↗</a></td></tr>
+</table></div>
+<p>Every deck, interactive simulation, and quiz on this site stands completely on its own. If you also complete hands-on repositories on Classroom 50, the table below maps each assignment to the conceptual session where its underlying mechanism is taught.</p>
+
+<h2>Read more</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/csharp/">C# Documentation (Microsoft Learn)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/">Object-Oriented Programming in C#</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/interfaces">Interfaces &amp; Contracts in C#</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/csharp/linq/get-started/introduction-to-linq-queries">Introduction to LINQ Queries</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/">Asynchronous Programming with async and await</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles">Architectural Principles (SOLID &amp; DI)</a></li>
+</ul>
+
+</div>
+</main>
+<footer>
+  <div class="f-inner">
+    <span>Pelin Mutanguha · OOP With C# · Examples run on .NET 10</span>
+    <button class="reset-btn" id="reset-progress">Reset saved progress</button>
+  </div>
+</footer>
+<script>
+(function(){
+  const CFG = {"storagePrefix": "oopcs_", "courseEyebrow": "Interactive Self-Directed Course \u00b7 .NET 10", "courseTitle": "OOP With C#"};
+  const PFX = CFG.storagePrefix || 'course-deck';
+  const META = {"01a": {"code": "01A", "title": ".NET Toolchain, Types & First Program", "slides": 15, "sets": ["s01a"], "mins": 40, "prereq": "None \u2014 first session", "checks": 6}, "01b": {"code": "01B", "title": "Control Flow, Methods & Debugging", "slides": 16, "sets": ["s01b"], "mins": 35, "prereq": "Session 01A", "checks": 6}, "02a": {"code": "02A", "title": "Classes, Properties & Object State", "slides": 13, "sets": ["s02a"], "mins": 40, "prereq": "Session 01B", "checks": 6}, "02b": {"code": "02B", "title": "Constructors, Guard Clauses & Exceptions", "slides": 13, "sets": ["s02b"], "mins": 40, "prereq": "Session 02A", "checks": 6}, "03": {"code": "03", "title": "Inheritance & Polymorphism", "slides": 13, "sets": ["s03"], "mins": 45, "prereq": "Session 02B", "checks": 6}, "04": {"code": "04", "title": "Interfaces, Contracts & Dependency Inversion", "slides": 13, "sets": ["s04"], "mins": 45, "prereq": "Session 03", "checks": 6}, "05": {"code": "05", "title": "Collections, Generics, Delegates & Events", "slides": 13, "sets": ["s05"], "mins": 45, "prereq": "Session 04", "checks": 6}, "06": {"code": "06", "title": "LINQ & Asynchronous Programming", "slides": 13, "sets": ["s06"], "mins": 45, "prereq": "Session 05", "checks": 6}, "07": {"code": "07", "title": "SOLID Principles & Foundational Design Patterns", "slides": 14, "sets": ["s07"], "mins": 45, "prereq": "Session 06", "checks": 6}};
+  const QLINKS = {"s01a": "01a/#s12", "s01b": "01b/#s13", "s02a": "02a/#s10", "s02b": "02b/#s10", "s03": "03/#s10", "s04": "04/#s10", "s05": "05/#s10", "s06": "06/#s10", "s07": "07/#s11"};
+  const CHECKLIST = {"01a": {"code": "01A", "title": ".NET Toolchain, Types & First Program", "items": [{"t": "trace how Roslyn compiles C# into IL before the CLR JIT produces native machine code", "n": 2}, {"t": "read TargetFramework, ImplicitUsings, Nullable, and global.json SDK pinning in a .NET 10 project", "n": 4}, {"t": "write top-level statements and guard Console.ReadLine() against null with ?? \"\"", "n": 7}, {"t": "choose between int, decimal (with m suffix), double, string, bool, and var inference", "n": 8}, {"t": "avoid integer division truncation and format decimal output with :F2 interpolation", "n": 9}, {"t": "diagnose and fix CS0266 double-to-decimal compiler errors from build output", "n": 10}]}, "01b": {"code": "01B", "title": "Control Flow, Methods & Debugging", "items": [{"t": "explain how && and || short-circuiting protects null or empty-array checks before indexing", "n": 2}, {"t": "choose between switch statements, exhaustive switch expressions, and C# loop forms without off-by-one bounds errors", "n": 5}, {"t": "validate untrusted text input with int.TryParse and out parameters instead of crashing with int.Parse", "n": 6}, {"t": "extract repeated top-level logic into typed static methods with explicit parameters, return values, and PascalCase/camelCase naming", "n": 7}, {"t": "trace how input parsing, loop iteration, and TryCheckout call-stack frames update step by step", "n": 8}, {"t": "diagnose CS0161 missing-return-path errors and step through code with F9 breakpoints, F10, and F11", "n": 11}]}, "02a": {"code": "02A", "title": "Classes, Properties & Object State", "items": [{"t": "Instantiate classes with new and distinguish blueprints from independent heap objects", "n": 2}, {"t": "Predict value-type copying versus reference-type aliasing across variables", "n": 3}, {"t": "Apply public and private access modifiers to define a class encapsulation boundary", "n": 5}, {"t": "Guard object state with { get; private set; } properties instead of public fields", "n": 6}, {"t": "Implement domain state-transition methods and override ToString() cleanly", "n": 7}, {"t": "Diagnose CS0272 when external code bypasses a class's private set accessor", "n": 8}]}, "02b": {"code": "02B", "title": "Constructors, Guard Clauses & Exceptions", "items": [{"t": "gate object creation with constructor guard clauses so invalid instances never exist", "n": 2}, {"t": "use nameof(param) and choose ArgumentException vs InvalidOperationException accurately", "n": 3}, {"t": "define a custom domain exception inheriting Exception with : base(message)", "n": 4}, {"t": "trace exception stack unwinding across ordered catch clauses and guaranteed finally blocks", "n": 5}, {"t": "handle expected domain failures at the boundary without bare catch (Exception) or throw ex;", "n": 7}, {"t": "diagnose and fix CS0160 unreachable catch clauses caused by catch ordering", "n": 8}]}, "03": {"code": "03", "title": "Inheritance & Polymorphism", "items": [{"t": "Replace external type-flag conditionals with polymorphic dispatch over a base collection", "n": 2}, {"t": "Chain derived constructors with : base(...) and guard shared invariants in a protected base constructor", "n": 3}, {"t": "Use virtual and override for runtime dispatch and extend base methods with base.Describe()", "n": 4}, {"t": "Enforce derived class contracts with abstract members and close hierarchy branches with sealed", "n": 6}, {"t": "Inspect runtime types safely using is pattern matching or null-checked as, and apply the is-a test", "n": 7}, {"t": "Diagnose silent base-method dispatch caused by hiding a virtual member with new instead of override", "n": 8}]}, "04": {"code": "04", "title": "Interfaces, Contracts & Dependency Inversion", "items": [{"t": "define an interface contract without instance fields and implement it across unrelated types", "n": 2}, {"t": "implement multiple interfaces on one class and resolve signature collisions explicitly", "n": 3}, {"t": "choose between an abstract class and an interface \u2014 and combine both in one domain", "n": 4}, {"t": "invert dependencies by injecting an interface through a class constructor", "n": 5}, {"t": "spot and remove a hidden concrete instantiation that blocks swapping implementations", "n": 8}, {"t": "write deterministic xUnit tests using a hand-written test fake instead of console or network I/O", "n": 7}]}, "05": {"code": "05", "title": "Collections, Generics, Delegates & Events", "items": [{"t": "Select between List<T>, Dictionary<TKey, TValue> (with TryGetValue), and HashSet<T> based on access pattern and lookup cost", "n": 2}, {"t": "Write type-safe generic classes with single or multiple type parameters like Catalog<T> and Pair<TFirst, TSecond>", "n": 3}, {"t": "Pass behavior as values using Action<T>, Func<T, TResult>, Predicate<T>, and inline lambdas", "n": 4}, {"t": "Protect publisher state with the event keyword (+= / -=) and raise notifications safely with ?.Invoke", "n": 5}, {"t": "Choose between constructor-injected interfaces (1 fixed collaborator) and events (0-to-N runtime subscribers)", "n": 7}, {"t": "Spot and fix a NullReferenceException caused by invoking a C# event without ?.Invoke", "n": 8}]}, "06": {"code": "06", "title": "LINQ & Asynchronous Programming", "items": [{"t": "Write equivalent LINQ method and query pipelines without mutating the source collection", "n": 2}, {"t": "Distinguish deferred operators from immediate materializers and guard empty sequences safely", "n": 3}, {"t": "Explain how Task, Task<T>, and async/await yield threads during I/O without blocking", "n": 4}, {"t": "Fan out independent async I/O with deferred Select and Task.WhenAll to cut total latency", "n": 5}, {"t": "Avoid .Result/.Wait() deadlocks, uncatchable async void methods, and forgotten awaits", "n": 7}, {"t": "Spot and fix a sequential await loop that serializes independent branch checks", "n": 8}]}, "07": {"code": "07", "title": "SOLID Principles & Foundational Design Patterns", "items": [{"t": "separate domain, reporting, and I/O responsibilities and extend member rules via polymorphism instead of type checks", "n": 2}, {"t": "design Member subtypes that honor base contracts without throwing NotSupportedException", "n": 3}, {"t": "split fat interfaces into focused contracts and inject abstractions through constructors", "n": 4}, {"t": "identify Strategy (INotificationSender) and Observer (Catalog<T>.ItemAdded) in the kiosk and unsubscribe transient handlers", "n": 5}, {"t": "extract an ICatalogRepository<T> seam to isolate domain logic from in-memory or database storage", "n": 6}, {"t": "spot a Liskov Substitution violation where a subclass throws NotSupportedException inside a polymorphic loop", "n": 9}]}};
+  const INDEX = [{"s": "01a", "c": "01A", "n": 2, "t": "How C# becomes machine code", "u": "01a-ecosystem \u00b7 .NET 10 Pipeline", "b": "Session 01A \u00b7 .NET 10 Execution Pipeline C# is the language; .NET 10 compiles and runs it Your source code never runs directly on the CPU. Roslyn compiles it once to portable Intermediate Language, then the CLR translates IL to native machine code at runtime. 1. C# Source Program.cs + LibraryKiosk.csproj \u2192 2. Roslyn Co"}, {"s": "01a", "c": "01A", "n": 3, "t": "Interactive .NET build & type pipeline", "u": "01a-ecosystem \u00b7 Live Simulation", "b": "Session 01A \u00b7 Interactive Simulation Trace Roslyn \u2192 CIL \u2192 CLR across four kiosk snippets Valid decimal (0.10m) Missing m suffix (CS0266) Integer division (10 / 100) Unguarded ReadLine (CS8600) 1. Roslyn Compile Syntax, type & null checks \u2192 2. Emit CIL (.dll) Platform-neutral bytecode \u2192 3. CLR JIT & Run Verify IL, nativ"}, {"s": "01a", "c": "01A", "n": 4, "t": "Project anatomy: .csproj and global.json", "u": "01a-cli \u00b7 Project & CLI", "b": "Session 01A \u00b7 Project Anatomy Two config files govern every .NET 10 kiosk build <Project Sdk=\"Microsoft.NET.Sdk\"> <PropertyGroup> <OutputType>Exe</OutputType> <TargetFramework>net10.0</TargetFramework> <ImplicitUsings>enable</ImplicitUsings> <Nullable>enable</Nullable> <RootNamespace>LibraryKiosk</RootNamespace> </Prop"}, {"s": "01a", "c": "01A", "n": 5, "t": "The dotnet CLI and argument forwarding", "u": "01a-cli \u00b7 Project & CLI", "b": "Session 01A \u00b7 dotnet CLI Workflow Build, run, and forward arguments past -- $ dotnet build src/LibraryKiosk.csproj $ dotnet run --project src/LibraryKiosk.csproj -- L2 $ dotnet run --project src/LibraryKiosk.csproj -- capstone Everything before -- goes to the dotnet run tool (such as --project ). Everything after -- la"}, {"s": "01a", "c": "01A", "n": 6, "t": "Top-level statements as an entry point", "u": "01a-console \u00b7 Entry Point & I/O", "b": "Session 01A \u00b7 Top-Level Statements Program.cs is the entry point without class boilerplate var mode = args.Length > 0 ? args[0].ToLowerInvariant() : \"capstone\"; switch (mode) { case \"l1\": RunL1(); break; case \"l2\": RunL2(); break; default: RunCapstone(); break; } void RunCapstone() { string memberName = \"Aline Uwase\"; "}, {"s": "01a", "c": "01A", "n": 7, "t": "Console I/O and nullable ReadLine guards", "u": "01a-console \u00b7 Entry Point & I/O", "b": "Session 01A \u00b7 Console I/O & Nullability Why Console.ReadLine() returns string? , not string Console.Write(\"Your name: \"); // CS8600 warning: ReadLine() can return null on EOF string raw = Console.ReadLine(); // Safe: ?? supplies \"\" if stdin closes or returns null string name = Console.ReadLine() ?? \"\"; Console.WriteLin"}, {"s": "01a", "c": "01A", "n": 8, "t": "Static typing, decimal vs double, and var", "u": "01a-types \u00b7 Built-In Types", "b": "Session 01A \u00b7 Static Types & Precision Pick the exact numeric type \u2014 never use double for money Type Representation Literal example Kiosk role int 32-bit signed integer 464 , 3 Page counts, book limits, loop counters decimal 128-bit base-10 (28\u201329 digits) 25.00m , 0.10m Book prices, late fees, exact currency math doubl"}, {"s": "01a", "c": "01A", "n": 9, "t": "Integer division, interpolation, and :F2 formatting", "u": "01a-operators \u00b7 Operators & Formatting", "b": "Session 01A \u00b7 Arithmetic & Formatting Integer division truncates silently; :F2 formats decimals string title = \"Clean Code\"; int pageCount = 464; decimal price = 25.00m; decimal discounted = price - (price * 0.10m); Console.WriteLine( $\"{title} ({pageCount} pages): {price:F2} -> {discounted:F2} after 10% off.\"); String"}, {"s": "01a", "c": "01A", "n": 10, "t": "Spot the bug: missing decimal suffix (CS0266)", "u": "01a \u00b7 Debug", "b": "Session 01A \u00b7 Spot the bug Click the line that fails to compile with CS0266 This kiosk snippet computes a 10% late-fee discount on a book price. One line triggers a compile-time type error before the program can run. string title = \"Clean Code\"; int pageCount = 464; decimal price = 25.00m; decimal discount = price * 0."}, {"s": "01a", "c": "01A", "n": 11, "t": "Try it locally (10 min)", "u": "01a \u00b7 Try it locally", "b": "Session 01A \u00b7 Self-Lab (10 min) Build and break a tiny kiosk receipt on your machine dotnet new console -n KioskDayOne cd KioskDayOne dotnet build dotnet run -- capstone 4 steps to verify your mental model In Program.cs , prompt for a member name using Console.ReadLine() ?? \"\" , then declare decimal price = 25.00m; and"}, {"s": "01a", "c": "01A", "n": 12, "t": "Session 01A check (1\u20133)", "u": "01a \u00b7 Quiz", "b": "Session 01A \u00b7 Check yourself (1\u20133) Toolchain, SDK pinning, and console input Context \u00b7 Session 01A: Roslyn/IL/CLR, .csproj & global.json, top-level Console I/O, decimal vs double, and :F2 formatting. Q1. Which component compiles CIL inside a .dll into native machine code at runtime? a) Roslyn during dotnet build b) The"}, {"s": "01a", "c": "01A", "n": 13, "t": "Session 01A check (4\u20136)", "u": "01a \u00b7 Quiz", "b": "Session 01A \u00b7 Check yourself (4\u20136) Types, arithmetic precision, and formatting Context \u00b7 Session 01A: Roslyn/IL/CLR, .csproj & global.json, top-level Console I/O, decimal vs double, and :F2 formatting. Q4. Why does decimal fee = 25.00m * 0.10; fail to compile with CS0266 ? a) 0.10 is double (no implicit cast) b) decima"}, {"s": "01a", "c": "01A", "n": 14, "t": "Session 01A knowledge checklist", "u": "01A \u00b7 Checklist", "b": "Session 01A \u00b7 Before you move on Knowledge checklist \u2014 check off what you can do unaided I can trace how Roslyn compiles C# into IL before the CLR JIT produces native machine code. review \u2192 I can read TargetFramework, ImplicitUsings, Nullable, and global.json SDK pinning in a .NET 10 project. review \u2192 I can write top-l"}, {"s": "01b", "c": "01B", "n": 2, "t": "Branching with if/else and short-circuiting", "u": "01B \u00b7 Selection", "b": "Session 01B \u00b7 Selection Branching with if/else and short-circuiting Decisions guard kiosk state before mutation\u2014and conditional operators stop evaluating as soon as the outcome is certain. // Safe guard: right side only runs when args.Length > 0 is true string mode = args.Length > 0 && args[0] == \"l1\" ? \"l1\" : \"capston"}, {"s": "01b", "c": "01B", "n": 3, "t": "Switch statements vs switch expressions", "u": "01B \u00b7 Selection", "b": "Session 01B \u00b7 Selection switch statements vs switch expressions C# separates multi-way action dispatch (statements) from pure value mapping (expressions)\u2014and enforces safety rules on both. Statement: dispatch actions ( Program.cs ) switch (mode) { case \"l1\": case \"1\": // empty labels share a body RunL1(); break; // man"}, {"s": "01b", "c": "01B", "n": 4, "t": "Choosing between for, while, do-while, and foreach", "u": "01B \u00b7 Iteration", "b": "Session 01B \u00b7 Iteration Four loops: pick the right termination guarantee Every loop trades flexibility for safety. Choose the narrowest construct that expresses when repetition stops. Loop Condition checked Min passes Best Kiosk fit Common pitfall for Before each pass 0 Fixed attempt count ( attempt = 1..4 ) or index-p"}, {"s": "01b", "c": "01B", "n": 5, "t": "Fixed-length arrays and zero-indexed bounds", "u": "01B \u00b7 Iteration", "b": "Session 01B \u00b7 Iteration Fixed-length arrays and zero-indexed bounds An array of length N occupies contiguous slots 0 through N - 1 . Reading slot N crashes immediately. string[] titles = { \"Clean Code\", \"CLR via C#\", \"Design Patterns\" }; // Need the index? Stop strictly below Length: 0, 1, 2 for (int i = 0; i < titles."}, {"s": "01b", "c": "01B", "n": 6, "t": "Safe parsing with int.TryParse and out parameters", "u": "01B \u00b7 Methods", "b": "Session 01B \u00b7 Parsing & Input Never trust raw text: int.TryParse and out Console.ReadLine() returns arbitrary text (or null ). Validate with TryParse instead of crashing the kiosk. Fragile: int.Parse throws on bad input string raw = Console.ReadLine() ?? \"\"; int qty = int.Parse(raw); // \"abc\" -> FormatException! // \"99"}, {"s": "01b", "c": "01B", "n": 7, "t": "Decomposing logic into typed methods and static helpers", "u": "01B \u00b7 Methods", "b": "Session 01B \u00b7 Methods & Scope Extracting TryCheckout : parameters, returns, and static Instead of repeating if/else blocks inside RunCapstone() , isolate one decision behind a typed method contract. for (int attempt = 1; attempt <= 4; attempt++) { if (TryCheckout(booksCheckedOut, maxBooks, 1)) booksCheckedOut++; Consol"}, {"s": "01b", "c": "01B", "n": 8, "t": "Interactive control flow and call-stack stepper", "u": "01B \u00b7 Methods", "b": "Session 01B \u00b7 Live Simulation Step through loop, int.TryParse , and TryCheckout booksCheckedOut 0 1 2 3 maxBooks 2 3 4 rawInput text \"1\" \"2\" \"0\" \"abc\" Step Into (F11) Step Over (F10) Run Reset for (int attempt = 1; attempt <= 2; attempt++) { if (!int.TryParse(rawInput, out int qty)) { Console.WriteLine($\"#{attempt}: In"}, {"s": "01b", "c": "01B", "n": 9, "t": "C# naming conventions and scope hygiene", "u": "01B \u00b7 Debugging", "b": "Session 01B \u00b7 Conventions C# identifier naming conventions Consistent casing signals an identifier's scope and lifetime before you ever jump to its declaration. Identifier kind Convention Library Kiosk example Why it helps Types, namespaces, methods, properties, constants PascalCase LibraryKiosk , TryCheckout , MaxBook"}, {"s": "01b", "c": "01B", "n": 10, "t": "Debugging with breakpoints, stepping, and the call stack", "u": "01B \u00b7 Debugging", "b": "Session 01B \u00b7 Debugging Stepping through C# in VS Code Instead of guessing with Console.WriteLine , pause execution at a line and inspect live frames and variables. Shortcut Action What happens at runtime F9 Toggle breakpoint Marks a line where the debugger pauses before execution F5 Start / Continue Runs until the nex"}, {"s": "01b", "c": "01B", "n": 11, "t": "Spot the bug: missing return path (CS0161)", "u": "01B \u00b7 Debugging", "b": "Session 01B \u00b7 Spot the bug Click the line that triggers compiler error CS0161 This TryCheckout helper covers every possible integer comparison mathematically\u2014yet the C# compiler refuses to build it. static bool TryCheckout(int booksCheckedOut, int maxBooks) { if (booksCheckedOut < maxBooks) { return true; } else if (bo"}, {"s": "01b", "c": "01B", "n": 12, "t": "Try it locally (10 min)", "u": "01B \u00b7 Practice", "b": "Session 01B \u00b7 Try it locally (10 min) Try it locally (10 min): refactor the checkout loop Build a small console sandbox to practice array iteration, int.TryParse validation, and stepping into a helper method. dotnet new console -n KioskFlowLab cd KioskFlowLab dotnet run Optional continuity: If you are also completing C"}, {"s": "01b", "c": "01B", "n": 13, "t": "Session 01B check: control flow and arrays", "u": "01B \u00b7 Quiz", "b": "Session 01B \u00b7 Check yourself (1 of 2) Control flow, short-circuiting, and array bounds Context \u00b7 Session 01B: C# selection, iteration, arrays, int.TryParse, typed methods, naming conventions, and VS Code debugging. 1. Replacing && with & in args.Length > 0 && args[0] == \"l1\" with zero args causes: a) Safe false return "}, {"s": "01b", "c": "01B", "n": 14, "t": "Session 01B check: parsing, methods, and debugging", "u": "01B \u00b7 Quiz", "b": "Session 01B \u00b7 Check yourself (2 of 2) Safe parsing, methods, and debugging Context \u00b7 Session 01B: C# selection, iteration, arrays, int.TryParse, typed methods, naming conventions, and VS Code debugging. 4. Why is checking if (qty == 0) after int.TryParse(raw, out int qty) unreliable? a) Invalid input and \"0\" both set q"}, {"s": "01b", "c": "01B", "n": 15, "t": "Session 01B knowledge checklist", "u": "01B \u00b7 Checklist", "b": "Session 01B \u00b7 Before you move on Knowledge checklist \u2014 check off what you can do unaided I can explain how && and || short-circuiting protects null or empty-array checks before indexing. review \u2192 I can choose between switch statements, exhaustive switch expressions, and C# loop forms without off-by-one bounds errors. r"}, {"s": "02a", "c": "02A", "n": 2, "t": "Classes vs objects on the heap", "u": "02A \u00b7 Classes", "b": "Session 02A \u00b7 Blueprint vs Instance A class is a blueprint; new allocates an object on the heap Loose local variables break down as soon as a kiosk tracks more than one book or member. A class bundles state and behavior into one reusable type. namespace LibraryKiosk.Models; public class Book { public string Title { get"}, {"s": "02a", "c": "02A", "n": 3, "t": "Value copying vs reference aliasing", "u": "02A \u00b7 Value & Reference", "b": "Session 02A \u00b7 Memory Model Value types copy data; reference types copy the heap pointer Assigning one variable to another behaves differently for an int than for a Member class instance. Value type ( int , bool , decimal , struct ) int limitA = 3; int limitB = limitA; // copies the 3 limitB = 5; // limitA stays 3 limit"}, {"s": "02a", "c": "02A", "n": 4, "t": "Interactive Stack vs Heap and Encapsulation Explorer", "u": "02A \u00b7 Value & Reference", "b": "Session 02A \u00b7 Interactive Simulation Stack copying, heap aliasing, and encapsulation boundaries Model: public fields Model: { get; private set; } + RecordCheckout() Reset 1. Copy int (limitB = 5) 2. Alias Member (m2 = m1) 3. m2.RecordCheckout(limitA) 4. m1.BooksCheckedOut = -3 Stack frame (variables) int limitA = 3; in"}, {"s": "02a", "c": "02A", "n": 5, "t": "Access modifiers and default private visibility", "u": "02A \u00b7 Access Modifiers", "b": "Session 02A \u00b7 Encapsulation Boundary Class members default to private unless marked public Every C# class member without a modifier is private by default \u2014 inaccessible from outside the class body. public class Movie { int internalAuditId; // omitted -> private! public string Title { get; private set; } public int Rele"}, {"s": "02a", "c": "02A", "n": 6, "t": "Properties, private set, and backing fields", "u": "02A \u00b7 Properties", "b": "Session 02A \u00b7 Guarding State Use { get; private set; } instead of exposed public fields // Fragile: public field allows invalid state anywhere public class UnsafeMember { public int BooksCheckedOut; // caller can set -99! } // Guarded: readable everywhere, writable only inside Member public class Member { public int Bo"}, {"s": "02a", "c": "02A", "n": 7, "t": "Domain state methods and overriding ToString()", "u": "02A \u00b7 ToString & State", "b": "Session 02A \u00b7 Behavior & Identity Model state transitions in methods and override ToString() public void RecordCheckout(int maxBooksAllowed) { if (BooksCheckedOut >= maxBooksAllowed) throw new InvalidOperationException( $\"{FullName} has reached the {maxBooksAllowed}-book limit.\"); BooksCheckedOut++; } public void Recor"}, {"s": "02a", "c": "02A", "n": 8, "t": "Spot the bug: external CS0272 mutation", "u": "02A \u00b7 Bug Check", "b": "Session 02A \u00b7 Spot the bug Click the line that fails compilation with CS0272 Member declares public int BooksCheckedOut { get; private set; } and exposes RecordCheckout(int maxBooksAllowed) . Click the illegal line in external kiosk code: var book = new Book(\"CLR via C#\", \"978-0735667457\", 896); var amina = new Member("}, {"s": "02a", "c": "02A", "n": 9, "t": "Try it locally (10 min)", "u": "02A \u00b7 Classes", "b": "Session 02A \u00b7 Self-lab Try it locally (10 min): guard state in a console app dotnet new console -n KioskStateLab cd KioskStateLab dotnet run 4 steps to verify the mechanics Create a Book class with Title , Isbn , and Pages using { get; private set; } , plus public override string ToString() . Create a Member class with"}, {"s": "02a", "c": "02A", "n": 10, "t": "Session 02A check (1 of 2)", "u": "02A \u00b7 Quiz", "b": "Session 02A \u00b7 Check yourself (1 of 2) Classes, memory model, and access modifiers Context \u00b7 Session 02A: classes vs heap objects, value vs reference semantics, private members, and ToString(). 1. You run var b1 = new Book(\"A\", \"1\", 120); and var b2 = new Book(\"B\", \"2\", 240); . How are they stored? a) One shared static "}, {"s": "02a", "c": "02A", "n": 11, "t": "Session 02A check (2 of 2)", "u": "02A \u00b7 Quiz", "b": "Session 02A \u00b7 Check yourself (2 of 2) Properties, domain methods, and ToString() Context \u00b7 Session 02A: classes vs heap objects, value vs reference semantics, private members, and ToString(). 4. Book defines Pages { get; private set; } . What happens on book.Pages = 500; outside Book ? a) Updates Pages normally b) Thro"}, {"s": "02a", "c": "02A", "n": 12, "t": "Session 02A knowledge checklist", "u": "02A \u00b7 Checklist", "b": "Session 02A \u00b7 Before you move on Knowledge checklist \u2014 check off what you can do unaided I can instantiate classes with new and distinguish blueprints from independent heap objects. review \u2192 I can predict value-type copying versus reference-type aliasing across variables. review \u2192 I can apply public and private access "}, {"s": "02b", "c": "02B", "n": 2, "t": "Constructors as invariant gates", "u": "02B \u00b7 Constructors", "b": "Session 02B \u00b7 Fail-Fast Construction Constructors are invariant gates Private setters block bad writes after construction; constructor guards block invalid state before an instance ever exists. public class Book { public string Title { get; private set; } public string Isbn { get; private set; } public int Pages { get;"}, {"s": "02b", "c": "02B", "n": 3, "t": "Guard clauses, nameof, and exception choice", "u": "02B \u00b7 Guards", "b": "Session 02B \u00b7 Expressive Guard Clauses Use nameof(param) and pick the right exception type // 1. Caller passed invalid argument -> ArgumentException public Book(string title, string isbn, int pages) { if (pages <= 0) throw new ArgumentException(\"Pages must be positive.\", nameof(pages)); } // 2. Arguments are valid, but"}, {"s": "02b", "c": "02B", "n": 4, "t": "Designing custom domain exceptions", "u": "02B \u00b7 Custom Exceptions", "b": "Session 02B \u00b7 Domain-Specific Errors Custom exceptions let callers catch domain failures by name When kiosk registration rejects an empty name or an unknown member kind, a focused custom exception separates member validation from generic argument bugs. namespace LibraryKiosk.Models; public class InvalidMemberException "}, {"s": "02b", "c": "02B", "n": 5, "t": "Stack unwinding, try, catch, and finally", "u": "02B \u00b7 Try/Catch/Finally", "b": "Session 02B \u00b7 Propagation & Cleanup Thrown exceptions unwind the stack until a matching catch try { var m = new Member(\"Aline\", \"guest\"); // throws InvalidMemberException m.RecordCheckout(3); // skipped! } catch (ArgumentException ex) { Console.WriteLine($\"Bad input: {ex.Message}\"); // type mismatch -> skipped } catch "}, {"s": "02b", "c": "02B", "n": 6, "t": "Interactive constructor guard and exception unwinder", "u": "02B \u00b7 Try/Catch/Finally", "b": "Session 02B \u00b7 Interactive Simulation Watch constructor guards and stack unwinding in action 1. Valid checkout 2. Empty title (\"\") 3. Pages <= 0 (-12) 4. Kind \"guest\" 5. 4th checkout (3/3) Step unwind Call stack & try / catch / finally trace Heap & invariant gate try { var b = new Book(\"Clean Code\", \"978-0-13-235088-4\","}, {"s": "02b", "c": "02B", "n": 7, "t": "Boundary handling vs bare catch (Exception)", "u": "02B \u00b7 Catch Discipline", "b": "Session 02B \u00b7 Catch Only What You Can Handle Never silence bugs with bare catch (Exception) for (int attempt = 1; attempt <= 4; attempt++) { Console.WriteLine($\"-- Attempt {attempt} --\"); try { member.RecordCheckout(maxBooks); Console.WriteLine($\"{member.FullName} checked out {book.Title} ({member.BooksCheckedOut}/{max"}, {"s": "02b", "c": "02B", "n": 8, "t": "Spot the bug: unreachable catch clause (CS0160)", "u": "02B \u00b7 Bug Check", "b": "Session 02B \u00b7 Spot the bug Click the line that causes CS0160 and masks domain errors Member(...) throws InvalidMemberException on unknown kinds. Click the broad catch clause sitting above the specific handler: try { var member = new Member(nameInput, kindInput); member.RecordCheckout(3); } catch (Exception ex) { Consol"}, {"s": "02b", "c": "02B", "n": 9, "t": "Try it locally (10 min)", "u": "02B \u00b7 Constructors", "b": "Session 02B \u00b7 Self-lab Try it locally (10 min): guards, custom exception, and finally dotnet new console -n KioskGuardsLab cd KioskGuardsLab dotnet run 4 steps to verify exception mechanics Define InvalidMemberException : Exception with a (string message) : base(message) constructor. Add a Book(string title, int pages)"}, {"s": "02b", "c": "02B", "n": 10, "t": "Session 02B check (1 of 2)", "u": "02B \u00b7 Quiz", "b": "Session 02B \u00b7 Check yourself (1 of 2) Constructor gates, guard clauses, and custom exceptions Context \u00b7 Session 02B: constructors as invariant gates, guard clauses with nameof, custom exceptions, stack unwinding, and CS0160 catch ordering. 1. new Book(\"\", \"978-0-13-235088-4\", 464) throws ArgumentException inside Book(."}, {"s": "02b", "c": "02B", "n": 11, "t": "Session 02B check (2 of 2)", "u": "02B \u00b7 Quiz", "b": "Session 02B \u00b7 Check yourself (2 of 2) Stack unwinding, CS0160 ordering, and catch discipline Context \u00b7 Session 02B: constructors as invariant gates, guard clauses with nameof, custom exceptions, stack unwinding, and CS0160 catch ordering. 4. A try block throws InvalidMemberException and matches catch (InvalidMemberExce"}, {"s": "02b", "c": "02B", "n": 12, "t": "Session 02B knowledge checklist", "u": "02B \u00b7 Checklist", "b": "Session 02B \u00b7 Before you move on Knowledge checklist \u2014 check off what you can do unaided I can gate object creation with constructor guard clauses so invalid instances never exist. review \u2192 I can use nameof(param) and choose ArgumentException vs InvalidOperationException accurately. review \u2192 I can define a custom domai"}, {"s": "03", "c": "03", "n": 2, "t": "From type flags to polymorphic Member hierarchies", "u": "03 \u00b7 Why Polymorphism", "b": "Session 03 \u00b7 Why Inheritance & Polymorphism Replace external type-flag conditionals with polymorphic dispatch Storing a string flag like Kind == \"staff\" forces every caller to branch. Polymorphism moves each type's rules onto its own class. // Brittle: every new member type forces edits here foreach (var m in members) "}, {"s": "03", "c": "03", "n": 3, "t": "Base classes, protected constructors, and : base(...)", "u": "03 \u00b7 Inheritance", "b": "Session 03 \u00b7 Base & Derived Classes Inherit shared state with : BaseClass and chain : base(...) C# classes support single inheritance. A derived constructor must invoke a base constructor via : base(...) so base invariants run first. public abstract class Member { public string MemberId { get; } public string FullName "}, {"s": "03", "c": "03", "n": 4, "t": "virtual, override, and extending with base.Describe()", "u": "03 \u00b7 Virtual & Override", "b": "Session 03 \u00b7 Virtual Dispatch virtual opts in, override specializes, base.Method() extends // Member.cs \u2014 shared defaults public virtual int LoanPeriodDays => 14; public virtual string Describe() => ToString(); // Student.cs \u2014 inherits LoanPeriodDays (14) and Describe() public override int MaxBooksAllowed => 3; // Staf"}, {"s": "03", "c": "03", "n": 5, "t": "Interactive Virtual Dispatch & VTable Explorer", "u": "03 \u00b7 Virtual & Override", "b": "Session 03 \u00b7 Interactive Simulation Virtual dispatch vs new hiding through List<Member> Staff.LoanPeriodDays: override Staff.LoanPeriodDays: new (hiding) Step next member Reset [0] Student (\"S-1042\", Aline) [1] Student (\"S-1098\", Bosco) [2] sealed Staff (\"T-0007\", Eric) Pattern Match & Cast Inspector ( is / as ) Compil"}, {"s": "03", "c": "03", "n": 6, "t": "abstract contracts vs sealed leaf classes", "u": "03 \u00b7 Abstract & Sealed", "b": "Session 03 \u00b7 Controlling the Hierarchy abstract enforces derived overrides; sealed closes a branch public abstract class Member { public abstract int MaxBooksAllowed { get; } // no body! public void RecordCheckout() { if (BooksCheckedOut >= MaxBooksAllowed) throw new InvalidOperationException( $\"{FullName} has reached "}, {"s": "03", "c": "03", "n": 7, "t": "Safe type checks (is / as) and shallow hierarchies", "u": "03 \u00b7 Type Safety & Design", "b": "Session 03 \u00b7 Downcasting & Hierarchy Design Inspect subtypes safely with is / as , and keep trees shallow public static void ExtendedBorrowingReport(List<Member> members) { foreach (var member in members) { if (member is Staff staff) Console.WriteLine($\"{staff.Describe()}: {staff.LoanPeriodDays}-day loans\"); } } Cast /"}, {"s": "03", "c": "03", "n": 8, "t": "Spot the bug: new hiding instead of override", "u": "03 \u00b7 Bug Check", "b": "Session 03 \u00b7 Spot the bug Click the line that silently breaks List<Member> polymorphism LibraryDesk.CheckOutAll(List<Member> members) prints due in {member.LoanPeriodDays} days . Click the line in Staff.cs that causes Staff to print 14 days instead of 30 days : namespace LibraryKiosk.Models; public sealed class Staff :"}, {"s": "03", "c": "03", "n": 9, "t": "Try it locally (10 min)", "u": "03 \u00b7 Self-Lab", "b": "Session 03 \u00b7 Self-lab Try it locally (10 min): test override vs new and is matching dotnet new console -n KioskPolyLab cd KioskPolyLab dotnet run 4 steps to verify the mechanics Define abstract class Member with a protected constructor, abstract int MaxBooksAllowed { get; } , and virtual int LoanPeriodDays => 14; . Add"}, {"s": "03", "c": "03", "n": 10, "t": "Session 03 check (1 of 2)", "u": "03 \u00b7 Quiz", "b": "Session 03 \u00b7 Check yourself (1 of 2) Constructors, polymorphic dispatch, and override vs new Context \u00b7 Session 03: inheritance (: base), protected constructors, virtual/override vs new hiding, abstract/sealed, and is/as pattern matching. 1. Member has only protected Member(string id, string name) . What happens if Stud"}, {"s": "03", "c": "03", "n": 11, "t": "Session 03 check (2 of 2)", "u": "03 \u00b7 Quiz", "b": "Session 03 \u00b7 Check yourself (2 of 2) abstract , sealed , is / as , and hierarchy design Context \u00b7 Session 03: inheritance (: base), protected constructors, virtual/override vs new hiding, abstract/sealed, and is/as pattern matching. 4. Given public abstract class Member and public sealed class Staff : Member , which st"}, {"s": "03", "c": "03", "n": 12, "t": "Session 03 knowledge checklist", "u": "03 \u00b7 Checklist", "b": "Session 03 \u00b7 Before you move on Knowledge checklist \u2014 check off what you can do unaided I can replace external type-flag conditionals with polymorphic dispatch over a base collection. review \u2192 I can chain derived constructors with : base(...) and guard shared invariants in a protected base constructor. review \u2192 I can u"}, {"s": "04", "c": "04", "n": 2, "t": "Interfaces as behavioral contracts", "u": "04 \u00b7 Interfaces", "b": "Session 04 \u00b7 Behavioral Contracts Interfaces define what a type can do , not what it is An interface declares capability signatures without instance fields, letting unrelated classes share a contract. public interface IScannable { string ScanCode(); } public class LibraryCard : IScannable { public string MemberId { get"}, {"s": "04", "c": "04", "n": 3, "t": "Single class inheritance vs multiple interfaces", "u": "04 \u00b7 Multiple Contracts", "b": "Session 04 \u00b7 Multiple Contracts One base class at most \u2014 as many interfaces as needed C# allows single class inheritance, but a class can implement multiple comma-separated contracts such as : IScannable, IPrintable . public interface IPrintable { string Print(); } public class SelfCheckoutReceipt : IScannable, IPrinta"}, {"s": "04", "c": "04", "n": 4, "t": "Abstract class vs interface \u2014 combining both", "u": "04 \u00b7 Abstract vs Interface", "b": "Session 04 \u00b7 Design Guidelines Abstract class vs interface \u2014 and combining both Dimension abstract class ( Member ) interface ( INotificationSender ) Relationship Is-a family ( Student , Staff ) Can-do capability across unrelated types Instance state Yes \u2014 holds MemberId , BooksCheckedOut No instance fields allowed ( C"}, {"s": "04", "c": "04", "n": 5, "t": "Dependency inversion via constructor injection", "u": "04 \u00b7 Dependency Inversion", "b": "Session 04 \u00b7 Dependency Inversion Depend on INotificationSender , never new Console...() Constructor injection follows the Explicit Dependencies Principle: callers supply the collaborator, so LibraryDesk never changes when transport changes. public class LibraryDesk { private readonly INotificationSender _sender; publi"}, {"s": "04", "c": "04", "n": 6, "t": "Interactive dependency inversion and test double swapper", "u": "04 \u00b7 Dependency Inversion", "b": "Session 04 \u00b7 Interactive Simulation Swap the injected INotificationSender \u2014 zero edits to LibraryDesk Inject ConsoleNotificationSender Inject SmsNotificationSender Inject FakeNotificationSender Run NotifyOverdue(members) Clear Composition root wiring (unchanged LibraryDesk ) public class LibraryDesk { private readonly "}, {"s": "04", "c": "04", "n": 7, "t": "Unit testing with xUnit and hand-written fakes", "u": "04 \u00b7 Testing with Fakes", "b": "Session 04 \u00b7 Deterministic Unit Testing Test interactions with a hand-written fake, not Console.Out Testing against ConsoleNotificationSender couples tests to global Console.Out ; a hand-written fake records calls in memory. public class FakeNotificationSender : INotificationSender { public List<LoanNotice> SentNotices"}, {"s": "04", "c": "04", "n": 8, "t": "Spot the bug: hidden concrete dependency in LibraryDesk", "u": "04 \u00b7 Bug Check", "b": "Session 04 \u00b7 Spot the bug Click the line that locks out SmsNotificationSender and test fakes Even though the field type is INotificationSender , one line below hard-wires a concrete dependency inside LibraryDesk . Click that line: public class LibraryDesk { private readonly INotificationSender _sender = new ConsoleNoti"}, {"s": "04", "c": "04", "n": 9, "t": "Try it locally (10 min)", "u": "04 \u00b7 Interfaces", "b": "Session 04 \u00b7 Self-lab Try it locally (10 min): inject a fake and assert with xUnit dotnet new xunit -n KioskContractsLab cd KioskContractsLab dotnet test 4 steps to verify dependency inversion Define INotificationSender with void Send(string recipient, string msg); . Create LibraryDesk(INotificationSender sender) with "}, {"s": "04", "c": "04", "n": 10, "t": "Session 04 check (1 of 2)", "u": "04 \u00b7 Quiz", "b": "Session 04 \u00b7 Check yourself (1 of 2) Interfaces, multiple contracts, and abstract classes Context \u00b7 Session 04: behavioral contracts (IScannable, IPrintable), abstract classes vs interfaces, constructor injection into LibraryDesk, and deterministic xUnit testing with FakeNotificationSender. 1. You write string ScanCode"}, {"s": "04", "c": "04", "n": 11, "t": "Session 04 check (2 of 2)", "u": "04 \u00b7 Quiz", "b": "Session 04 \u00b7 Check yourself (2 of 2) Dependency inversion and unit testing with fakes Context \u00b7 Session 04: behavioral contracts (IScannable, IPrintable), abstract classes vs interfaces, constructor injection into LibraryDesk, and deterministic xUnit testing with FakeNotificationSender. 4. LibraryDesk writes _sender = "}, {"s": "04", "c": "04", "n": 12, "t": "Session 04 knowledge checklist", "u": "04 \u00b7 Checklist", "b": "Session 04 \u00b7 Before you move on Knowledge checklist \u2014 check off what you can do unaided I can define an interface contract without instance fields and implement it across unrelated types. review \u2192 I can implement multiple interfaces on one class and resolve signature collisions explicitly. review \u2192 I can choose between"}, {"s": "05", "c": "05", "n": 2, "t": "Choosing List<T>, Dictionary<TKey, TValue>, and HashSet<T>", "u": "05 \u00b7 PART 01 \u00b7 Collections", "b": "Session 05 \u00b7 Generic Collections Pick the collection that matches your access pattern List<T> , Dictionary<TKey, TValue> , and HashSet<T> trade ordering and uniqueness for O(1) lookups. Collection Duplicates & Order Lookup Cost Best fit in Library Kiosk List<T> Ordered, duplicates allowed O(1) by index \u00b7 O(n) scan Shel"}, {"s": "05", "c": "05", "n": 3, "t": "Authoring generic types: Catalog<T> and Pair<TFirst, TSecond>", "u": "05 \u00b7 PART 02 \u00b7 Generics", "b": "Session 05 \u00b7 Writing Generic Types One class template, compile-time type safety, zero boxing Type parameters like <T> or <TFirst, TSecond> let one class serve any type while the compiler and CLR preserve exact types. public class Catalog<T> { private readonly List<T> _items = new(); public int Count => _items.Count; pu"}, {"s": "05", "c": "05", "n": 4, "t": "BCL delegates (Predicate<T>, Func<T, TResult>, Action<T>) and lambdas", "u": "05 \u00b7 PART 03 \u00b7 Delegates", "b": "Session 05 \u00b7 Delegates & Lambdas Pass behavior as a value with BCL generic delegates A delegate is a type-safe reference to a method. Standard BCL delegates cover almost every signature without custom delegate declarations. BCL Delegate Signature Shape Returns Library Kiosk Example Action<T> void M(T arg) (0\u201316 inputs)"}, {"s": "05", "c": "05", "n": 5, "t": "Events with +=, -=, and safe ?.Invoke dispatch", "u": "05 \u00b7 PART 04 \u00b7 Events", "b": "Session 05 \u00b7 Events Lock down subscriber lists with event and raise with ?.Invoke Adding event restricts outside callers to += and -= , protecting other subscribers from overwrite or rogue invocation. // BAD: public delegate field \u2014 any caller can wipe or fire it public Action<T>? UnsafeField; // caller could do: catal"}, {"s": "05", "c": "05", "n": 6, "t": "Interactive Collection Cost & Event Bus Simulator", "u": "05 \u00b7 Interactive Simulation", "b": "Session 05 \u00b7 Interactive Simulation Benchmark collection lookups & trace Catalog<Book>.ItemAdded 1 \u00b7 Collection Lookup Cost (ISBN) O(1) avg Dictionary.TryGetValue HashSet.Contains List.Find (scan) N = 100 N = 10,000 Hit (present) Miss (absent) 2 \u00b7 Event Bus ( Catalog<Book>.ItemAdded ) 1 subscriber += Console Logger += "}, {"s": "05", "c": "05", "n": 7, "t": "Decoupling shapes: constructor-injected interfaces vs events", "u": "05 \u00b7 \u2605 Architecture", "b": "Session 05 \u00b7 Architecture & Decoupling Constructor-injected interfaces vs C# events Interfaces and events both decouple callers from concrete implementations, but they model two distinct collaboration shapes. Dimension Constructor-injected Interface (Unit 04) C# Event (Unit 05) Cardinality Typically 1 collaborator chos"}, {"s": "05", "c": "05", "n": 8, "t": "Spot the bug: invoking an event without ?.Invoke", "u": "05 \u00b7 Bug Check", "b": "Session 05 \u00b7 Spot the bug Click the line that crashes with NullReferenceException when 0 subscribers listen Program.cs creates var books = new Catalog<Book>(); and calls books.Add(...) before attaching any += handler. Click the line in Catalog.cs that throws: namespace LibraryKiosk.Services; public class Catalog<T> { p"}, {"s": "05", "c": "05", "n": 9, "t": "Try it locally (10 min)", "u": "05 \u00b7 Self-Lab", "b": "Session 05 \u00b7 Self-lab Try it locally (10 min): test Catalog<T> , TryGetValue , and += / -= dotnet new console -n KioskCatalogLab cd KioskCatalogLab dotnet run 4 steps to verify the mechanics Build a Dictionary<string, string> of ISBNs and look up a missing ISBN with TryGetValue (no exception). Create Catalog<T> with pu"}, {"s": "05", "c": "05", "n": 10, "t": "Session 05 check (1 of 2)", "u": "05 \u00b7 Quiz", "b": "Session 05 \u00b7 Check yourself (1 of 2) Generic collections, TryGetValue , and custom generics Context \u00b7 Session 05: generic collections (List<T>, Dictionary<TKey, TValue>, HashSet<T>), custom generics, BCL delegates & lambdas, and C# events (+= / -= / ?.Invoke). 1. You look up user-entered ISBNs in a Dictionary<string, B"}, {"s": "05", "c": "05", "n": 11, "t": "Session 05 check (2 of 2)", "u": "05 \u00b7 Quiz", "b": "Session 05 \u00b7 Check yourself (2 of 2) Delegates, events, and decoupling shapes Context \u00b7 Session 05: generic collections (List<T>, Dictionary<TKey, TValue>, HashSet<T>), custom generics, BCL delegates & lambdas, and C# events (+= / -= / ?.Invoke). 4. Catalog<T>.Find takes Predicate<T> match . Which signature does Predic"}, {"s": "05", "c": "05", "n": 12, "t": "Session 05 knowledge checklist", "u": "05 \u00b7 Checklist", "b": "Session 05 \u00b7 Before you move on Knowledge checklist \u2014 check off what you can do unaided I can select between List<T>, Dictionary<TKey, TValue> (with TryGetValue), and HashSet<T> based on access pattern and lookup cost. review \u2192 I can write type-safe generic classes with single or multiple type parameters like Catalog<T"}, {"s": "06", "c": "06", "n": 2, "t": "Query vs method syntax and non-mutating pipelines", "u": "06 \u00b7 LINQ Syntax", "b": "Session 06 \u00b7 LINQ Syntax Query & method syntax compile to one non-mutating pipeline Both forms describe a read-only pipeline over IEnumerable<T> ; the compiler lowers query keywords into method calls. // Filter, sort descending, project titles (books unchanged) var methodTitles = books .Where(b => b.Pages > 300) .Order"}, {"s": "06", "c": "06", "n": 3, "t": "Deferred execution, materialization, and empty-sequence safety", "u": "06 \u00b7 Deferred vs Immediate", "b": "Session 06 \u00b7 Deferred Execution & Safety Deferred operators build a recipe; immediate ones pull values Kind Operators Execution Deferred Where , Select , OrderByDescending , GroupBy On enumeration ( foreach , ToList ) Immediate Count , Any , Average , ToList , First , FirstOrDefault Immediately at call site // Deferred"}, {"s": "06", "c": "06", "n": 4, "t": "Task, Task<T>, and non-blocking async/await", "u": "06 \u00b7 Async & Await", "b": "Session 06 \u00b7 Task Asynchronous Programming async and await yield the thread while I/O waits A Task or Task<T> is an active work handle. await pauses the method without blocking the thread or spawning extra threads. private static readonly Dictionary<string, HashSet<string>> Holdings = new() { [\"Huye\"] = new() { \"978-01"}, {"s": "06", "c": "06", "n": 5, "t": "Concurrent I/O fan-out with Select and Task.WhenAll", "u": "06 \u00b7 Concurrent Fan-Out", "b": "Session 06 \u00b7 Concurrent I/O Fan-Out Pair lazy Select with Task.WhenAll to run branch checks in parallel // Sequential: each await finishes before the next starts (~450 ms) foreach (var branch in branches) await checker.IsAvailableAsync(branch, target); // Concurrent: Select is deferred; Task.WhenAll enumerates checks, "}, {"s": "06", "c": "06", "n": 6, "t": "Interactive Deferred LINQ & Async Concurrency Timeline", "u": "06 \u00b7 Deferred & Async Lab", "b": "Session 06 \u00b7 Interactive Simulation Step through deferred LINQ evaluation & async branch concurrency 1. LINQ Deferred Pipeline 2. Async Branch Gantt (450 ms vs 150 ms) 0 executions yet Define query + Add 4th book to Catalog Materialize (.ToList) Empty filter: .First() vs .FirstOrDefault() Reset Sequential (foreach + aw"}, {"s": "06", "c": "06", "n": 7, "t": "Async pitfalls: .Result deadlocks, async void, and dropped Tasks", "u": "06 \u00b7 Async Pitfalls", "b": "Session 06 \u00b7 Async Pitfalls Three async mistakes that deadlock, crash, or silently drop failures 1. Blocking with .Result / .Wait() // TRAP: blocks captured thread bool ok = checker .IsAvailableAsync(\"Huye\", book) .Result; Why it deadlocks: the calling thread blocks waiting for the Task , while the await continuation w"}, {"s": "06", "c": "06", "n": 8, "t": "Spot the bug: sequential await inside foreach", "u": "06 \u00b7 Bug Check", "b": "Session 06 \u00b7 Spot the bug Click the line that triples branch-check latency to ~450 ms Each call to IsAvailableAsync(branch, target) takes ~150 ms across 3 independent branches ( Huye , Rukara , Nyarugenge ). Click the line that serializes them instead of running them concurrently: public static async Task<bool[]> Check"}, {"s": "06", "c": "06", "n": 9, "t": "Try it locally (10 min)", "u": "06 \u00b7 Self-Lab", "b": "Session 06 \u00b7 Self-lab Try it locally (10 min): deferred LINQ & concurrent Task.WhenAll dotnet new console -n KioskLinqAsyncLab cd KioskLinqAsyncLab dotnet run 4 steps to verify the mechanics Define var query = books.Where(b => b.Pages > 300).Select(b => b.Title); , add a 400-page book afterwards, and confirm foreach pr"}, {"s": "06", "c": "06", "n": 10, "t": "Session 06 check (1 of 2)", "u": "06 \u00b7 Quiz", "b": "Session 06 \u00b7 Check yourself (1 of 2) LINQ syntax, deferred execution, and empty-sequence safety Context \u00b7 Session 06: LINQ query vs method syntax, deferred execution vs immediate materialization, async/await TAP model, Task.WhenAll fan-out, and async pitfalls. 1. You write var top = books.Where(b => b.Pages > 300).Orde"}, {"s": "06", "c": "06", "n": 11, "t": "Session 06 check (2 of 2)", "u": "06 \u00b7 Quiz", "b": "Session 06 \u00b7 Check yourself (2 of 2) async / await , Task.WhenAll , and async pitfalls Context \u00b7 Session 06: LINQ query vs method syntax, deferred execution vs immediate materialization, async/await TAP model, Task.WhenAll fan-out, and async pitfalls. 4. Inside IsAvailableAsync , what does await Task.Delay(150); do dur"}, {"s": "06", "c": "06", "n": 12, "t": "Session 06 knowledge checklist", "u": "06 \u00b7 Checklist", "b": "Session 06 \u00b7 Before you move on Knowledge checklist \u2014 check off what you can do unaided I can write equivalent LINQ method and query pipelines without mutating the source collection. review \u2192 I can distinguish deferred operators from immediate materializers and guard empty sequences safely. review \u2192 I can explain how T"}, {"s": "07", "c": "07", "n": 2, "t": "Single Responsibility & Open/Closed in the kiosk", "u": "07 \u00b7 Single Responsibility & Open/Closed", "b": "Session 07 \u00b7 SRP & OCP One reason to change (SRP) and extension without edits (OCP) Single Responsibility Principle (SRP) A class should have one kind of work and one reason to change \u2014 avoiding \"God classes\" that mix domain rules, persistence, and I/O. Models ( Book , Member ): state & invariants Services ( LibraryDes"}, {"s": "07", "c": "07", "n": 3, "t": "Liskov Substitution: honoring base Member contracts", "u": "07 \u00b7 Liskov Substitution", "b": "Session 07 \u00b7 Liskov Substitution Principle (LSP) Any Member subtype must work wherever Member is expected If callers iterate List<Member> , every derived class must honor the base contract without weakening preconditions, strengthening limits unexpectedly, or throwing surprise exceptions. public abstract int MaxBooksAl"}, {"s": "07", "c": "07", "n": 4, "t": "Interface Segregation & Dependency Inversion", "u": "07 \u00b7 Interface Segregation & Dependency Inversion", "b": "Session 07 \u00b7 ISP & DIP Keep contracts lean (ISP) and inject abstractions at boundaries (DIP) Interface Segregation Principle (ISP) Clients should not be forced to depend on methods they do not use. Split monolithic \"fat\" interfaces into small, role-specific contracts. public interface IScannable { string ScanCode(); } "}, {"s": "07", "c": "07", "n": 5, "t": "Patterns already running: Strategy & Observer", "u": "07 \u00b7 Observer & Strategy Patterns", "b": "Session 07 \u00b7 Foundational Design Patterns You already shipped Strategy and Observer in the Library Kiosk 1. Strategy Pattern (Unit 04) Define a family of interchangeable algorithms behind an interface and inject the chosen implementation into the context. // Context delegates policy/transport to injected Strategy publi"}, {"s": "07", "c": "07", "n": 6, "t": "Repository pattern & refactoring kiosk seams", "u": "07 \u00b7 Repository & Refactoring", "b": "Session 07 \u00b7 Repository Pattern & Architectural Seams Isolate storage behind ICatalogRepository<T> The Repository pattern places an interface boundary between domain logic and persistence so POCOs ( Book , Member ) stay ignorant of SQL, JSON files, or in-memory lists. Current storage & static seams (Units 05\u201306) Catalo"}, {"s": "07", "c": "07", "n": 7, "t": "Interactive SOLID Smell-to-Pattern Refactor Workbench", "u": "07 \u00b7 Refactor Workbench", "b": "Session 07 \u00b7 Interactive Simulation SOLID Smell-to-Pattern Refactor Workbench 1. Add EmailNotificationSender 2. Add Alumnus tier 3. Swap Catalog storage 4. Add AuditLogger Before (Smell) After (SOLID + Pattern)"}, {"s": "07", "c": "07", "n": 8, "t": "Refactoring structural smells behind xUnit safety nets", "u": "07 \u00b7 Testing & Refactoring", "b": "Session 07 \u00b7 Refactoring Safely Lock behavior with xUnit tests before removing structural smells 3-step safe refactor loop Characterize: write fast, in-memory Arrange-Act-Assert xUnit [Fact] tests over current rules using fakes. Refactor one seam: replace is Staff with HasExtendedBorrowing , extract ICatalogRepository<"}, {"s": "07", "c": "07", "n": 9, "t": "Spot the bug: LSP violation in GuestMember", "u": "07 \u00b7 Bug Check", "b": "Session 07 \u00b7 Spot the bug Click the line that breaks Liskov Substitution in LibraryDesk LibraryDesk.CheckOutAll(List<Member>) calls member.RecordCheckout() on every item and only catches InvalidOperationException . Click the line that crashes that loop: , and callers only expect success or InvalidOperationException at "}, {"s": "07", "c": "07", "n": 10, "t": "Try it locally (10 min)", "u": "07 \u00b7 Refactor Lab", "b": "Session 07 \u00b7 Self-lab Try it locally (10 min): extract Repository + fix an OCP seam dotnet new xunit -n KioskSolidLab cd KioskSolidLab dotnet test 4 steps to practice SOLID refactoring Define ICatalogRepository<T> with GetAll() and Add(T item) . Implement InMemoryCatalogRepository<Book> and inject it into Catalog<Book>"}, {"s": "07", "c": "07", "n": 11, "t": "Session 07 check (1 of 2)", "u": "07 \u00b7 Quiz", "b": "Session 07 \u00b7 Check yourself (1 of 2) SRP, OCP, Liskov Substitution, ISP, and DIP Context \u00b7 Session 07: SOLID principles (SRP, OCP, LSP, ISP, DIP) and Strategy, Observer, and Repository patterns applied to the Kigali Campus Library Kiosk. 1. LibraryDesk.ExtendedBorrowingReport checks if (member is Staff staff) . Which f"}, {"s": "07", "c": "07", "n": 12, "t": "Session 07 check (2 of 2)", "u": "07 \u00b7 Quiz", "b": "Session 07 \u00b7 Check yourself (2 of 2) Strategy, Observer, Repository, and safe refactoring Context \u00b7 Session 07: SOLID principles (SRP, OCP, LSP, ISP, DIP) and Strategy, Observer, and Repository patterns applied to the Kigali Campus Library Kiosk. 4. Swapping ConsoleNotificationSender for SmsNotificationSender in Librar"}, {"s": "07", "c": "07", "n": 13, "t": "Session 07 knowledge checklist", "u": "07 \u00b7 Checklist", "b": "Session 07 \u00b7 Before you move on Knowledge checklist \u2014 check off what you can do unaided I can separate domain, reporting, and I/O responsibilities and extend member rules via polymorphism instead of type checks. review \u2192 I can design Member subtypes that honor base contracts without throwing NotSupportedException. revi"}];
+  const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const get = k => { try { return localStorage.getItem(k); } catch(e) { return null; } };
+  const setStore = (k, v) => { try { localStorage.setItem(k, v); } catch(e) {} };
+
+  function getChecks(sid) {
+    const n = CHECKLIST[sid] ? CHECKLIST[sid].items.length : 0;
+    const s = new Set();
+    try {
+      const a = JSON.parse(get(PFX + '-check-' + sid) || '[]');
+      if (Array.isArray(a)) a.forEach(i => { if (Number.isInteger(i) && i >= 0 && i < n) s.add(i); });
+    } catch(e) {}
+    return s;
+  }
+  function saveChecks(sid, s) { setStore(PFX + '-check-' + sid, JSON.stringify([...s].sort((a,b) => a - b))); }
+
+  let ckFilter = 'all';
+  const openGroups = new Set();
+  const firstSid = Object.keys(CHECKLIST)[0] || '';
+  try {
+    const last = JSON.parse(get(PFX + '-last') || 'null');
+    if (last && CHECKLIST[last.sid]) openGroups.add(last.sid);
+    else if (firstSid) openGroups.add(firstSid);
+  } catch(e) { if (firstSid) openGroups.add(firstSid); }
+
+  const ckHost = document.getElementById('hub-checklist');
+
+  function updateChecklistSummary() {
+    let totalSkills = 0, doneSkills = 0;
+    Object.keys(CHECKLIST).forEach(sid => {
+      const tot = CHECKLIST[sid].items.length;
+      const done = getChecks(sid).size;
+      totalSkills += tot;
+      doneSkills += done;
+      const badge = document.querySelector('.ck-badge[data-sid="' + sid + '"]');
+      if (badge) {
+        badge.textContent = `✓ ${done}/${tot}`;
+        badge.classList.toggle('ok', tot > 0 && done === tot);
+      }
+    });
+    const st = document.getElementById('skills-stat');
+    if (st) st.innerHTML = `<b>${doneSkills}</b> / ${totalSkills} skills checked ↓`;
+    document.getElementById('ck-f-all').textContent = `All (${totalSkills})`;
+    document.getElementById('ck-f-todo').textContent = `Still to learn (${totalSkills - doneSkills})`;
+    document.getElementById('ck-f-done').textContent = `Mastered (${doneSkills})`;
+    return { totalSkills, doneSkills };
+  }
+
+  function renderChecklist(autoOpen) {
+    const { totalSkills } = updateChecklistSummary();
+    const parts = [];
+    Object.keys(CHECKLIST).forEach(sid => {
+      const grp = CHECKLIST[sid];
+      const checked = getChecks(sid);
+      const visible = [];
+      grp.items.forEach((it, idx) => {
+        const isDone = checked.has(idx);
+        if (ckFilter === 'todo' && isDone) return;
+        if (ckFilter === 'done' && !isDone) return;
+        visible.push({ it, idx, isDone });
+      });
+      if (!visible.length) return;
+      if (autoOpen && ckFilter !== 'all') openGroups.add(sid);
+      const tot = grp.items.length, done = checked.size;
+      const rows = visible.map(({ it, idx, isDone }) => {
+        const label = 'I can ' + it.t[0].toLowerCase() + it.t.slice(1) + '.';
+        return `<label class="ck-row${isDone ? ' done' : ''}">`
+          + `<input type="checkbox" data-sid="${esc(sid)}" data-idx="${idx}"${isDone ? ' checked' : ''}>`
+          + `<span class="ck-text">${esc(label)}</span>`
+          + `<a class="ck-rev" href="${esc(sid)}/#s${it.n}">review →</a>`
+          + `</label>`;
+      }).join('');
+      const isOpen = openGroups.has(sid);
+      parts.push(
+        `<details class="ck-group" data-sid="${esc(sid)}"${isOpen ? ' open' : ''}>`
+        + `<summary><span class="ck-gcode">${esc(grp.code)}</span>`
+        + `<span class="ck-gtitle">${esc(grp.title)}</span>`
+        + `<span class="ck-gstat${done === tot ? ' ok' : ''}">${done} / ${tot}</span></summary>`
+        + `<div class="ck-rows">${rows}</div></details>`
+      );
+    });
+    if (!parts.length) {
+      const msg = ckFilter === 'done'
+        ? 'No skills checked off yet. Open a session above or check off skills here as you master them.'
+        : `All ${totalSkills} skills checked off.`;
+      ckHost.innerHTML = `<div class="ck-empty">${msg}</div>`;
+    } else {
+      ckHost.innerHTML = parts.join('');
+    }
+  }
+
+  function renderProgress() {
+    let totalSlides = 0, seenSlides = 0, totalQuizzes = 0, mastered = 0;
+    const needsReview = [];
+    Object.keys(META).forEach(sid => {
+      const m = META[sid];
+      totalSlides += m.slides;
+      let seen = 0;
+      try {
+        const p = JSON.parse(get(PFX + '-prog-' + sid) || 'null');
+        if (p && Array.isArray(p.seen)) seen = Math.min(p.seen.length, m.slides);
+      } catch(e) {}
+      seenSlides += seen;
+      const pct = Math.round(seen / m.slides * 100);
+      const pe = document.querySelector('.card-prog[data-sid="' + sid + '"]');
+      if (pe) {
+        pe.innerHTML = (seen ? `${seen}/${m.slides} pages (${pct}%)` : `${m.slides} pages · not started`)
+          + `<div class="bar${pct===100?' ok':''}"><i style="width:${pct}%"></i></div>`;
+      }
+      const qe = document.querySelector('.card-q[data-sid="' + sid + '"]');
+      if (qe) {
+        const qTags = m.sets.map(qs => {
+          totalQuizzes++;
+          const bestRaw = get(PFX + '-quiz-' + qs);
+          const lastRaw = get(PFX + '-quiz-last-' + qs);
+          const best = bestRaw !== null ? +bestRaw : null;
+          if (best !== null && best >= 5) mastered++;
+          else if (best !== null || lastRaw !== null) needsReview.push({ qs, best: best ?? +lastRaw });
+          const cls = best === null ? '' : (best >= 5 ? ' ok' : ' warn');
+          const lbl = best === null ? qs : `${qs} ${best}/6`;
+          return `<span class="qtag${cls}">${esc(lbl)}</span>`;
+        });
+        if (CHECKLIST[sid]) {
+          const tot = CHECKLIST[sid].items.length;
+          const done = getChecks(sid).size;
+          qTags.push(`<span class="qtag ck-badge${tot && done === tot ? ' ok' : ''}" data-sid="${esc(sid)}">✓ ${done}/${tot}</span>`);
+        }
+        qe.innerHTML = qTags.join('');
+      }
+    });
+
+    try {
+      const last = JSON.parse(get(PFX + '-last') || 'null');
+      if (last && META[last.sid]) {
+        const row = document.getElementById('resume-row');
+        row.innerHTML = `<span>Last viewed: <b>Session ${esc(last.code)}</b> · slide ${last.slide}/${META[last.sid].slides} (${esc(last.title)})</span>`
+          + `<a class="cta" href="${esc(last.sid)}/#s${last.slide}">Resume →</a>`;
+      }
+    } catch(e) {}
+    const overallPct = totalSlides ? Math.round(seenSlides / totalSlides * 100) : 0;
+    document.querySelector('#overall-bar i').style.width = overallPct + '%';
+    document.getElementById('overall-bar').classList.toggle('ok', overallPct === 100);
+    document.getElementById('overall-stats').innerHTML =
+      `<span><b>${seenSlides}</b> / ${totalSlides} slides viewed (${overallPct}%)</span>`
+      + `<span><b>${mastered}</b> / ${totalQuizzes} quizzes mastered (≥5/6)</span>`
+      + `<a href="#checklist" id="skills-stat" style="color:var(--ur);text-decoration:none;font-weight:700"></a>`;
+    const chips = document.getElementById('review-chips');
+    if (needsReview.length) {
+      chips.innerHTML =
+        '<span style="font-size:13px;color:#6E7276;align-self:center">Needs review:</span>'
+        + needsReview.map(x => `<a class="chip warn" href="${esc(QLINKS[x.qs] || '')}">${esc(x.qs)} (${x.best}/6) →</a>`).join('');
+    } else {
+      chips.innerHTML = '';
+    }
+    renderChecklist(false);
+  }
+
+  ckHost.addEventListener('change', e => {
+    const cb = e.target.closest('input[type="checkbox"][data-sid]');
+    if (!cb) return;
+    const sid = cb.dataset.sid, idx = Number(cb.dataset.idx);
+    const s = getChecks(sid);
+    if (cb.checked) s.add(idx); else s.delete(idx);
+    saveChecks(sid, s);
+    if (ckFilter === 'all') {
+      cb.closest('.ck-row').classList.toggle('done', cb.checked);
+      const grp = cb.closest('.ck-group');
+      const tot = CHECKLIST[sid].items.length, done = s.size;
+      const gstat = grp.querySelector('.ck-gstat');
+      if (gstat) {
+        gstat.textContent = `${done} / ${tot}`;
+        gstat.classList.toggle('ok', done === tot);
+      }
+      updateChecklistSummary();
+    } else {
+      renderChecklist(false);
+    }
+  });
+  ckHost.addEventListener('toggle', e => {
+    const d = e.target;
+    if (d && d.classList && d.classList.contains('ck-group')) {
+      if (d.open) openGroups.add(d.dataset.sid); else openGroups.delete(d.dataset.sid);
+    }
+  }, true);
+
+  document.querySelectorAll('.ck-fbtn').forEach(btn => {
+    btn.onclick = () => {
+      ckFilter = btn.dataset.f;
+      document.querySelectorAll('.ck-fbtn').forEach(b => b.classList.toggle('on', b === btn));
+      renderChecklist(true);
+    };
+  });
+  document.getElementById('ck-expand').onclick = () => {
+    Object.keys(CHECKLIST).forEach(sid => openGroups.add(sid));
+    ckHost.querySelectorAll('.ck-group').forEach(d => d.open = true);
+  };
+  document.getElementById('ck-collapse').onclick = () => {
+    openGroups.clear();
+    ckHost.querySelectorAll('.ck-group').forEach(d => d.open = false);
+  };
+  let prePrintOpen = null;
+  function openAllForPrint() {
+    prePrintOpen = new Set(openGroups);
+    ckHost.querySelectorAll('.ck-group').forEach(d => d.open = true);
+  }
+  function restoreAfterPrint() {
+    if (!prePrintOpen) return;
+    openGroups.clear();
+    prePrintOpen.forEach(sid => openGroups.add(sid));
+    ckHost.querySelectorAll('.ck-group').forEach(d => d.open = openGroups.has(d.dataset.sid));
+    prePrintOpen = null;
+  }
+  window.addEventListener('beforeprint', openAllForPrint);
+  window.addEventListener('afterprint', restoreAfterPrint);
+  document.getElementById('ck-print').onclick = () => { openAllForPrint(); window.print(); };
+
+  renderProgress();
+  window.addEventListener('pageshow', renderProgress);
+  window.addEventListener('storage', renderProgress);
+
+  const input = document.getElementById('search-input');
+  const results = document.getElementById('search-results');
+  function runSearch() {
+    const q = input.value.trim().toLowerCase();
+    if (q.length < 2) { results.innerHTML = ''; return; }
+    const terms = q.split(/\s+/).filter(Boolean);
+    const hits = [];
+    for (const item of INDEX) {
+      const hay = (item.c + ' ' + item.t + ' ' + item.u + ' ' + item.b).toLowerCase();
+      if (terms.every(t => hay.includes(t))) {
+        const titleHit = terms.some(t => item.t.toLowerCase().includes(t)) ? 2 : 0;
+        hits.push({ item, score: titleHit });
+      }
+    }
+    hits.sort((a,b) => b.score - a.score);
+    const top = hits.slice(0, 8);
+    if (!top.length) { results.innerHTML = '<div class="sr">No matching slides found.</div>'; return; }
+    results.innerHTML = top.map(({item}) =>
+      `<a class="sr" href="${item.s}/#s${item.n}"><b>Session ${esc(item.c)} · #${item.n}</b> — ${esc(item.t)}<small>${esc(item.u)}</small></a>`
+    ).join('');
+  }
+  input.addEventListener('input', runSearch);
+
+  document.getElementById('reset-progress').onclick = () => {
+    if (!confirm('Clear all saved slide progress, quiz scores, and checklist marks on this browser?')) return;
+    try {
+      Object.keys(localStorage).filter(k => k.startsWith(PFX + '-')).forEach(k => localStorage.removeItem(k));
+    } catch(e) {}
+    location.reload();
+  };
+})();
+</script>
+</body>
+</html>

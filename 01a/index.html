@@ -1,0 +1,2780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OOP With C# · Session 01A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&display=swap">
+<style>
+/* VOICE  editorial technical folio: calm, flat, exact — nothing decorative that does not teach
+   LAYOUT a clean 16:9 stage (1280x720) matching the monograph hub; under 760px a scrolling reader */
+:root{color-scheme:light;--ur:#00628B;--ur-lt:#00A1DE;--ink:#14191D;--ink2:#30383E;--muted:#5E666E;--paper:#FBF9F4;--panel:#EEF3F5;--panel2:#E0EBF0;--line:#D8D2C5;--dark:#11161A;--ghost:#18242C;--slate-lt:#A9C4D2;--gold:#E5BE01;--ok:#1B7F3B;--bad:#B3261E;--code-bg:#191E23;--sans:"Century Gothic","Didact Gothic","Questrial",Futura,"Trebuchet MS",sans-serif;--serif:"Newsreader",Georgia,"Times New Roman",serif;--mono:Consolas,"JetBrains Mono","Cascadia Mono",Menlo,monospace;--ur:#00628B;--ur-lt:#00A1DE;--ok:#1B7F3B;--bad:#B3261E;--gold:#E5BE01}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#11161A;color:var(--ink);font:18px/1.42 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+a{color:var(--ur)}
+#wrap{position:absolute;inset:0 0 52px 0;display:grid;place-items:center;overflow:hidden}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none;border-radius:2px;box-shadow:0 18px 48px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.07)}
+.slide{position:absolute;inset:0;background:var(--paper);border-radius:2px;padding:44px 64px 56px;display:none;flex-direction:column;overflow:auto;scrollbar-width:thin}
+.slide.on{display:flex;z-index:2}
+.slide.enter-next{animation:slideNext .18s ease-out both}
+.slide.enter-prev{animation:slidePrev .18s ease-out both}
+.slide.jump-in{animation:pageFade .16s ease-out both}
+@keyframes slideNext{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes slidePrev{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+@keyframes pageFade{from{opacity:0}to{opacity:1}}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .slide.enter-next,.slide.enter-prev,.slide.jump-in{animation:none!important}
+}
+.slide.dark{background:var(--dark);color:#F5F2EA}
+.slide .foot{position:absolute;left:64px;right:48px;bottom:12px;padding-top:5px;border-top:1px solid rgba(13,20,25,.10);display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:12px;letter-spacing:.12em;color:var(--muted);pointer-events:none}
+.slide .foot>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+.slide.dark .foot,.slide.title .foot,.slide.divider .foot{border-top-color:rgba(255,255,255,.14)}
+.slide .foot b{color:var(--ur);font-family:var(--serif);font-size:15.5px;letter-spacing:0;font-weight:700;white-space:nowrap;flex:none}
+.slide .foot-docs{pointer-events:auto;letter-spacing:0;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto;min-width:0;text-align:right}
+.slide .foot-docs a{color:var(--ur);text-decoration:none;font-weight:700}
+.slide .foot-docs a:hover{text-decoration:underline}
+.slide.dark .foot-docs a{color:var(--ur-lt)}
+.dq-ctx{background:var(--panel);border-left:4px solid var(--ur);border-radius:0 8px 8px 0;padding:4px 11px;margin:-4px 0 8px;font-size:13.5px;line-height:1.3;color:var(--ink2)}
+.dq-ctx b{color:var(--ur)}
+.slide.dq{padding:34px 64px 50px}
+.slide.dq h2{font-size:28px;margin:0 0 10px}
+.slide.dq .quiz{padding:10px 14px;margin:0 0 8px}
+.slide.dq .quiz .q{font-size:15.5px;margin:0 0 6px}
+.slide.dq .quiz button.o{padding:5px 10px;font-size:14.5px;min-height:34px}
+.slide.dq .quiz .why{font-size:14px;margin-top:6px;padding-top:7px}
+.slide.dark .foot b{color:var(--ur-lt)}
+.eyebrow{font-size:13.5px;font-weight:700;letter-spacing:.2em;color:var(--ur);text-transform:uppercase;margin:0 0 6px}
+.dark .eyebrow,.title .eyebrow,.divider .eyebrow{color:var(--ur-lt)}
+.title .foot,.divider .foot{color:#7F95A1}.title .foot b,.divider .foot b{color:var(--ur-lt)}
+.divider p{color:#C9D3DA}
+h1{font-family:var(--serif);font-size:56px;line-height:1.05;margin:0 0 18px;font-weight:700;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-size:32px;line-height:1.12;margin:0 0 14px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+h3{font-size:19px;margin:0 0 6px;font-weight:700;color:var(--ur)}
+.dark h2{color:#F4F8FA}
+.dark h3{color:var(--ur-lt)}
+p{margin:0 0 10px;color:var(--ink2)}
+.dark p{color:#C9D3DA}
+.lead{font-size:20.5px;color:var(--ink2)}
+ul,ol{margin:0 0 12px;padding-left:1.2em;color:var(--ink2)}
+li{margin:0 0 5px}
+li::marker{color:var(--ur)}
+code,.mono{font-family:var(--mono);font-size:.88em}
+p code,li code,td code,.note code,.why code{font-size:.8em;background:var(--panel);padding:1px 6px;border-radius:4px;color:#0B3F55}
+.dark p code,.dark li code{background:#17323D;color:#CFE9F5}
+.small{font-size:15.5px}
+.tiny{font-size:14px;color:var(--muted)}
+.grow{flex:1}
+.row{display:flex;gap:28px;align-items:flex-start}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.cols.w64{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.cols.w46{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.cols4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid rgba(0,98,139,.10);border-radius:10px;padding:16px 18px}
+.card p,.card li{font-size:16px}
+.card.white{background:#FFFDF9;border:1px solid var(--line)}
+.dark .card{background:#12242C;border-color:#1E3642}
+.dark .card p{color:#C9D3DA}
+.pill{display:inline-block;background:var(--ur);color:#fff;border-radius:99px;padding:2px 12px;font-size:14px;font-weight:700;letter-spacing:.04em}
+.pill.lt{background:var(--panel2);color:var(--ur)}
+.pill.ok{background:var(--ok)}
+.pill.bad{background:var(--bad)}
+.pill.gold{background:var(--gold);color:#111}
+.preview-tag{display:inline-block;border:1.5px dashed var(--ur);color:var(--ur);border-radius:6px;padding:2px 10px;font-size:13px;font-weight:700;letter-spacing:.08em;margin-left:10px;vertical-align:middle}
+.dark .preview-tag{border-color:var(--ur-lt);color:var(--ur-lt)}
+.note{border-left:4px solid var(--ur);background:var(--panel);padding:10px 14px;border-radius:0 8px 8px 0;font-size:16px;color:var(--ink2);margin:0 0 12px}
+.note.warn{border-color:var(--bad);background:#FBF0EE}
+.note.good{border-color:var(--ok);background:#EBF5EE}
+.note b{color:var(--ink)}
+/* code cards */
+.code{background:var(--code-bg);color:#D6D8DE;border-radius:10px;padding:12px 0;margin:0 0 10px;font:13.5px/1.48 var(--mono);overflow:hidden;position:relative;white-space:normal;box-shadow:0 2px 8px rgba(13,20,25,.08)}
+.code .ln{display:block;padding:0 16px 0 34px;text-indent:-18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.code .ln.hl{background:#264F78;box-shadow:inset 4px 0 0 var(--ur-lt)}
+.code .ln.dim{opacity:.38}
+.code .file{display:block;font:12px var(--sans);letter-spacing:.12em;color:#8A9199;padding:0 18px 8px;margin-bottom:6px;border-bottom:1px solid #2E343B;text-transform:uppercase}
+.code.sm{font-size:12.5px}
+.code.lg{font-size:16px}
+.code.xs{font-size:11.5px;line-height:1.42}
+table.tight{font-size:14px}table.tight td{padding:4px 8px}
+.tk-k{color:#569CD6}.tk-c{color:#6A9955;font-style:italic}.tk-s{color:#CE9178}.tk-n{color:#B5CEA8}.tk-t{color:#4EC9B0}.tk-f{color:#DCDCAA}.tk-a{color:#C586C0}.tk-p{color:#9CDCFE}
+/* terminal panels holding real captured output */
+.term{background:#0E1216;color:#D0D0D0;border-radius:10px;font:13px/1.42 var(--mono);padding:0 0 10px;margin:0 0 10px;overflow:auto;white-space:pre-wrap;word-break:break-word;border:1px solid #28313A}
+.term .bar{display:flex;gap:7px;align-items:center;padding:9px 12px;background:#1A2026;border-radius:10px 10px 0 0;margin-bottom:10px;font:12px var(--sans);color:#8A9199;letter-spacing:.06em;white-space:nowrap}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#FF5F57;display:inline-block}
+.term .bar i:nth-child(2){background:#FEBC2E}.term .bar i:nth-child(3){background:#28C840;margin-right:8px}
+.term .body{padding:0 16px;display:block}
+.term .cmd{color:#7FD0F5}.term .st2{color:#5FD38D;font-weight:600}.term .st4{color:#FF8A80;font-weight:600}.term .hd{color:#9AA4AD}.term .em{color:#FFE082}.term .err{color:#FF8A80}
+.term.sm{font-size:11.5px}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:0 0 12px}
+th{text-align:left;color:var(--ur);font-size:14px;letter-spacing:.1em;text-transform:uppercase;border-bottom:2px solid var(--ur);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:6px 10px;color:var(--ink2);vertical-align:top}
+.dark td{border-color:#24343B;color:#C9D3DA}
+/* step reveals */
+.step{transition:opacity .3s,transform .3s}
+.step.hide{opacity:0;transform:translateY(6px);pointer-events:none}
+/* checks: quizzes, predictions, reveals */
+.quiz{background:#FFFDF9;border:2px solid var(--ur);border-radius:12px;padding:12px 16px;margin:0 0 10px}
+.quiz .q{font-weight:700;color:var(--ink);margin:0 0 8px;font-size:17px}
+.quiz .opts{display:grid;gap:6px}
+.quiz .opts.two{grid-template-columns:1fr 1fr}
+.quiz button.o{background:var(--panel);border:2px solid transparent;border-radius:8px;padding:6px 12px;text-align:left;font-size:15px;color:var(--ink);min-height:38px}
+.quiz button.o:hover{border-color:var(--ur)}
+.quiz button.o:focus-visible,.btn:focus-visible,.tabs button:focus-visible{outline:3px solid var(--ur-lt);outline-offset:2px}
+.quiz button.o.right{background:#E8F4EC;border-color:var(--ok)}
+.quiz button.o.wrong{background:#FBECEA;border-color:var(--bad)}
+.quiz button.o .mark{float:right;font-weight:700}
+.quiz .why{display:none;margin-top:8px;font-size:15px;color:var(--ink2);border-top:1px solid var(--line);padding-top:10px}
+.quiz.done .why{display:block}
+.quiz .tagq{font-size:12px;letter-spacing:.16em;color:var(--ur);font-weight:700;text-transform:uppercase;margin-bottom:4px}
+.btn{background:var(--ur);color:#fff;border:0;border-radius:8px;padding:8px 16px;font-size:16px;font-weight:700;min-height:40px}
+.btn.ghost{background:transparent;color:var(--ur);border:2px solid var(--ur)}
+.btn.sm{font-size:14px;padding:5px 12px;min-height:34px}
+.btn:disabled{opacity:.4;cursor:default}
+.dark .btn.ghost{color:var(--ur-lt);border-color:var(--ur-lt)}
+.reveal-box{display:none}
+.reveal-box.open{display:block;animation:in .25s ease-out}
+.tabs{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}
+.tabs button{background:var(--panel);border:0;border-radius:8px 8px 0 0;padding:6px 14px;font-size:15px;font-weight:700;color:var(--ur);min-height:36px}
+.tabs button.on{background:var(--code-bg);color:#fff}
+.pane{display:none}.pane.on{display:block}
+/* Clean editorial chapter title & divider covers (matches hub header, no blue left stripe) */
+.slide.title{background:var(--dark);color:#FAF8F2;justify-content:center;padding-left:84px}
+.slide.title h1{font-size:64px;color:#FAF8F2;max-width:920px}
+.slide.title .sub{font-size:24px;color:#8BA6B5;margin-bottom:32px}
+.slide.title .who{font-family:var(--mono);font-size:15px;letter-spacing:.05em;color:#8BA6B5;line-height:1.5;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);max-width:520px}
+.slide.title .bar{display:none}
+.slide.divider{background:var(--dark);color:#FAF8F2;justify-content:center;padding-left:84px}
+.slide.divider .ghostn{position:absolute;right:40px;top:30px;font-family:var(--serif);font-size:430px;line-height:1;font-weight:700;color:var(--ghost);pointer-events:none}
+.slide.divider h1{position:relative;font-size:62px;max-width:800px;color:#fff}
+.slide.divider p{position:relative;font-size:22px;max-width:760px}
+.slide.divider .drills{position:relative;display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.slide.divider .drills span{border:1.5px solid var(--ur-lt);color:var(--ur-lt);border-radius:8px;padding:6px 12px;font-size:16px}
+.slide.divider .drills span.fut{border-style:dashed;opacity:.85}
+.slide.gold{background:var(--gold)}
+.slide.gold h2,.slide.gold p,.slide.gold li{color:#111}
+/* diagrams & widgets */
+.diagram{position:relative}
+.box{border:2px solid var(--ur);border-radius:10px;padding:8px 12px;background:#FFFDF9;font-size:15px;text-align:center}
+.box.fill{background:var(--ur);color:#fff}
+.box.soft{background:var(--panel);border-color:var(--panel2)}
+.box b{display:block}
+.arrow{color:var(--ur);font-size:26px;text-align:center;line-height:1}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.flow .box{flex:1}
+.kbd{display:inline-block;border:1px solid #888;border-bottom-width:3px;border-radius:5px;padding:0 7px;font:14px var(--mono);background:#fff;color:#111}
+.big{font-family:var(--serif);font-size:72px;font-weight:700;color:var(--ur);line-height:1}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.wg{background:#FFFDF9;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.wg label{font-size:15px;color:var(--ink2);display:block;margin-bottom:4px}
+.wg input[type=text],.wg input[type=number],.wg select{font:16px var(--mono);padding:7px 10px;border:1.5px solid var(--slate-lt);border-radius:7px;width:100%;background:#fff;color:#111}
+.wg input:focus,.wg select:focus{outline:3px solid var(--ur-lt);outline-offset:1px}
+.wg .out{font:15px/1.5 var(--mono);background:var(--code-bg);color:#D6D8DE;border-radius:8px;padding:10px 14px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;min-height:44px}
+.wg .btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.layer{border:2px solid var(--ur);border-radius:12px;padding:10px 14px 12px;margin:0;position:relative;background:#FFFDF9;transition:background .25s,box-shadow .25s}
+.layer.lit{background:#D8ECF6;box-shadow:0 0 0 4px rgba(0,161,222,.35)}
+.layer.stop{background:#FBECEA;border-color:var(--bad)}
+.layer .lt{font-size:15px;font-weight:700;color:var(--ur);margin-bottom:6px}
+.slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.slots span{font:14px var(--mono);text-align:center;padding:6px 0;border-radius:6px;background:#E8F4EC;color:#14532D;border:1px solid #B7DCC3}
+.slots span.past{background:#EEE;color:#999;border-color:#DDD;text-decoration:line-through}
+.slots span.held{background:#FFF4CC;color:#6B5500;border-color:#E5BE01}
+.idcell{font:14px var(--mono);padding:4px 8px;border-radius:5px;display:inline-block;color:#fff}
+.log{font:13.5px/1.5 var(--mono);background:#0E1216;color:#D0D0D0;border-radius:8px;padding:10px 12px;min-height:120px;max-height:230px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.log .g{color:#5FD38D}.log .r{color:#FF8A80}.log .y{color:#FFE082}.log .b{color:#7FD0F5}
+/* Folio bottom reading bar */
+#nav{position:fixed;left:0;right:0;bottom:0;height:52px;background:#0C1318;border-top:1px solid #1E2C36;display:flex;align-items:center;gap:10px;padding:0 16px;color:#C9D3DA;font-size:14px;z-index:8}
+#nav button{background:#182730;color:#E6F3FA;border:1px solid #243946;border-radius:7px;height:36px;min-width:40px;padding:0 12px;font-size:15px;transition:background .15s,border-color .15s}
+#nav button:hover{background:var(--ur);border-color:var(--ur-lt)}
+#nav button:focus-visible{outline:3px solid var(--ur-lt)}
+#prog{flex:1;height:6px;background:#1C2D37;border-radius:6px;overflow:hidden;cursor:pointer}
+#prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ur),var(--ur-lt));width:0;transition:width .28s ease}
+#count{font-variant-numeric:tabular-nums;white-space:nowrap;color:#E6F3FA;font-weight:700}
+#score{white-space:nowrap;color:var(--ur-lt)}
+#outline{position:fixed;top:0;bottom:52px;left:0;width:min(440px,92vw);background:#0D171E;color:#E6F3FA;z-index:9;overflow:auto;padding:18px 18px 30px;transform:translateX(-102%);transition:transform .25s;box-shadow:8px 0 30px rgba(0,0,0,.5);border-right:1px solid #1E313D}
+#outline.open{transform:none}
+#outline h4{margin:16px 0 6px;color:var(--ur-lt);font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+#outline a{display:block;color:#D7E3EA;text-decoration:none;padding:5px 8px;border-radius:6px;font-size:15px}
+#outline a:hover,#outline a.cur{background:#19313F;color:#fff}
+#outline a small{color:#7F95A1;margin-right:6px;font-variant-numeric:tabular-nums}
+#help{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;place-items:center;z-index:10}
+#help.open{display:grid}
+#help div{background:var(--paper);border-radius:12px;padding:24px 28px;max-width:520px;font-size:17px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+/* mobile reader mode — flat vertical reading flow */
+@media (max-width:760px){
+ body{overflow:auto;font-size:17px;background:var(--paper)}
+ #wrap{position:static;display:block}
+ #stage{width:100%;height:auto;transform:none!important;box-shadow:none;border-radius:0}
+ .slide{max-width:100%;position:relative;display:flex!important;inset:auto;min-height:0;padding:28px 18px 24px;border-radius:0;border-bottom:6px solid #151F26;box-shadow:none;overflow:visible;animation:none!important;transform:none!important}
+ table,.wg,.log,.term{display:block;overflow-x:auto;max-width:100%}
+ .slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .flow{flex-direction:column;align-items:stretch}
+ .flow .arrow{transform:rotate(90deg)}
+ .slide .foot{position:static;left:auto;right:auto;bottom:auto;margin-top:18px;flex-wrap:wrap;gap:6px 10px}
+ .slide .foot>span:first-child{white-space:normal}
+ .slide .foot-docs{white-space:normal;text-align:left;flex:1 1 100%}
+ .qs-bar span{flex:1 1 100%}
+ .cols,.cols.w64,.cols.w46,.cols3,.cols4{grid-template-columns:minmax(0,1fr)}
+ h1,.slide.title h1{font-size:38px}h2{font-size:26px}
+ .slide.divider .ghostn{font-size:180px}
+ .slide.title,.slide.divider{padding-left:28px}
+ .step.hide{opacity:1;transform:none;pointer-events:auto}
+ #nav{display:none}
+ .code{font-size:12.5px}
+ p code,li code,td code{overflow-wrap:anywhere}
+}
+#b-home{color:#fff;text-decoration:none;font-size:20px;padding:0 6px}
+.qs-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#0B3F55;color:#fff;border-radius:10px;padding:10px 16px;margin-top:10px;font-size:15px}
+.qs-bar b{font-size:16px}.qs-bar span{flex:1;color:#cfe3ec}.qs-bar .btn.ghost{color:#fff;border-color:#8FC7DD}
+.slide.dq .eyebrow::before{content:"✎ "}
+.btn.off{opacity:.35;cursor:not-allowed}
+/* Bug-line, copy button, split screens, checklist */
+.code .ln.bug-btn{display:block;width:100%;text-align:left;background:transparent;border:0;color:inherit;font:inherit;cursor:pointer;padding:2px 16px 2px 34px;text-indent:-18px}
+.code .ln.bug-btn:hover{background:#2A3A47}
+.code .ln.bug-btn.ok{background:#184D2E;box-shadow:inset 4px 0 0 #5FD38D}
+.code .ln.bug-btn.no{background:#4A2220;box-shadow:inset 4px 0 0 #FF8A80}
+.copy-btn{position:absolute;top:6px;right:10px;background:#2C3E4A;color:#D6E8F2;border:1px solid #435A68;border-radius:6px;padding:2px 9px;font:12px var(--sans);font-weight:700;cursor:pointer}
+.copy-btn:hover{background:var(--ur);color:#fff}
+.screens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.scr{background:#0E1216;color:#D0D0D0;border:2px solid #2A3A47;border-radius:8px;padding:8px 10px;font:13px/1.4 var(--mono)}
+.scr.flash{border-color:#5FD38D;background:#0F2418}
+.scr b{display:block;color:#7FD0F5;margin-bottom:3px;font-family:var(--sans);font-size:13px}
+.slide.ck{padding:36px 64px 50px}
+.slide.ck h2{font-size:29px;margin:0 0 8px}
+.ck-list{display:grid;gap:7px;margin:6px 0 10px}
+.ck-item{display:flex;align-items:flex-start;gap:10px;background:var(--panel);border:1.5px solid var(--line);border-radius:9px;padding:8px 12px;font-size:15px;line-height:1.35;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+.ck-item:hover{border-color:var(--ur)}
+.ck-item.done{background:#E8F4EC;border-color:#A7D7B8}
+.ck-item input{margin-top:3px;width:17px;height:17px;accent-color:var(--ok);flex:none;cursor:pointer}
+.ck-item .ck-txt{flex:1}
+.ck-item .ck-go{flex:none;font-size:13px;font-weight:700;color:var(--ur);text-decoration:none;white-space:nowrap;padding:1px 7px;border-radius:6px;background:#FFFDF9;border:1px solid var(--line)}
+.ck-item .ck-go:hover{border-color:var(--ur);background:#F2F9FC}
+@media(max-width:760px){.slide.ck{padding:22px 18px 24px}.slide.ck h2{font-size:23px}.ck-item{flex-wrap:wrap}.qs-bar span{flex:1 1 100%}.quiz .opts.two{grid-template-columns:1fr}.screens{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage"><section class="slide title" data-title="Session 01A">
+<div class="bar"></div>
+<p class="eyebrow">Interactive Self-Directed Course · .NET 10 · Session 01A</p>
+<h1>.NET Toolchain, Types &amp; First Program</h1>
+<p class="sub">~40 min · builds on None — first session · Practice ref: Unit 01, Drill 01 · <a href="../" style="color:inherit">all sessions</a></p>
+<p class="who">Pelin Mutanguha</p>
+</section>
+<section class="slide" data-unit="01a-ecosystem · .NET 10 Pipeline" data-title="How C# becomes machine code" data-docs="[{&quot;t&quot;: &quot;Managed Execution Process (Roslyn, CIL, CLR JIT)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/standard/managed-execution-process&quot;}, {&quot;t&quot;: &quot;MSBuild Reference for .NET SDK Projects&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props&quot;}, {&quot;t&quot;: &quot;global.json Overview &amp; SDK rollForward Policies&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/core/tools/global-json&quot;}, {&quot;t&quot;: &quot;Target Frameworks in SDK-Style Projects (net10.0)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/standard/frameworks&quot;}]">
+<p class="eyebrow">Session 01A · .NET 10 Execution Pipeline</p>
+<h2>C# is the language; .NET 10 compiles and runs it</h2>
+<p class="lead">Your source code never runs directly on the CPU. Roslyn compiles it once to portable Intermediate Language, then the CLR translates IL to native machine code at runtime.</p>
+<div class="flow" style="margin:8px 0 14px">
+  <div class="box soft"><b>1. C# Source</b>Program.cs +<br>LibraryKiosk.csproj</div>
+  <div class="arrow">→</div>
+  <div class="box fill"><b>2. Roslyn Compiler</b>Types, nullability &amp;<br>syntax checks → CIL</div>
+  <div class="arrow">→</div>
+  <div class="box"><b>3. Assembly (.dll)</b>CPU-neutral IL +<br>type metadata</div>
+  <div class="arrow">→</div>
+  <div class="box fill"><b>4. CLR &amp; JIT</b>Verifies safety, JITs to<br>native code + runs GC</div>
+</div>
+<div class="cols">
+  <div class="card">
+    <h3>Compile-time checks (Roslyn)</h3>
+    <ul>
+      <li>Enforces static types before any line runs (catches <code>CS0266</code> double-to-decimal and <code>CS0103</code> out-of-scope typos).</li>
+      <li>Runs nullable flow analysis when <code>&lt;Nullable&gt;enable&lt;/Nullable&gt;</code> is set (flags <code>CS8600</code>).</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Runtime services (CLR + BCL)</h3>
+    <ul>
+      <li><b>CLR JIT:</b> compiles each CIL method to native instructions on first call, with tiered optimization.</li>
+      <li><b>Base Class Library (BCL):</b> ships <code>System.Console</code>, <code>decimal</code>, strings, and collections out of the box.</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-unit="01a-ecosystem · Live Simulation" data-title="Interactive .NET build & type pipeline" data-docs="[{&quot;t&quot;: &quot;Managed Execution Process (Roslyn, CIL, CLR JIT)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/standard/managed-execution-process&quot;}, {&quot;t&quot;: &quot;MSBuild Reference for .NET SDK Projects&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props&quot;}, {&quot;t&quot;: &quot;global.json Overview &amp; SDK rollForward Policies&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/core/tools/global-json&quot;}, {&quot;t&quot;: &quot;Target Frameworks in SDK-Style Projects (net10.0)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/standard/frameworks&quot;}]">
+<p class="eyebrow">Session 01A · Interactive Simulation</p>
+<h2>Trace Roslyn → CIL → CLR across four kiosk snippets</h2>
+<div class="wg" data-widget="sim_01a_pipeline">
+  <div class="btns" style="margin-top:0">
+    <button type="button" class="btn sm sim-case" data-case="valid">Valid decimal (0.10m)</button>
+    <button type="button" class="btn sm ghost sim-case" data-case="cs0266">Missing m suffix (CS0266)</button>
+    <button type="button" class="btn sm ghost sim-case" data-case="intdiv">Integer division (10 / 100)</button>
+    <button type="button" class="btn sm ghost sim-case" data-case="cs8600">Unguarded ReadLine (CS8600)</button>
+  </div>
+  <div class="flow" style="margin:8px 0">
+    <div class="layer" data-stage="0" style="flex:1"><div class="lt">1. Roslyn Compile</div><div class="tiny">Syntax, type &amp; null checks</div></div>
+    <div class="arrow">→</div>
+    <div class="layer" data-stage="1" style="flex:1"><div class="lt">2. Emit CIL (.dll)</div><div class="tiny">Platform-neutral bytecode</div></div>
+    <div class="arrow">→</div>
+    <div class="layer" data-stage="2" style="flex:1"><div class="lt">3. CLR JIT &amp; Run</div><div class="tiny">Verify IL, native exec</div></div>
+  </div>
+  <div class="cols w46" style="gap:16px;align-items:stretch">
+    <div>
+      <pre class="code sm sim-code" style="margin:0 0 8px"></pre>
+      <div class="btns" style="margin:0">
+        <button type="button" class="btn sm sim-step" data-stage="0">Step 1: Compile</button>
+        <button type="button" class="btn sm sim-step" data-stage="1">Step 2: Emit IL</button>
+        <button type="button" class="btn sm sim-step" data-stage="2">Step 3: CLR Run</button>
+        <button type="button" class="btn sm ghost sim-step" data-stage="all">Run all</button>
+        <button type="button" class="btn sm ghost sim-reset">Reset</button>
+      </div>
+    </div>
+    <div class="log sim-log" style="min-height:118px;max-height:165px"></div>
+  </div>
+</div>
+</section>
+<section class="slide" data-unit="01a-cli · Project & CLI" data-title="Project anatomy: .csproj and global.json" data-docs="[{&quot;t&quot;: &quot;dotnet build Command Reference&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-build&quot;}, {&quot;t&quot;: &quot;dotnet run Command Reference&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-run&quot;}, {&quot;t&quot;: &quot;global.json Overview &amp; SDK rollForward Policies&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/core/tools/global-json&quot;}]">
+<p class="eyebrow">Session 01A · Project Anatomy</p>
+<h2>Two config files govern every .NET 10 kiosk build</h2>
+<div class="cols">
+  <div>
+    <pre class="code sm" data-lang="xml" data-file="src/LibraryKiosk.csproj" data-hl="4-7" data-copy>
+&lt;Project Sdk="Microsoft.NET.Sdk"&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;OutputType&gt;Exe&lt;/OutputType&gt;
+    &lt;TargetFramework&gt;net10.0&lt;/TargetFramework&gt;
+    &lt;ImplicitUsings&gt;enable&lt;/ImplicitUsings&gt;
+    &lt;Nullable&gt;enable&lt;/Nullable&gt;
+    &lt;RootNamespace&gt;LibraryKiosk&lt;/RootNamespace&gt;
+  &lt;/PropertyGroup&gt;
+
+&lt;/Project&gt;
+    </pre>
+    <div class="note"><b>TargetFramework (<code>net10.0</code>):</b> sets the .NET 10 API surface and runtime target. <b>ImplicitUsings</b> imports core namespaces such as <code>System</code>; <b>Nullable</b> turns null-safety into compiler warnings.</div>
+  </div>
+  <div>
+    <pre class="code sm" data-lang="json" data-file="global.json" data-copy>
+{
+  "sdk": {
+    "version": "10.0.100",
+    "rollForward": "latestFeature"
+  }
+}
+    </pre>
+    <div class="card">
+      <h3><code>global.json</code> pins the CLI SDK</h3>
+      <ul>
+        <li>Controls <b>which installed SDK</b> runs <code>dotnet build</code> and <code>dotnet run</code> — not the app's runtime target.</li>
+        <li><code>latestFeature</code> rolls forward across feature bands and patches <b>inside <code>10.0.x</code> only</b>.</li>
+        <li>If only .NET 8 or .NET 11 SDKs are present on a machine, <code>latestFeature</code> refuses to fall back to them.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-unit="01a-cli · Project & CLI" data-title="The dotnet CLI and argument forwarding" data-docs="[{&quot;t&quot;: &quot;dotnet build Command Reference&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-build&quot;}, {&quot;t&quot;: &quot;dotnet run Command Reference&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-run&quot;}, {&quot;t&quot;: &quot;global.json Overview &amp; SDK rollForward Policies&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/core/tools/global-json&quot;}]">
+<p class="eyebrow">Session 01A · dotnet CLI Workflow</p>
+<h2>Build, run, and forward arguments past <code>--</code></h2>
+<pre class="code sm" data-lang="sh" data-copy>
+$ dotnet build src/LibraryKiosk.csproj
+$ dotnet run --project src/LibraryKiosk.csproj -- L2
+$ dotnet run --project src/LibraryKiosk.csproj -- capstone
+</pre>
+<p class="small">Everything <b>before</b> <code>--</code> goes to the <code>dotnet run</code> tool (such as <code>--project</code>). Everything <b>after</b> <code>--</code> lands in your program's <code>args[]</code> array.</p>
+<div class="cols">
+  <pre class="term sm" data-title="Captured host check: dotnet build inside solution src/ (real output)" data-em="Requested SDK version: 10.0.100|global.json">
+$ dotnet build LibraryKiosk.csproj
+A compatible .NET SDK was not found.
+
+Requested SDK version: 10.0.100
+global.json file: .../global.json
+
+Installed SDKs:
+8.0.406 [/usr/local/share/dotnet/sdk]
+8.0.416 [/usr/local/share/dotnet/sdk]
+11.0.100 [/usr/local/share/dotnet/sdk]
+  </pre>
+  <pre class="term sm" data-title="dotnet run -- L2 &amp; capstone (illustrative sketch — .NET 10 SDK absent on host)" data-em="25.00 -&gt; 22.50|checkout refused">
+$ dotnet run -- L2
+=== L2: Types, Variables &amp; Operators ===
+Clean Code (464 pages): 25.00 -&gt; 22.50 after 10% off.
+
+$ dotnet run -- capstone
+=== Capstone: Kigali Campus Library Kiosk — Day One ===
+-- Attempt 1 --
+Aline Uwase checked out "Clean Code" ... — 1/3.
+...
+-- Attempt 4 --
+Aline Uwase is at the 3-book limit — checkout refused.
+  </pre>
+</div>
+</section>
+<section class="slide" data-unit="01a-console · Entry Point & I/O" data-title="Top-level statements as an entry point" data-docs="[{&quot;t&quot;: &quot;Top-Level Statements (C# Programming Guide)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/program-structure/top-level-statements&quot;}, {&quot;t&quot;: &quot;Nullable Reference Types in C#&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references&quot;}, {&quot;t&quot;: &quot;Nullable Reference Type Compiler Warnings (CS8600)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-messages/nullable-warnings&quot;}]">
+<p class="eyebrow">Session 01A · Top-Level Statements</p>
+<h2><code>Program.cs</code> is the entry point without class boilerplate</h2>
+<div class="cols w64">
+  <pre class="code sm" data-lang="cs" data-file="src/Program.cs" data-hl="1-7,11-16">
+var mode = args.Length > 0 ? args[0].ToLowerInvariant() : "capstone";
+
+switch (mode)
+{
+    case "l1": RunL1(); break;
+    case "l2": RunL2(); break;
+    default:   RunCapstone(); break;
+}
+
+void RunCapstone()
+{
+    string memberName = "Aline Uwase";
+    int maxBooks = 3, booksCheckedOut = 0;
+    for (int attempt = 1; attempt <= 4; attempt++)
+        if (booksCheckedOut < maxBooks) booksCheckedOut++;
+}
+  </pre>
+  <div>
+    <div class="card" style="margin-bottom:10px">
+      <h3>What Roslyn synthesizes</h3>
+      <ul>
+        <li>Generates the hidden <code>Program</code> class and <code>Main(string[] args)</code> entry point for one file per project.</li>
+        <li>Exposes <code>args</code> directly and allows local functions (like <code>RunCapstone()</code>) right below.</li>
+        <li>Any explicit <code>class</code> or <code>namespace</code> declarations must appear <b>after</b> all top-level statements.</li>
+      </ul>
+    </div>
+    <div class="note warn"><b>Block scope &amp; <code>CS0103</code>:</b> A variable declared inside <code>RunCapstone()</code> or an <code>if</code> block exists only inside its <code>{ ... }</code> scope. Misspelling <code>memberName</code> as <code>memberNme</code> also fails compilation with <code>CS0103</code>.</div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-unit="01a-console · Entry Point & I/O" data-title="Console I/O and nullable ReadLine guards" data-docs="[{&quot;t&quot;: &quot;Top-Level Statements (C# Programming Guide)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/program-structure/top-level-statements&quot;}, {&quot;t&quot;: &quot;Nullable Reference Types in C#&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references&quot;}, {&quot;t&quot;: &quot;Nullable Reference Type Compiler Warnings (CS8600)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-messages/nullable-warnings&quot;}]">
+<p class="eyebrow">Session 01A · Console I/O &amp; Nullability</p>
+<h2>Why <code>Console.ReadLine()</code> returns <code>string?</code>, not <code>string</code></h2>
+<div class="cols">
+  <div>
+    <pre class="code sm" data-lang="cs" data-file="Input handling with Nullable enable" data-hl="5" data-copy>
+Console.Write("Your name: ");
+
+// CS8600 warning: ReadLine() can return null on EOF
+string raw = Console.ReadLine();
+
+// Safe: ?? supplies "" if stdin closes or returns null
+string name = Console.ReadLine() ?? "";
+Console.WriteLine($"Welcome, {name}! Let's get you checked in.");
+    </pre>
+    <p class="small"><b>Trap with <code>var</code>:</b> writing <code>var input = Console.ReadLine();</code> infers <code>string?</code> (nullable), not non-nullable <code>string</code>.</p>
+  </div>
+  <div>
+    <table class="tight" style="margin-bottom:10px">
+      <tr><th>What user / stream sends</th><th><code>ReadLine()</code> returns</th><th>After <code>?? ""</code></th></tr>
+      <tr><td>Types <code>Aline</code> + Enter</td><td><code>"Aline"</code></td><td><code>"Aline"</code></td></tr>
+      <tr><td>Presses Enter immediately</td><td><code>""</code></td><td><code>""</code></td></tr>
+      <tr><td>Closed / redirected EOF</td><td><code>null</code></td><td><code>""</code></td></tr>
+    </table>
+    <button type="button" class="btn sm" data-reveal="rev-readline" data-hide="Hide write vs writeline">Compare Write vs WriteLine</button>
+    <div id="rev-readline" class="reveal-box note" style="margin-top:8px">
+      <code>Console.Write("Your name: ")</code> keeps the cursor on the same line for typing; <code>Console.WriteLine(...)</code> appends a newline after printing.
+    </div>
+  </div>
+</div>
+</section>
+<section class="slide" data-unit="01a-types · Built-In Types" data-title="Static typing, decimal vs double, and var" data-docs="[{&quot;t&quot;: &quot;Built-In Types (C# Reference)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types&quot;}, {&quot;t&quot;: &quot;Floating-Point Numeric Types (float, double, decimal)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/floating-point-numeric-types&quot;}, {&quot;t&quot;: &quot;Implicitly Typed Local Variables (var)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/implicitly-typed-local-variables&quot;}]">
+<p class="eyebrow">Session 01A · Static Types &amp; Precision</p>
+<h2>Pick the exact numeric type — never use <code>double</code> for money</h2>
+<table class="tight" style="margin-bottom:10px">
+  <tr><th>Type</th><th>Representation</th><th>Literal example</th><th>Kiosk role</th></tr>
+  <tr><td><code>int</code></td><td>32-bit signed integer</td><td><code>464</code>, <code>3</code></td><td>Page counts, book limits, loop counters</td></tr>
+  <tr><td><code>decimal</code></td><td>128-bit base-10 (28–29 digits)</td><td><code>25.00m</code>, <code>0.10m</code></td><td>Book prices, late fees, exact currency math</td></tr>
+  <tr><td><code>double</code></td><td>64-bit binary IEEE 754 (~15–17 digits)</td><td><code>0.10</code>, <code>3.14</code></td><td>Scientific / continuous measurements</td></tr>
+  <tr><td><code>string</code></td><td>UTF-16 text sequence (reference type)</td><td><code>"Clean Code"</code></td><td>Titles, ISBNs, member names</td></tr>
+  <tr><td><code>bool</code></td><td>Logical truth value</td><td><code>true</code> / <code>false</code></td><td>Checkout eligibility checks</td></tr>
+</table>
+<div class="cols">
+  <div class="card">
+    <h3>Why <code>decimal</code> requires the <code>m</code> suffix</h3>
+    <p>An unsuffixed real literal like <code>0.10</code> defaults to <code>double</code>. Because C# refuses implicit <code>double</code> → <code>decimal</code> conversion, <code>price * 0.10</code> fails with <code>CS0266</code>. Binary <code>double</code> also misrepresents base-10 fractions (<code>1.1 + 2.2 == 3.3000000000000003</code>).</p>
+  </div>
+  <div class="card">
+    <h3><code>var</code> is still strong static typing</h3>
+    <p><code>var pages = 464;</code> infers <code>int</code> at compile time — you cannot reassign <code>pages = "464"</code> later. Watch out: <code>var rate = 0.10;</code> infers <code>double</code>, so write <code>0.10m</code> when you mean <code>decimal</code>.</p>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-unit="01a-operators · Operators & Formatting" data-title="Integer division, interpolation, and :F2 formatting" data-docs="[{&quot;t&quot;: &quot;Arithmetic Operators (C# Reference)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/arithmetic-operators&quot;}, {&quot;t&quot;: &quot;String Interpolation ($\&quot;...\&quot;)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/tokens/interpolated&quot;}, {&quot;t&quot;: &quot;Standard Numeric Format Strings (:F2)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/standard/base-types/standard-numeric-format-strings&quot;}]">
+<p class="eyebrow">Session 01A · Arithmetic &amp; Formatting</p>
+<h2>Integer division truncates silently; <code>:F2</code> formats decimals</h2>
+<div class="cols">
+  <div>
+    <pre class="code sm" data-lang="cs" data-file="Arithmetic &amp; formatting in RunL2()" data-hl="4,6-7" data-copy>
+string title = "Clean Code";
+int pageCount = 464;
+decimal price = 25.00m;
+decimal discounted = price - (price * 0.10m);
+
+Console.WriteLine(
+    $"{title} ({pageCount} pages): {price:F2} -> {discounted:F2} after 10% off.");
+    </pre>
+    <div class="note"><b>String interpolation (<code>$"..."</code>):</b> embeds expressions inside <code>{...}</code>. Adding <code>:F2</code> formats fixed-point numbers to 2 decimal places using <code>CultureInfo.CurrentCulture</code>.</div>
+  </div>
+  <div>
+    <div class="card" style="margin-bottom:10px">
+      <h3>The <code>int / int</code> truncation trap</h3>
+      <p>When both operands of <code>/</code> are integers, C# discards the remainder toward zero:</p>
+      <ul>
+        <li><code>10 / 100</code> evaluates to <code>0</code> (not <code>0.1</code>) → 0% discount!</li>
+        <li><code>5 / 2</code> evaluates to <code>2</code>; write <code>5.0m / 2</code> to get <code>2.5m</code>.</li>
+      </ul>
+    </div>
+    <button type="button" class="btn sm" data-reveal="rev-div" data-hide="Hide trace">Check: what is 25.00m - 25.00m * (10 / 100)?</button>
+    <div id="rev-div" class="reveal-box note good" style="margin-top:8px">
+      Result is <b><code>25.00</code></b>: <code>(10 / 100)</code> executes integer division first, producing <code>0</code>, so <code>25.00m * 0</code> subtracts nothing. Fix with <code>10m / 100m</code> or <code>0.10m</code>.
+    </div>
+  </div>
+</div>
+</section>
+<section class="slide" data-unit="01a · Debug" data-title="Spot the bug: missing decimal suffix (CS0266)" data-docs="[{&quot;t&quot;: &quot;Top-Level Statements (C# Programming Guide)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/program-structure/top-level-statements&quot;}, {&quot;t&quot;: &quot;Built-In Types (C# Reference)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types&quot;}, {&quot;t&quot;: &quot;Standard Numeric Format Strings&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/standard/base-types/standard-numeric-format-strings&quot;}, {&quot;t&quot;: &quot;Nullable Reference Types in C#&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references&quot;}, {&quot;t&quot;: &quot;global.json Overview&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/core/tools/global-json&quot;}]">
+<p class="eyebrow">Session 01A · Spot the bug</p>
+<h2>Click the line that fails to compile with <code>CS0266</code></h2>
+<p class="small">This kiosk snippet computes a 10% late-fee discount on a book price. One line triggers a compile-time type error before the program can run.</p>
+<pre class="code bugcode" data-lang="cs" data-file="Program.cs" data-bug="4" data-why="0.10 without the m suffix is a double literal, and C# has no implicit conversion between double and decimal (CS0266). Change line 4 to: decimal discount = price * 0.10m;" data-widget="bugline">
+string title = "Clean Code";
+int pageCount = 464;
+decimal price = 25.00m;
+decimal discount = price * 0.10;
+decimal finalPrice = price - discount;
+Console.WriteLine($"{title}: {finalPrice:F2}");
+</pre>
+<div class="note bug-out">Click the buggy line above to check your diagnosis.</div>
+</section>
+
+<section class="slide" data-unit="01a · Try it locally" data-title="Try it locally (10 min)" data-docs="[{&quot;t&quot;: &quot;Top-Level Statements (C# Programming Guide)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/program-structure/top-level-statements&quot;}, {&quot;t&quot;: &quot;Built-In Types (C# Reference)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types&quot;}, {&quot;t&quot;: &quot;Standard Numeric Format Strings&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/standard/base-types/standard-numeric-format-strings&quot;}, {&quot;t&quot;: &quot;Nullable Reference Types in C#&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references&quot;}, {&quot;t&quot;: &quot;global.json Overview&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/core/tools/global-json&quot;}]">
+<p class="eyebrow">Session 01A · Self-Lab (10 min)</p>
+<h2>Build and break a tiny kiosk receipt on your machine</h2>
+<div class="cols w64">
+  <div>
+    <pre class="code sm" data-lang="sh" data-copy>
+dotnet new console -n KioskDayOne
+cd KioskDayOne
+dotnet build
+dotnet run -- capstone
+    </pre>
+    <div class="card">
+      <h3>4 steps to verify your mental model</h3>
+      <ol>
+        <li>In <code>Program.cs</code>, prompt for a member name using <code>Console.ReadLine() ?? ""</code>, then declare <code>decimal price = 25.00m;</code> and <code>int copies = 2;</code>.</li>
+        <li>Compute a 10% discount with <code>0.10m</code> and print <code>$"{name}: {discounted:F2}"</code>.</li>
+        <li>Deliberately remove <code>m</code> from <code>0.10m</code>, run <code>dotnet build</code>, and inspect <code>CS0266</code>.</li>
+        <li>Restore <code>m</code>, then temporarily replace <code>0.10m</code> with <code>10 / 100</code> to observe silent integer truncation at runtime.</li>
+      </ol>
+    </div>
+  </div>
+  <div>
+    <div class="note"><b>Optional continuity:</b> Unit 01 (<i>Drill 01: Kiosk day one</i>) applies these same building blocks — typed variables, <code>decimal</code> formatting, and a <code>for</code> loop checkout guard.</div>
+    <div class="card white">
+      <h3>Check your own output</h3>
+      <p class="small">With <code>price = 25.00m</code> and <code>0.10m</code>, your receipt must print <code>22.50</code>, not <code>25.00</code> and not <code>22.5</code>.</p>
+    </div>
+  </div>
+</div>
+</section>
+<section class="slide dq" data-unit="01a · Quiz" data-title="Session 01A check (1–3)" data-docs="[{&quot;t&quot;: &quot;Top-Level Statements (C# Programming Guide)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/program-structure/top-level-statements&quot;}, {&quot;t&quot;: &quot;Built-In Types (C# Reference)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types&quot;}, {&quot;t&quot;: &quot;Standard Numeric Format Strings&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/standard/base-types/standard-numeric-format-strings&quot;}, {&quot;t&quot;: &quot;Nullable Reference Types in C#&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references&quot;}, {&quot;t&quot;: &quot;global.json Overview&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/core/tools/global-json&quot;}]">
+<p class="eyebrow">Session 01A · Check yourself (1–3)</p>
+<h2>Toolchain, SDK pinning, and console input</h2>
+<p class="dq-ctx"><b>Context ·</b> Session 01A: Roslyn/IL/CLR, .csproj &amp; global.json, top-level Console I/O, decimal vs double, and :F2 formatting.</p>
+<div class="quiz" data-set="s01a" data-answer="b">
+  <p class="q"><b>Q1.</b> Which component compiles CIL inside a <code>.dll</code> into native machine code at runtime?</p>
+  <div class="opts two">
+    <button class="o" data-k="a">a) Roslyn during <code>dotnet build</code></button>
+    <button class="o" data-k="b">b) The CLR JIT compiler at runtime</button>
+    <button class="o" data-k="c">c) MSBuild reading <code>.csproj</code></button>
+    <button class="o" data-k="d">d) The <code>global.json</code> resolver</button>
+  </div>
+  <div class="why">Roslyn emits portable CIL (.dll); the CLR verifies IL and its JIT compiles methods to native instructions at runtime.</div>
+</div>
+<div class="quiz" data-set="s01a" data-answer="c">
+  <p class="q"><b>Q2.</b> <code>global.json</code> pins <code>10.0.100</code> (<code>rollForward: latestFeature</code>); only <code>8.0.416</code> and <code>11.0.100</code> exist. What happens?</p>
+  <div class="opts two">
+    <button class="o" data-k="a">a) Rolls forward to SDK <code>11.0.100</code></button>
+    <button class="o" data-k="b">b) Falls back to SDK <code>8.0.416</code></button>
+    <button class="o" data-k="c">c) Fails because <code>10.0.x</code> is absent</button>
+    <button class="o" data-k="d">d) Uses <code>TargetFramework</code> instead</button>
+  </div>
+  <div class="why"><code>latestFeature</code> rolls forward only within the <code>10.0</code> major.minor band, so neither 8.0 nor 11.0 matches.</div>
+</div>
+<div class="quiz" data-set="s01a" data-answer="d">
+  <p class="q"><b>Q3.</b> With <code>&lt;Nullable&gt;enable&lt;/Nullable&gt;</code>, why does <code>string name = Console.ReadLine();</code> warn <code>CS8600</code>?</p>
+  <div class="opts two">
+    <button class="o" data-k="a">a) <code>ReadLine()</code> returns <code>int</code></button>
+    <button class="o" data-k="b">b) <code>var</code> forces non-null <code>string</code></button>
+    <button class="o" data-k="c">c) <code>ReadLine()</code> throws on Enter</button>
+    <button class="o" data-k="d">d) <code>ReadLine()</code> returns <code>string?</code>; use <code>?? ""</code></button>
+  </div>
+  <div class="why">Closed/redirected stdin returns <code>null</code>, so <code>ReadLine()</code> has type <code>string?</code>. Guard with <code>?? ""</code>.</div>
+</div>
+</section>
+
+<section class="slide dq" data-unit="01a · Quiz" data-title="Session 01A check (4–6)" data-docs="[{&quot;t&quot;: &quot;Top-Level Statements (C# Programming Guide)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/program-structure/top-level-statements&quot;}, {&quot;t&quot;: &quot;Built-In Types (C# Reference)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types&quot;}, {&quot;t&quot;: &quot;Standard Numeric Format Strings&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/standard/base-types/standard-numeric-format-strings&quot;}, {&quot;t&quot;: &quot;Nullable Reference Types in C#&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references&quot;}, {&quot;t&quot;: &quot;global.json Overview&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/core/tools/global-json&quot;}]">
+<p class="eyebrow">Session 01A · Check yourself (4–6)</p>
+<h2 style="margin:0 0 6px">Types, arithmetic precision, and formatting</h2>
+<p class="dq-ctx"><b>Context ·</b> Session 01A: Roslyn/IL/CLR, .csproj &amp; global.json, top-level Console I/O, decimal vs double, and :F2 formatting.</p>
+<div class="quiz" data-set="s01a" data-answer="a" style="padding:7px 14px;margin-bottom:5px">
+  <p class="q"><b>Q4.</b> Why does <code>decimal fee = 25.00m * 0.10;</code> fail to compile with <code>CS0266</code>?</p>
+  <div class="opts two">
+    <button class="o" data-k="a">a) <code>0.10</code> is <code>double</code> (no implicit cast)</button>
+    <button class="o" data-k="b">b) <code>decimal</code> lacks a <code>*</code> operator</button>
+    <button class="o" data-k="c">c) <code>25.00m</code> is an invalid suffix</button>
+    <button class="o" data-k="d">d) C# requires <code>var</code> for decimals</button>
+  </div>
+  <div class="why">Unsuffixed real literals are <code>double</code>; C# blocks implicit <code>double</code> → <code>decimal</code>. Use <code>0.10m</code>.</div>
+</div>
+<div class="quiz" data-set="s01a" data-answer="c" style="padding:7px 14px;margin-bottom:5px">
+  <p class="q"><b>Q5.</b> What does <code>decimal total = 25.00m - (25.00m * (10 / 100));</code> store in <code>total</code>?</p>
+  <div class="opts two">
+    <button class="o" data-k="a">a) Compile error <code>CS0266</code></button>
+    <button class="o" data-k="b">b) <code>22.50m</code></button>
+    <button class="o" data-k="c">c) <code>25.00m</code> (<code>10 / 100</code> is <code>0</code>)</button>
+    <button class="o" data-k="d">d) <code>2.50m</code></button>
+  </div>
+  <div class="why"><code>10 / 100</code> divides two <code>int</code> values, truncating to <code>0</code> and silently giving 0% off.</div>
+</div>
+<div class="quiz" data-set="s01a" data-answer="b" style="padding:7px 14px;margin-bottom:5px">
+  <p class="q"><b>Q6.</b> Given <code>decimal price = 22.5m;</code> (en-US/invariant), what does <code>$"{price:F2}"</code> produce?</p>
+  <div class="opts two">
+    <button class="o" data-k="a">a) <code>"price:F2"</code></button>
+    <button class="o" data-k="b">b) <code>"22.50"</code></button>
+    <button class="o" data-k="c">c) <code>"22.5"</code></button>
+    <button class="o" data-k="d">d) <code>"$22.50"</code></button>
+  </div>
+  <div class="why"><code>$"..."</code> interpolates values and <code>:F2</code> formats two decimal places without a currency sign.</div>
+</div>
+<div class="qs-bar" data-set="s01a" style="margin-top:4px;padding:7px 14px"></div>
+</section>
+<section class="slide ck" data-unit="01A · Checklist" data-cksid="01a" data-title="Session 01A knowledge checklist" data-docs="[{&quot;t&quot;: &quot;Top-Level Statements (C# Programming Guide)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/program-structure/top-level-statements&quot;}, {&quot;t&quot;: &quot;Built-In Types (C# Reference)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types&quot;}, {&quot;t&quot;: &quot;Standard Numeric Format Strings&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/standard/base-types/standard-numeric-format-strings&quot;}, {&quot;t&quot;: &quot;Nullable Reference Types in C#&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references&quot;}, {&quot;t&quot;: &quot;global.json Overview&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/core/tools/global-json&quot;}]">
+<p class="eyebrow">Session 01A · Before you move on</p>
+<h2>Knowledge checklist — check off what you can do unaided</h2>
+<div class="ck-list" data-widget="checklist">
+<label class="ck-item"><input type="checkbox"><span class="ck-txt">I can trace how Roslyn compiles C# into IL before the CLR JIT produces native machine code.</span><a class="ck-go" href="#s2">review →</a></label>
+<label class="ck-item"><input type="checkbox"><span class="ck-txt">I can read TargetFramework, ImplicitUsings, Nullable, and global.json SDK pinning in a .NET 10 project.</span><a class="ck-go" href="#s4">review →</a></label>
+<label class="ck-item"><input type="checkbox"><span class="ck-txt">I can write top-level statements and guard Console.ReadLine() against null with ?? &quot;&quot;.</span><a class="ck-go" href="#s7">review →</a></label>
+<label class="ck-item"><input type="checkbox"><span class="ck-txt">I can choose between int, decimal (with m suffix), double, string, bool, and var inference.</span><a class="ck-go" href="#s8">review →</a></label>
+<label class="ck-item"><input type="checkbox"><span class="ck-txt">I can avoid integer division truncation and format decimal output with :F2 interpolation.</span><a class="ck-go" href="#s9">review →</a></label>
+<label class="ck-item"><input type="checkbox"><span class="ck-txt">I can diagnose and fix CS0266 double-to-decimal compiler errors from build output.</span><a class="ck-go" href="#s10">review →</a></label>
+</div>
+<div class="qs-bar ck-bar"></div>
+</section>
+<section class="slide title" data-title="End of session 01A">
+<div class="bar"></div>
+<p class="eyebrow">Session 01A · End</p>
+<h1>Questions?</h1>
+<p class="sub">Next: <a href="../01b/" style="color:inherit">Session 01B, Control Flow, Methods &amp; Debugging</a></p>
+<p class="who" style="margin-bottom:10px">Optional Classroom50 practice continuity: <a href="https://classroom50.org" target="_blank" rel="noopener" style="color:inherit">Unit 01 — .NET Ecosystem &amp; C# Fundamentals ↗</a> · <a href="https://classroom50.org" target="_blank" rel="noopener" style="color:inherit">Drill 01: Kiosk day one ↗</a></p>
+<p class="who"><a href="../" style="color:inherit">Back to all sessions</a></p>
+</section>
+<script>window.COURSE_CFG={"storagePrefix": "oopcs_", "courseEyebrow": "Interactive Self-Directed Course \u00b7 .NET 10", "courseTitle": "OOP With C#"};window.DRILLMAP={};window.DECK_META={"sid": "01a", "code": "01A", "title": ".NET Toolchain, Types & First Program"};</script>
+<script>
+// Course-specific interactive simulation widgets.
+// Register each widget by the `data-widget="name"` attribute used in your slide HTML:
+//   window.COURSE_WIDGETS.mySim = function(slide, { $, $$, esc, store }) { ... };
+window.COURSE_WIDGETS = window.COURSE_WIDGETS || {};
+
+window.COURSE_WIDGETS = window.COURSE_WIDGETS || {};
+
+window.COURSE_WIDGETS.sim_01a_pipeline = function(slide, { $, $$, esc }) {
+  const CASES = {
+    valid: {
+      label: 'Valid decimal (0.10m)',
+      code: [
+        'decimal price = 25.00m;',
+        'decimal final = price - (price * 0.10m);',
+        'Console.WriteLine($"25.00 -> {final:F2}");'
+      ],
+      roslynOk: true,
+      roslynMsg: '[Roslyn] Type check passed: decimal * decimal -> decimal. 0 warnings, 0 errors.',
+      ilMsg: '[CIL] Emitted LibraryKiosk.dll: ldloc price, ldc 0.10m, call op_Multiply, op_Subtraction.',
+      clrMsg: '[CLR JIT] Verified IL -> native arm64/x64.\nOutput: 25.00 -> 22.50'
+    },
+    cs0266: {
+      label: 'Missing m suffix (CS0266)',
+      code: [
+        'decimal price = 25.00m;',
+        'decimal final = price * 0.10; // double literal!',
+        'Console.WriteLine($"Final: {final:F2}");'
+      ],
+      roslynOk: false,
+      roslynMsg: '[Roslyn] FAIL error CS0266: Cannot implicitly convert type \'double\' to \'decimal\'.\nFix: write 0.10m so the literal is decimal, not double.',
+      ilMsg: '[CIL] Halted — no .dll emitted because Roslyn compilation failed.',
+      clrMsg: '[CLR JIT] Never reached — binary was not produced.'
+    },
+    intdiv: {
+      label: 'Integer division (10 / 100)',
+      code: [
+        'int rate = 10 / 100; // int / int truncates!',
+        'decimal final = 25.00m - (25.00m * rate);',
+        'Console.WriteLine($"25.00 -> {final:F2}");'
+      ],
+      roslynOk: true,
+      roslynMsg: '[Roslyn] Compiles cleanly (0 warnings, 0 errors): 10 / 100 has type int.',
+      ilMsg: '[CIL] Emitted IL with integer `div` (10 / 100 evaluates to 0).',
+      clrMsg: '[CLR JIT] Runs without crashing — silent logic bug!\nOutput: 25.00 -> 25.00 (0% discount applied)'
+    },
+    cs8600: {
+      label: 'Unguarded ReadLine (CS8600)',
+      code: [
+        '// <Nullable>enable</Nullable> in .csproj',
+        'string name = Console.ReadLine();',
+        'Console.WriteLine($"Welcome, {name}!");'
+      ],
+      roslynOk: true,
+      roslynWarn: true,
+      roslynMsg: '[Roslyn] WARN CS8600: Converting null literal or possible null value to non-nullable type.\nFix: Console.ReadLine() ?? ""',
+      ilMsg: '[CIL] Emitted LibraryKiosk.dll (warnings do not block IL emission unless TreatWarningsAsErrors is set).',
+      clrMsg: '[CLR JIT] If stdin hits EOF/redirect, Console.ReadLine() returns null -> name is null at runtime.'
+    }
+  };
+
+  let curKey = 'valid';
+  let stage = -1;
+
+  const codeEl = $('.sim-code', slide);
+  const logEl = $('.sim-log', slide);
+  const layers = $$('.layer[data-stage]', slide);
+  const caseBtns = $$('.sim-case', slide);
+
+  function renderCode(c) {
+    codeEl.innerHTML = c.code.map((ln, i) =>
+      `<span class="ln"><span style="opacity:.45;margin-right:8px">${i + 1}</span>${esc(ln)}</span>`
+    ).join('');
+  }
+
+  function renderState() {
+    const c = CASES[curKey];
+    caseBtns.forEach(b => {
+      const on = b.dataset.case === curKey;
+      b.classList.toggle('ghost', !on);
+    });
+    renderCode(c);
+    layers.forEach(l => {
+      const idx = Number(l.dataset.stage);
+      l.classList.remove('lit', 'stop');
+      if (stage >= idx) {
+        if (idx === 0 && !c.roslynOk) l.classList.add('stop');
+        else if (idx > 0 && !c.roslynOk) l.classList.add('stop');
+        else l.classList.add('lit');
+      }
+    });
+
+    if (stage < 0) {
+      logEl.innerHTML = `<span class="b">Selected: ${esc(c.label)}</span>\nClick a pipeline stage or "Run all" to trace Roslyn -> CIL -> CLR.`;
+      return;
+    }
+
+    const lines = [];
+    const cls0 = !c.roslynOk ? 'r' : (c.roslynWarn ? 'y' : 'g');
+    lines.push(`<span class="${cls0}">${esc(c.roslynMsg)}</span>`);
+    if (stage >= 1) {
+      lines.push(`<span class="${c.roslynOk ? 'b' : 'r'}">${esc(c.ilMsg)}</span>`);
+    }
+    if (stage >= 2) {
+      const cls2 = !c.roslynOk ? 'r' : (curKey === 'intdiv' || c.roslynWarn ? 'y' : 'g');
+      lines.push(`<span class="${cls2}">${esc(c.clrMsg)}</span>`);
+    }
+    logEl.innerHTML = lines.join('\n\n');
+  }
+
+  caseBtns.forEach(b => {
+    b.onclick = () => {
+      curKey = b.dataset.case;
+      stage = -1;
+      renderState();
+    };
+  });
+
+  $$('.sim-step', slide).forEach(b => {
+    b.onclick = () => {
+      const target = b.dataset.stage;
+      if (target === 'all') {
+        stage = 2;
+      } else {
+        const nextStage = Number(target);
+        stage = nextStage;
+      }
+      renderState();
+    };
+  });
+
+  const resetBtn = $('.sim-reset', slide);
+  if (resetBtn) {
+    resetBtn.onclick = () => {
+      stage = -1;
+      renderState();
+    };
+  }
+
+  renderState();
+};
+
+window.COURSE_WIDGETS = window.COURSE_WIDGETS || {};
+
+window.COURSE_WIDGETS.sim_01b_stepper = function(slide, { $, $$, esc }) {
+  const curSel = $('#s1b-cur', slide);
+  const maxSel = $('#s1b-max', slide);
+  const rawInp = $('#s1b-raw', slide);
+  const codePre = $('.s1b-code', slide);
+  const stackEl = $('.s1b-stack', slide);
+  const localsEl = $('.s1b-locals', slide);
+  const logEl = $('.s1b-log', slide);
+  const btnInto = $('.s1b-into', slide);
+  const btnOver = $('.s1b-over', slide);
+  const btnRun = $('.s1b-run', slide);
+  const btnReset = $('.s1b-reset', slide);
+
+  const lines = $$('.ln', codePre);
+  let st = null;
+
+  function parseCSharpInt(s) {
+    const trimmed = String(s || '').trim();
+    if (!/^[+-]?\d+$/.test(trimmed)) return { ok: false, val: 0 };
+    const n = Number(trimmed);
+    if (!Number.isSafeInteger(n) || n < -2147483648 || n > 2147483647) return { ok: false, val: 0 };
+    return { ok: true, val: n };
+  }
+
+  function reset() {
+    st = {
+      phase: 'loop_head',
+      line: 0,
+      attempt: 0,
+      rawInput: rawInp.value,
+      booksCheckedOut: Number(curSel.value),
+      maxBooks: Number(maxSel.value),
+      parsedOk: null,
+      qty: null,
+      checkResult: null,
+      inCallee: false,
+      logs: [{ cls: 'b', text: 'Paused at line 1. Press Step Into (F11), Step Over (F10), or Run.' }]
+    };
+    render();
+  }
+
+  function addLog(cls, text) {
+    st.logs.push({ cls, text });
+    if (st.logs.length > 24) st.logs.shift();
+  }
+
+  function step(into) {
+    if (!st || st.phase === 'done') return;
+
+    switch (st.phase) {
+      case 'loop_head': {
+        st.attempt += 1;
+        if (st.attempt > 2) {
+          st.phase = 'done';
+          st.line = -1;
+          addLog('b', 'for loop finished (attempt = 3 > 2).');
+        } else {
+          st.parsedOk = null;
+          st.qty = null;
+          st.checkResult = null;
+          st.phase = 'try_parse';
+          st.line = 1;
+          addLog('b', `Loop pass attempt = ${st.attempt} (<= 2 is true).`);
+        }
+        break;
+      }
+      case 'try_parse': {
+        const res = parseCSharpInt(st.rawInput);
+        st.parsedOk = res.ok;
+        st.qty = res.val;
+        if (!res.ok) {
+          addLog('r', `int.TryParse("${st.rawInput}", out qty) -> false, qty = 0.`);
+          st.phase = 'invalid_msg';
+          st.line = 2;
+        } else {
+          addLog('g', `int.TryParse("${st.rawInput}", out qty) -> true, qty = ${res.val}.`);
+          st.phase = 'call_check';
+          st.line = 5;
+        }
+        break;
+      }
+      case 'invalid_msg': {
+        addLog('y', `Console: #${st.attempt}: Invalid number`);
+        st.phase = 'break_stmt';
+        st.line = 3;
+        break;
+      }
+      case 'break_stmt': {
+        addLog('r', 'break; exits the for loop immediately.');
+        st.phase = 'done';
+        st.line = -1;
+        break;
+      }
+      case 'call_check': {
+        if (into) {
+          st.inCallee = true;
+          st.phase = 'in_trycheckout';
+          st.line = 13;
+          addLog('b', `F11 Step Into TryCheckout(current=${st.booksCheckedOut}, max=${st.maxBooks}, req=${st.qty}).`);
+        } else {
+          const ok = st.qty > 0 && st.booksCheckedOut + st.qty <= st.maxBooks;
+          st.checkResult = ok;
+          addLog(ok ? 'g' : 'r', `F10 Step Over TryCheckout(...) -> ${ok}.`);
+          if (ok) {
+            st.phase = 'inc_books';
+            st.line = 6;
+          } else {
+            st.phase = 'refused_msg';
+            st.line = 9;
+          }
+        }
+        break;
+      }
+      case 'in_trycheckout': {
+        const pos = st.qty > 0;
+        const ok = pos && (st.booksCheckedOut + st.qty <= st.maxBooks);
+        st.checkResult = ok;
+        st.inCallee = false;
+        if (!pos) {
+          addLog('r', `TryCheckout: req > 0 is false -> && short-circuits, returns false.`);
+        } else {
+          addLog(ok ? 'g' : 'r', `TryCheckout: ${st.booksCheckedOut} + ${st.qty} <= ${st.maxBooks} -> returns ${ok}.`);
+        }
+        if (ok) {
+          st.phase = 'inc_books';
+          st.line = 6;
+        } else {
+          st.phase = 'refused_msg';
+          st.line = 9;
+        }
+        break;
+      }
+      case 'inc_books': {
+        st.booksCheckedOut += st.qty;
+        addLog('g', `booksCheckedOut updated to ${st.booksCheckedOut}.`);
+        st.phase = 'ok_msg';
+        st.line = 7;
+        break;
+      }
+      case 'ok_msg': {
+        addLog('g', `Console: #${st.attempt}: OK (${st.booksCheckedOut}/${st.maxBooks})`);
+        st.phase = 'loop_head';
+        st.line = 0;
+        break;
+      }
+      case 'refused_msg': {
+        addLog('y', `Console: #${st.attempt}: Refused`);
+        st.phase = 'loop_head';
+        st.line = 0;
+        break;
+      }
+    }
+    render();
+  }
+
+  function render() {
+    lines.forEach((ln, idx) => ln.classList.toggle('hl', idx === st.line));
+
+    const frames = [];
+    if (st.inCallee) {
+      frames.push(`<div style="color:var(--ok);font-weight:700">&gt; TryCheckout(current=${st.booksCheckedOut}, max=${st.maxBooks}, req=${st.qty})</div>`);
+      frames.push(`<div style="opacity:.7">&nbsp; Main() [paused at line 6]</div>`);
+    } else if (st.phase === 'done') {
+      frames.push(`<div style="opacity:.7">Main() [exited]</div>`);
+    } else {
+      frames.push(`<div style="color:var(--ur);font-weight:700">&gt; Main() [line ${st.line + 1}]</div>`);
+    }
+    stackEl.innerHTML = frames.join('');
+
+    const qtyTxt = st.qty === null ? 'unassigned' : String(st.qty);
+    const parseTxt = st.parsedOk === null ? '—' : String(st.parsedOk);
+    const resTxt = st.checkResult === null ? '—' : String(st.checkResult);
+    localsEl.innerHTML =
+      `<div>attempt=${st.attempt || '—'} · rawInput="${esc(st.rawInput)}"</div>` +
+      `<div>booksCheckedOut=${st.booksCheckedOut} · maxBooks=${st.maxBooks}</div>` +
+      `<div>TryParse=${parseTxt} · qty=${qtyTxt} · TryCheckout=${resTxt}</div>`;
+
+    logEl.innerHTML = st.logs.map(l => `<div class="${l.cls}">${esc(l.text)}</div>`).join('');
+    logEl.scrollTop = logEl.scrollHeight;
+
+    const done = st.phase === 'done';
+    btnInto.disabled = done;
+    btnOver.disabled = done;
+    btnRun.disabled = done;
+  }
+
+  curSel.onchange = reset;
+  maxSel.onchange = reset;
+  rawInp.oninput = reset;
+  $$('.s1b-preset', slide).forEach(b => {
+    b.onclick = () => { rawInp.value = b.dataset.v; reset(); };
+  });
+  btnInto.onclick = () => step(true);
+  btnOver.onclick = () => step(false);
+  btnRun.onclick = () => {
+    let guard = 0;
+    while (st.phase !== 'done' && guard < 30) {
+      step(false);
+      guard++;
+    }
+  };
+  btnReset.onclick = reset;
+
+  reset();
+};
+
+window.COURSE_WIDGETS = window.COURSE_WIDGETS || {};
+
+window.COURSE_WIDGETS.sim_02a_memory_encap = function(slide, { $, $$, esc }) {
+  const stackEl = $('.sim-stack', slide);
+  const heapEl = $('.sim-heap', slide);
+  const heapBox = $('.sim-heap-box', slide);
+  const codeEl = $('.sim-code', slide);
+  const outEl = $('.sim-out', slide);
+  const modeBtns = $$('[data-mode]', slide);
+
+  const state = {
+    mode: 'public',
+    limitA: 3,
+    limitB: 3,
+    intCopied: false,
+    aliased: false,
+    checkedOut: 0,
+    corrupted: false,
+    blocked: false,
+    lastLine: 'Initialized Member("Amina", "student") on the managed heap @0x1040.',
+    codeLines: [
+      'int limitA = 3;',
+      'int limitB = limitA;',
+      'var m1 = new Member("Amina", "student");',
+      'Member? m2 = null;'
+    ]
+  };
+
+  function reset(keepMode) {
+    const mode = keepMode ? state.mode : 'public';
+    state.mode = mode;
+    state.limitA = 3;
+    state.limitB = 3;
+    state.intCopied = false;
+    state.aliased = false;
+    state.checkedOut = 0;
+    state.corrupted = false;
+    state.blocked = false;
+    state.lastLine = mode === 'public'
+      ? 'Mode: public fields. Member.BooksCheckedOut is unprotected.'
+      : 'Mode: { get; private set; } + RecordCheckout(). External writes fail at compile time (CS0272).';
+    state.codeLines = [
+      mode === 'public'
+        ? '// public int BooksCheckedOut;'
+        : '// public int BooksCheckedOut { get; private set; }',
+      'int limitA = 3; int limitB = limitA;',
+      'var m1 = new Member("Amina", "student");',
+      'Member? m2 = null;'
+    ];
+    render();
+  }
+
+  function render() {
+    modeBtns.forEach(b => {
+      const active = b.dataset.mode === state.mode;
+      b.classList.toggle('ghost', !active);
+    });
+
+    const m2Target = state.aliased ? 'ref @0x1040 (alias of m1)' : 'null';
+    stackEl.innerHTML = [
+      `<div><span style="color:var(--ur)">limitA</span> (int, stack) = <b>${state.limitA}</b></div>`,
+      `<div><span style="color:var(--ur)">limitB</span> (int, stack) = <b>${state.limitB}</b>${state.intCopied ? ' <span class="ok">(limitA stayed 3)</span>' : ''}</div>`,
+      `<div><span style="color:var(--ur)">m1</span> (Member ref) ──▶ <b>@0x1040</b></div>`,
+      `<div><span style="color:var(--ur)">m2</span> (Member ref) ──▶ <b>${esc(m2Target)}</b></div>`
+    ].join('');
+
+    let badge = '<span class="pill ok" style="font-size:12px;padding:1px 8px">VALID STATE</span>';
+    if (state.corrupted) {
+      badge = '<span class="pill bad" style="font-size:12px;padding:1px 8px">CORRUPTED (-3!)</span>';
+    } else if (state.blocked) {
+      badge = '<span class="pill" style="font-size:12px;padding:1px 8px;background:var(--gold);color:#111">CS0272 BLOCKED</span>';
+    }
+
+    heapBox.style.borderColor = state.corrupted ? 'var(--bad)' : 'var(--ur)';
+    heapEl.innerHTML = [
+      `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><b>Member @0x1040</b>${badge}</div>`,
+      `<div>FullName: "Amina"</div>`,
+      `<div>Kind: "student" (limit: 3)</div>`,
+      `<div>BooksCheckedOut: <b>${state.checkedOut}</b> (${state.mode === 'public' ? 'public field' : 'get; private set;'})</div>`,
+      state.aliased ? `<div class="ok" style="margin-top:3px">m1.BooksCheckedOut == m2.BooksCheckedOut == ${state.checkedOut}</div>` : ''
+    ].join('');
+
+    codeEl.innerHTML = state.codeLines.map((l, idx) => {
+      const hl = idx === state.codeLines.length - 1 ? ' hl' : '';
+      return `<span class="ln${hl}">${esc(l)}</span>`;
+    }).join('');
+
+    const statusTag = state.corrupted
+      ? 'ERR  '
+      : state.blocked
+        ? 'CS0272'
+        : 'OK   ';
+    outEl.textContent = `[${statusTag}] ${state.lastLine}`;
+  }
+
+  modeBtns.forEach(b => {
+    b.onclick = () => {
+      state.mode = b.dataset.mode;
+      reset(true);
+    };
+  });
+
+  $$('[data-act]', slide).forEach(btn => {
+    btn.onclick = () => {
+      const act = btn.dataset.act;
+      state.blocked = false;
+      if (act === 'reset') {
+        reset(true);
+        return;
+      }
+      if (act === 'copyInt') {
+        state.limitB = 5;
+        state.intCopied = true;
+        state.codeLines = [
+          'int limitA = 3;',
+          'int limitB = limitA; // value copy',
+          'limitB = 5;          // limitA stays 3'
+        ];
+        state.lastLine = 'Value copy: limitB changed to 5 on the stack; limitA remains 3.';
+      } else if (act === 'aliasRef') {
+        state.aliased = true;
+        state.codeLines = [
+          'var m1 = new Member("Amina", "student");',
+          'Member m2 = m1; // reference copy -> same heap object'
+        ];
+        state.lastLine = 'Reference copy: m1 and m2 now point to the same Member @0x1040 on the heap.';
+      } else if (act === 'checkout') {
+        if (!state.aliased) {
+          state.aliased = true;
+        }
+        if (state.corrupted) {
+          state.checkedOut = 0;
+          state.corrupted = false;
+        }
+        if (state.checkedOut >= state.limitA) {
+          state.lastLine = `InvalidOperationException: Amina reached the ${state.limitA}-book limit.`;
+          state.codeLines = [
+            'm2.RecordCheckout(limitA);',
+            `// throws InvalidOperationException (count=${state.checkedOut} >= ${state.limitA})`
+          ];
+        } else {
+          state.checkedOut += 1;
+          state.codeLines = [
+            'Member m2 = m1;',
+            'm2.RecordCheckout(limitA);',
+            `// m1.BooksCheckedOut is now ${state.checkedOut}`
+          ];
+          state.lastLine = `m2.RecordCheckout(${state.limitA}) mutated @0x1040 -> both m1 and m2 see BooksCheckedOut = ${state.checkedOut}.`;
+        }
+      } else if (act === 'badWrite') {
+        if (state.mode === 'public') {
+          state.checkedOut = -3;
+          state.corrupted = true;
+          state.codeLines = [
+            '// Unsafe public field allows external write:',
+            'm1.BooksCheckedOut = -3; // compiles! invariant broken'
+          ];
+          state.lastLine = 'Compiled and corrupted @0x1040: BooksCheckedOut is now -3 because the field is public.';
+        } else {
+          state.blocked = true;
+          state.codeLines = [
+            '// { get; private set; } blocks external write:',
+            'm1.BooksCheckedOut = -3; // ERROR CS0272'
+          ];
+          state.lastLine = "Blocked at compile time: CS0272 'Member.BooksCheckedOut' set accessor is inaccessible.";
+        }
+      }
+      render();
+    };
+  });
+
+  reset(false);
+};
+
+window.COURSE_WIDGETS = window.COURSE_WIDGETS || {};
+
+window.COURSE_WIDGETS.sim_02b_unwinder = function(slide, { $, $$, esc }) {
+  const framesEl = $('.sim-frames', slide);
+  const heapBox = $('.sim-heap-status', slide);
+  const heapEl = $('.sim-heap', slide);
+  const codeEl = $('.sim-code', slide);
+  const outEl = $('.sim-out', slide);
+  const caseBtns = $$('[data-case]', slide);
+  const stepBtn = $('[data-step]', slide);
+
+  const CASES = {
+    valid: {
+      label: 'Valid checkout',
+      code: [
+        'var b = new Book("Clean Code", "978-0-13-235088-4", 464);',
+        'var m = new Member("Aline Uwase", "student");',
+        'm.RecordCheckout(3); // 1/3',
+        '// No exception thrown -> catch skipped -> finally runs'
+      ],
+      steps: [
+        {
+          hl: 0,
+          frames: [
+            { name: 'Book.ctor("Clean Code", 464)', state: 'ok', msg: 'Guards passed -> Book allocated' },
+            { name: 'RunKiosk() [try]', state: 'active', msg: 'Constructing Book...' }
+          ],
+          heap: { status: 'ok', text: 'Book("Clean Code", 464p) allocated on heap.' },
+          out: '[TRY  ] Book("Clean Code", ..., 464) passed both guard clauses.'
+        },
+        {
+          hl: 1,
+          frames: [
+            { name: 'Member.ctor("Aline Uwase", "student")', state: 'ok', msg: 'Guards passed -> Member allocated' },
+            { name: 'RunKiosk() [try]', state: 'active', msg: 'Constructing Member...' }
+          ],
+          heap: { status: 'ok', text: 'Book @0x2010 + Member("Aline Uwase", "student", 0/3) valid.' },
+          out: '[TRY  ] Member("Aline Uwase", "student") initialized with BooksCheckedOut = 0.'
+        },
+        {
+          hl: 2,
+          frames: [
+            { name: 'Member.RecordCheckout(3)', state: 'ok', msg: '0 < 3 -> BooksCheckedOut = 1' },
+            { name: 'RunKiosk() [try]', state: 'ok', msg: 'try completed without throwing' }
+          ],
+          heap: { status: 'ok', text: 'Member.BooksCheckedOut = 1/3 (valid state).' },
+          out: '[OK   ] Aline Uwase checked out Clean Code (1/3).'
+        },
+        {
+          hl: 3,
+          frames: [
+            { name: 'RunKiosk() [finally]', state: 'ok', msg: 'All catch blocks skipped -> finally ran' }
+          ],
+          heap: { status: 'ok', text: 'All objects valid; cleanup complete.' },
+          out: '[FIN  ] finally { Console.WriteLine("Log closed."); } ran cleanly.'
+        }
+      ]
+    },
+    emptyTitle: {
+      label: 'Empty title ("")',
+      code: [
+        'var b = new Book("", "978-0-13-235088-4", 464);',
+        '// Throws ArgumentException("Title cannot be empty.", nameof(title))',
+        'catch (ArgumentException ex) { Console.WriteLine(ex.Message); }',
+        'finally { Console.WriteLine("Log closed."); }'
+      ],
+      steps: [
+        {
+          hl: 0,
+          frames: [
+            { name: 'Book.ctor("", 464)', state: 'active', msg: 'Checking string.IsNullOrWhiteSpace(title)...' },
+            { name: 'RunKiosk() [try]', state: 'active', msg: 'Waiting on new Book(...)' }
+          ],
+          heap: { status: 'warn', text: 'Guard running BEFORE Title/Isbn/Pages assignment.' },
+          out: '[GUARD] string.IsNullOrWhiteSpace("") is true!'
+        },
+        {
+          hl: 1,
+          frames: [
+            { name: 'Book.ctor("", 464)', state: 'err', msg: 'THREW ArgumentException (ParamName: "title")' },
+            { name: 'RunKiosk() [try]', state: 'err', msg: 'Remaining try lines skipped; unwinding...' }
+          ],
+          heap: { status: 'err', text: 'ABORTED: no invalid Book object exists on the heap.' },
+          out: '[THROW] ArgumentException: Title cannot be empty. (Parameter \'title\')'
+        },
+        {
+          hl: 2,
+          frames: [
+            { name: 'catch (ArgumentException ex)', state: 'ok', msg: 'MATCHED! Handled at boundary' }
+          ],
+          heap: { status: 'err', text: 'b was never assigned; heap stays clean.' },
+          out: '[CATCH] Matched catch (ArgumentException ex) -> logged parameter error.'
+        },
+        {
+          hl: 3,
+          frames: [
+            { name: 'finally { ... }', state: 'ok', msg: 'Guaranteed cleanup executed' }
+          ],
+          heap: { status: 'err', text: 'No invalid Book created; finally completed.' },
+          out: '[FIN  ] finally ran after catch (ArgumentException ex).'
+        }
+      ]
+    },
+    badPages: {
+      label: 'Pages <= 0 (-12)',
+      code: [
+        'var b = new Book("Clean Code", "978-0-13-235088-4", -12);',
+        '// Throws ArgumentException("Pages must be positive.", nameof(pages))',
+        'catch (ArgumentException ex) { Console.WriteLine(ex.Message); }',
+        'finally { Console.WriteLine("Log closed."); }'
+      ],
+      steps: [
+        {
+          hl: 0,
+          frames: [
+            { name: 'Book.ctor("Clean Code", -12)', state: 'active', msg: 'title OK; checking pages <= 0...' },
+            { name: 'RunKiosk() [try]', state: 'active', msg: 'Waiting on new Book(...)' }
+          ],
+          heap: { status: 'warn', text: 'Title guard passed; pages guard running before assignment.' },
+          out: '[GUARD] pages (-12) <= 0 is true!'
+        },
+        {
+          hl: 1,
+          frames: [
+            { name: 'Book.ctor("Clean Code", -12)', state: 'err', msg: 'THREW ArgumentException (ParamName: "pages")' },
+            { name: 'RunKiosk() [try]', state: 'err', msg: 'Unwinding frame to RunKiosk()...' }
+          ],
+          heap: { status: 'err', text: 'ABORTED: Book("Clean Code", -12) rejected before birth.' },
+          out: '[THROW] ArgumentException: Pages must be positive. (Parameter \'pages\')'
+        },
+        {
+          hl: 2,
+          frames: [
+            { name: 'catch (ArgumentException ex)', state: 'ok', msg: 'MATCHED! Caller input rejected' }
+          ],
+          heap: { status: 'err', text: 'Heap never holds a Book with Pages = -12.' },
+          out: '[CATCH] Matched catch (ArgumentException ex).'
+        },
+        {
+          hl: 3,
+          frames: [
+            { name: 'finally { ... }', state: 'ok', msg: 'Guaranteed cleanup executed' }
+          ],
+          heap: { status: 'err', text: 'Heap clean; finally ran.' },
+          out: '[FIN  ] finally { Console.WriteLine("Log closed."); } executed.'
+        }
+      ]
+    },
+    badKind: {
+      label: 'Kind "guest"',
+      code: [
+        'var m = new Member("Aline Uwase", "guest");',
+        '// Throws InvalidMemberException("Unknown member kind: \'guest\'.")',
+        'catch (ArgumentException ex) { /* skipped */ }',
+        'catch (InvalidMemberException ex) { Console.WriteLine(ex.Message); }',
+        'finally { Console.WriteLine("Log closed."); }'
+      ],
+      steps: [
+        {
+          hl: 0,
+          frames: [
+            { name: 'Member.ctor("Aline Uwase", "guest")', state: 'err', msg: 'THREW InvalidMemberException' },
+            { name: 'RunKiosk() [try]', state: 'err', msg: 'Aborted Member construction' }
+          ],
+          heap: { status: 'err', text: 'ABORTED: Member("Aline Uwase", "guest") never allocated.' },
+          out: '[THROW] InvalidMemberException: Unknown member kind: \'guest\'.'
+        },
+        {
+          hl: 2,
+          frames: [
+            { name: 'catch (ArgumentException ex)', state: 'skip', msg: 'SKIPPED (InvalidMemberException : Exception, not ArgumentException)' }
+          ],
+          heap: { status: 'err', text: 'Still unwinding stack for matching catch...' },
+          out: '[SKIP ] catch (ArgumentException) does not match InvalidMemberException.'
+        },
+        {
+          hl: 3,
+          frames: [
+            { name: 'catch (InvalidMemberException ex)', state: 'ok', msg: 'MATCHED domain exception by name!' }
+          ],
+          heap: { status: 'err', text: 'No invalid Member exists on heap.' },
+          out: '[CATCH] Matched catch (InvalidMemberException ex) -> prompt valid kind.'
+        },
+        {
+          hl: 4,
+          frames: [
+            { name: 'finally { ... }', state: 'ok', msg: 'Guaranteed cleanup executed' }
+          ],
+          heap: { status: 'err', text: 'Cleanup finished.' },
+          out: '[FIN  ] finally { Console.WriteLine("Log closed."); } executed.'
+        }
+      ]
+    },
+    overLimit: {
+      label: '4th checkout (3/3)',
+      code: [
+        'var m = new Member("Aline Uwase", "student"); // 3 checkouts OK',
+        'm.RecordCheckout(3); // attempt #4 when BooksCheckedOut == 3',
+        'catch (InvalidOperationException ex) { Console.WriteLine(ex.Message); }',
+        'finally { Console.WriteLine("Log closed."); }'
+      ],
+      steps: [
+        {
+          hl: 0,
+          frames: [
+            { name: 'Member @0x2080', state: 'ok', msg: 'Valid student member; BooksCheckedOut == 3' },
+            { name: 'RunKiosk() [try]', state: 'active', msg: 'Attempt 4: calling RecordCheckout(3)' }
+          ],
+          heap: { status: 'ok', text: 'Member("Aline Uwase", "student", BooksCheckedOut: 3/3).' },
+          out: '[TRY  ] Member is valid, but BooksCheckedOut (3) >= maxBooksAllowed (3).'
+        },
+        {
+          hl: 1,
+          frames: [
+            { name: 'Member.RecordCheckout(3)', state: 'err', msg: 'THREW InvalidOperationException (state forbids action)' },
+            { name: 'RunKiosk() [try]', state: 'err', msg: 'Unwinding to matching catch...' }
+          ],
+          heap: { status: 'ok', text: 'State preserved: BooksCheckedOut remains 3 (never becomes 4!).' },
+          out: '[THROW] InvalidOperationException: Aline Uwase has reached the 3-book limit.'
+        },
+        {
+          hl: 2,
+          frames: [
+            { name: 'catch (InvalidOperationException ex)', state: 'ok', msg: 'MATCHED! Refusal printed cleanly' }
+          ],
+          heap: { status: 'ok', text: 'BooksCheckedOut is still 3/3.' },
+          out: '[CATCH] Checkout refused: Aline Uwase has reached the 3-book limit.'
+        },
+        {
+          hl: 3,
+          frames: [
+            { name: 'finally { ... }', state: 'ok', msg: 'Guaranteed cleanup executed' }
+          ],
+          heap: { status: 'ok', text: 'Member state intact at 3/3; finally ran.' },
+          out: '[FIN  ] finally { Console.WriteLine("Log closed."); } executed.'
+        }
+      ]
+    }
+  };
+
+  let curCase = 'valid';
+  let curStep = 0;
+
+  function render() {
+    const spec = CASES[curCase];
+    const step = spec.steps[curStep];
+
+    caseBtns.forEach(b => {
+      b.classList.toggle('ghost', b.dataset.case !== curCase);
+    });
+
+    stepBtn.textContent = curStep < spec.steps.length - 1
+      ? `Step unwind (${curStep + 1}/${spec.steps.length})`
+      : 'Restart trace';
+
+    framesEl.innerHTML = step.frames.map(f => {
+      const bg = f.state === 'err' ? '#FBECEA' : f.state === 'ok' ? '#E8F4EC' : f.state === 'skip' ? '#F3F4F6' : '#FFF8E1';
+      const bd = f.state === 'err' ? 'var(--bad)' : f.state === 'ok' ? 'var(--ok)' : f.state === 'skip' ? '#CCC' : 'var(--gold)';
+      const col = f.state === 'err' ? 'var(--bad)' : f.state === 'ok' ? 'var(--ok)' : f.state === 'skip' ? 'var(--muted)' : 'var(--ink)';
+      return `<div style="border-left:4px solid ${bd};background:${bg};padding:4px 8px;border-radius:4px">
+        <b style="color:${col}">${esc(f.name)}</b> — ${esc(f.msg)}
+      </div>`;
+    }).join('');
+
+    const hColor = step.heap.status === 'err' ? 'var(--bad)' : step.heap.status === 'ok' ? 'var(--ok)' : 'var(--ur)';
+    heapBox.style.borderColor = hColor;
+    heapEl.innerHTML = `<span style="color:${hColor};font-weight:700">${esc(step.heap.text)}</span>`;
+
+    codeEl.innerHTML = spec.code.map((l, idx) => {
+      const cls = idx === step.hl ? ' hl' : '';
+      return `<span class="ln${cls}">${esc(l)}</span>`;
+    }).join('');
+
+    outEl.textContent = `Step ${curStep + 1}/${spec.steps.length} · ${step.out}`;
+  }
+
+  caseBtns.forEach(btn => {
+    btn.onclick = () => {
+      curCase = btn.dataset.case;
+      curStep = btn.dataset.case === 'valid' ? 0 : 1;
+      if (curCase === 'valid') curStep = 0;
+      render();
+    };
+  });
+
+  stepBtn.onclick = () => {
+    const len = CASES[curCase].steps.length;
+    curStep = (curStep + 1) % len;
+    render();
+  };
+
+  render();
+};
+
+window.COURSE_WIDGETS = window.COURSE_WIDGETS || {};
+
+window.COURSE_WIDGETS.sim_03_vtable = function(slide, { $, $$, esc }) {
+  const codeEl = $('.sim-code', slide);
+  const vtableEl = $('.sim-vtable', slide);
+  const castEl = $('.sim-cast', slide);
+  const outEl = $('.sim-out', slide);
+  const modeBtns = $$('[data-mode]', slide);
+  const idxBtns = $$('[data-idx]', slide);
+
+  const members = [
+    {
+      idx: 0,
+      runtimeType: 'Student',
+      sealed: false,
+      id: 'S-1042',
+      name: 'Aline Uwase',
+      maxBooks: 3,
+      overrideDays: 14,
+      daysSlotSource: 'Member.LoanPeriodDays (inherited)',
+      describeOverride: 'Aline Uwase (S-1042)',
+      describeSlotSource: 'Member.Describe() (inherited)'
+    },
+    {
+      idx: 1,
+      runtimeType: 'Student',
+      sealed: false,
+      id: 'S-1098',
+      name: 'Bosco Habimana',
+      maxBooks: 3,
+      overrideDays: 14,
+      daysSlotSource: 'Member.LoanPeriodDays (inherited)',
+      describeOverride: 'Bosco Habimana (S-1098)',
+      describeSlotSource: 'Member.Describe() (inherited)'
+    },
+    {
+      idx: 2,
+      runtimeType: 'Staff',
+      sealed: true,
+      id: 'T-0007',
+      name: 'Eric Niyonzima',
+      maxBooks: 10,
+      overrideDays: 30,
+      daysSlotSource: 'Staff.LoanPeriodDays (vtable slot overridden)',
+      describeOverride: 'Eric Niyonzima (T-0007) — staff',
+      describeSlotSource: 'Staff.Describe() -> base.Describe() + " — staff"'
+    }
+  ];
+
+  const state = { mode: 'override', idx: 0 };
+
+  function render() {
+    const m = members[state.idx];
+    const isStaff = m.runtimeType === 'Staff';
+    const isHide = state.mode === 'new';
+
+    modeBtns.forEach(b => b.classList.toggle('ghost', b.dataset.mode !== state.mode));
+    idxBtns.forEach(b => b.classList.toggle('ghost', Number(b.dataset.idx) !== state.idx));
+
+    const dispatchedDays = isStaff ? (isHide ? 14 : 30) : 14;
+    const daysSource = isStaff && isHide
+      ? 'Member.LoanPeriodDays (static bind — Staff.new hidden!)'
+      : m.daysSlotSource;
+
+    const lines = [
+      `// List<Member> members[0..2]`,
+      `Member member = members[${m.idx}]; // new ${m.runtimeType}("${m.id}", "${m.name}")`,
+      isStaff
+        ? (isHide
+          ? `// Staff.cs: public new int LoanPeriodDays => 30;`
+          : `// Staff.cs: public override int LoanPeriodDays => 30;`)
+        : `// Student.cs inherits Member.LoanPeriodDays => 14;`,
+      `int days = member.LoanPeriodDays; // -> ${dispatchedDays}`,
+      `string label = member.Describe(); // -> "${m.describeOverride}"`
+    ];
+
+    codeEl.innerHTML = lines.map((l, i) => {
+      const hl = i === 3 ? ' hl' : '';
+      return `<span class="ln${hl}">${esc(l)}</span>`;
+    }).join('');
+
+    const daysBadge = isStaff && isHide
+      ? `<span class="pill bad" style="font-size:12px;padding:1px 8px">HIDDEN (returns 14!)</span>`
+      : `<span class="pill ok" style="font-size:12px;padding:1px 8px">DISPATCH -> ${dispatchedDays}d</span>`;
+
+    vtableEl.innerHTML = [
+      `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><b>Compile-time: Member · Runtime: ${m.sealed ? 'sealed ' : ''}${m.runtimeType}</b>${daysBadge}</div>`,
+      `<div>MaxBooksAllowed (abstract slot) ──▶ <b>${m.maxBooks}</b> (${m.runtimeType})</div>`,
+      `<div>LoanPeriodDays (via Member ref) ──▶ <b>${dispatchedDays}</b> (${esc(daysSource)})</div>`,
+      `<div>Describe() (vtable slot) ──▶ <b>${esc(m.describeSlotSource)}</b></div>`
+    ].join('');
+
+    if (isStaff) {
+      const directDays = isHide ? '30 (via Staff ref!) vs 14 (via Member ref!)' : '30 (matches Member ref)';
+      castEl.innerHTML = [
+        `<div><code>member is Staff staff</code> ──▶ <span class="ok">true</span> (<code>staff</code> bound to ${esc(m.id)})</div>`,
+        `<div><code>member as Staff</code> ──▶ <span class="ok">Staff @${esc(m.id)}</span> (non-null)</div>`,
+        `<div><code>staff.LoanPeriodDays</code> ──▶ <b>${esc(directDays)}</b></div>`
+      ].join('');
+    } else {
+      castEl.innerHTML = [
+        `<div><code>member is Staff staff</code> ──▶ <span class="bad">false</span> (skipped safely)</div>`,
+        `<div><code>member as Staff</code> ──▶ <span class="bad">null</span> (no InvalidCastException)</div>`,
+        `<div><code>(Staff)member</code> ──▶ <span class="bad">throws InvalidCastException</span></div>`
+      ].join('');
+    }
+
+    const prefix = isStaff && isHide ? 'TRAP' : 'OK  ';
+    outEl.textContent = `[${prefix}] ${m.describeOverride}: checked out 1 book (1/${m.maxBooks}), due in ${dispatchedDays} days.` +
+      (isStaff && isHide ? '  <-- BUG: Staff used new, so Member ref skipped Staff\'s 30-day rule!' : '');
+  }
+
+  modeBtns.forEach(b => {
+    b.onclick = () => { state.mode = b.dataset.mode; render(); };
+  });
+  idxBtns.forEach(b => {
+    b.onclick = () => { state.idx = Number(b.dataset.idx); render(); };
+  });
+  $$('[data-act]', slide).forEach(b => {
+    b.onclick = () => {
+      if (b.dataset.act === 'step') state.idx = (state.idx + 1) % members.length;
+      else if (b.dataset.act === 'reset') { state.mode = 'override'; state.idx = 0; }
+      render();
+    };
+  });
+
+  render();
+};
+
+window.COURSE_WIDGETS = window.COURSE_WIDGETS || {};
+
+window.COURSE_WIDGETS.sim_04_di_swapper = function(slide, { $, $$, esc }) {
+  const senderBtns = $$('[data-sender]', slide);
+  const runBtn = $('[data-run="notify"]', slide);
+  const clearBtn = $('[data-run="clear"]', slide);
+  const wiringEl = $('.sim-wiring', slide);
+  const statusEl = $('.sim-status', slide);
+  const logEl = $('.sim-log', slide);
+  const screens = {
+    console: $('[data-scr="console"]', slide),
+    sms: $('[data-scr="sms"]', slide),
+    fake: $('[data-scr="fake"]', slide)
+  };
+
+  const MEMBERS = [
+    { id: 'S-1042', name: 'Aline Uwase', role: 'Student' },
+    { id: 'S-1098', name: 'Bosco Habimana', role: 'Student' },
+    { id: 'T-0007', name: 'Eric Niyonzima', role: 'Staff' }
+  ];
+
+  const SENDERS = {
+    console: {
+      cls: 'ConsoleNotificationSender',
+      wiring: 'var desk = new LibraryDesk(new ConsoleNotificationSender());',
+      note: '<b>Injected ConsoleNotificationSender:</b> <code>_sender.Send(notice)</code> writes directly to <code>Console.Out</code>. <code>LibraryDesk.cs</code> unchanged.',
+      format: m => `[Console] ${m.name}: Hi ${m.name}, please renew or return your books.`,
+      screenText: count => `${count} line(s) printed`,
+      clsLog: 'b'
+    },
+    sms: {
+      cls: 'SmsNotificationSender',
+      wiring: 'var desk = new LibraryDesk(new SmsNotificationSender());',
+      note: '<b>Injected SmsNotificationSender:</b> <code>_sender.Send(notice)</code> formats SMS dispatches. <code>LibraryDesk.cs</code> unchanged.',
+      format: m => `[SMS to ${m.name}] Hi ${m.name}, please renew or return your books.`,
+      screenText: count => `${count} SMS dispatched`,
+      clsLog: 'y'
+    },
+    fake: {
+      cls: 'FakeNotificationSender',
+      wiring: 'var fake = new FakeNotificationSender();\nvar desk = new LibraryDesk(fake);',
+      note: '<b>Injected FakeNotificationSender:</b> records each <code>LoanNotice</code> in <code>fake.SentNotices</code> with zero I/O for xUnit assertions.',
+      format: (m, idx) => `SentNotices[${idx}] -> Member="${m.name}" (${m.id})`,
+      screenText: count => `${count} captured`,
+      clsLog: 'g'
+    }
+  };
+
+  let curSender = 'console';
+  let fakeCount = 0;
+
+  function setScreens(activeKey, count) {
+    Object.entries(screens).forEach(([k, el]) => {
+      if (!el) return;
+      el.classList.toggle('flash', k === activeKey && count > 0);
+      const body = $('.scr-body', el);
+      if (!body) return;
+      if (k === activeKey && count > 0) {
+        body.textContent = SENDERS[k].screenText(count);
+      } else if (k === 'fake' && fakeCount > 0) {
+        body.textContent = `${fakeCount} captured`;
+      } else {
+        body.textContent = k === 'fake' ? '0 captured' : 'idle';
+      }
+    });
+  }
+
+  function renderWiring() {
+    const spec = SENDERS[curSender];
+    senderBtns.forEach(b => b.classList.toggle('ghost', b.dataset.sender !== curSender));
+    wiringEl.innerHTML = esc(spec.wiring).replace(/\n/g, '<br>');
+    statusEl.innerHTML = spec.note;
+  }
+
+  function runNotify() {
+    const spec = SENDERS[curSender];
+    const lines = [
+      `<span class="b">$ desk.NotifyOverdue(members); // _sender is ${esc(spec.cls)}</span>`
+    ];
+    MEMBERS.forEach((m, idx) => {
+      lines.push(`<span class="${spec.clsLog}">${esc(spec.format(m, idx))}</span>`);
+    });
+    if (curSender === 'fake') {
+      fakeCount = MEMBERS.length;
+      lines.push(`<span class="g">Assert.Equal(3, fake.SentNotices.Count); // PASS (0ms, no I/O)</span>`);
+      lines.push(`<span class="g">Assert.Equal("Aline Uwase", fake.SentNotices[0].Member.FullName); // PASS</span>`);
+    } else {
+      lines.push(`<span class="b">// 3 notices delivered via ${esc(spec.cls)} — 0 lines edited in LibraryDesk.cs</span>`);
+    }
+    logEl.innerHTML = lines.join('\n');
+    setScreens(curSender, MEMBERS.length);
+  }
+
+  function clearAll() {
+    fakeCount = 0;
+    logEl.innerHTML = `<span class="b">// Pick an INotificationSender above and click "Run NotifyOverdue(members)".</span>`;
+    setScreens(null, 0);
+  }
+
+  senderBtns.forEach(btn => {
+    btn.onclick = () => {
+      curSender = btn.dataset.sender;
+      renderWiring();
+      runNotify();
+    };
+  });
+
+  if (runBtn) runBtn.onclick = runNotify;
+  if (clearBtn) clearBtn.onclick = clearAll;
+
+  renderWiring();
+  clearAll();
+};
+
+window.COURSE_WIDGETS = window.COURSE_WIDGETS || {};
+
+window.COURSE_WIDGETS.sim_05_collections_events = function(slide, { $, $$, esc }) {
+  const colBtns = $$('[data-col]', slide);
+  const nBtns = $$('[data-n]', slide);
+  const hitBtns = $$('[data-hit]', slide);
+  const bigoEl = $('.sim-col-bigo', slide);
+  const colCodeEl = $('.sim-col-code', slide);
+  const colOutEl = $('.sim-col-out', slide);
+
+  const subBtns = $$('[data-sub]', slide);
+  const evBtns = $$('[data-ev]', slide);
+  const subCountEl = $('.sim-sub-count', slide);
+  const evStateEl = $('.sim-ev-state', slide);
+  const evLogEl = $('.sim-ev-log', slide);
+
+  const books = [
+    { title: 'Clean Code', isbn: '978-0132350884', pages: 464 },
+    { title: 'Design Patterns', isbn: '978-0201633610', pages: 395 },
+    { title: 'Building Microservices', isbn: '978-1491950357', pages: 280 }
+  ];
+
+  const colState = { col: 'dict', n: 100, hit: true };
+  const evState = {
+    subs: { console: true, counter: false, index: false },
+    safeInvoke: true,
+    bookIdx: 0,
+    auditCount: 0,
+    indexed: [],
+    logs: []
+  };
+
+  function renderCollection() {
+    colBtns.forEach(b => b.classList.toggle('ghost', b.dataset.col !== colState.col));
+    nBtns.forEach(b => b.classList.toggle('ghost', Number(b.dataset.n) !== colState.n));
+    hitBtns.forEach(b => b.classList.toggle('ghost', (b.dataset.hit === '1') !== colState.hit));
+
+    const targetIsbn = colState.hit ? '978-0201633610' : '978-0000000000';
+    let bigo = 'O(1) avg';
+    let lines = [];
+    let summary = '';
+
+    if (colState.col === 'dict') {
+      bigo = 'O(1) avg';
+      lines = [
+        `// Dictionary<string, Book> byIsbn (N = ${colState.n.toLocaleString()})`,
+        `if (byIsbn.TryGetValue("${targetIsbn}", out Book? book))`,
+        `    Console.WriteLine(book.Title);`,
+        `// Never call byIsbn[isbn] on absent keys -> KeyNotFoundException!`
+      ];
+      summary = colState.hit
+        ? `Steps: 1 hash + 1 bucket check -> true, bound book ("Design Patterns").\nScaling: stays ~1 step at N = 100 or N = 10,000.`
+        : `Steps: 1 hash + 1 bucket check -> false (no KeyNotFoundException).\nNote: ContainsKey + byIsbn[k] would hash twice; TryGetValue hashes once.`;
+    } else if (colState.col === 'hash') {
+      bigo = 'O(1) avg';
+      lines = [
+        `// HashSet<string> checkedOut (N = ${colState.n.toLocaleString()} unique ISBNs)`,
+        `bool isOut = checkedOut.Contains("${targetIsbn}");`,
+        `// Enforces uniqueness + supports UnionWith / IntersectWith`
+      ];
+      summary = colState.hit
+        ? `Steps: 1 hash + 1 bucket check -> true (ISBN is checked out).\nNote: HashSet<T> answers membership only, not key -> Book payload.`
+        : `Steps: 1 hash + 1 bucket check -> false (ISBN not in checkedOut).\nScaling: O(1) average regardless of N.`;
+    } else {
+      bigo = 'O(n) scan';
+      const steps = colState.hit ? Math.round(colState.n * 0.62) : colState.n;
+      lines = [
+        `// List<Book> items (N = ${colState.n.toLocaleString()}, ordered)`,
+        `Book? book = items.Find(b => b.Isbn == "${targetIsbn}");`,
+        `// Linear Predicate<Book> scan from index 0..N-1`
+      ];
+      summary = colState.hit
+        ? `Steps: ${steps.toLocaleString()} comparisons before match (avg N/2).\nJumping N 100x (100 -> 10,000) multiplies scan work 100x.`
+        : `Steps: ${steps.toLocaleString()} comparisons (full scan to index ${colState.n - 1}) -> null.\nUse List<T> for shelf order, Dictionary<string, Book> for ISBN lookup.`;
+    }
+
+    bigoEl.textContent = bigo;
+    colCodeEl.innerHTML = lines.map((l, i) => `<span class="ln${i === 1 ? ' hl' : ''}">${esc(l)}</span>`).join('');
+    colOutEl.textContent = summary;
+  }
+
+  function activeSubscribers() {
+    const list = [];
+    if (evState.subs.console) list.push('ConsoleLogger');
+    if (evState.subs.counter) list.push('AuditCounter');
+    if (evState.subs.index) list.push('IsbnIndex');
+    return list;
+  }
+
+  function renderEventBus() {
+    const labels = {
+      console: 'Console Logger',
+      counter: 'Audit Counter',
+      index: 'ISBN Index'
+    };
+    subBtns.forEach(b => {
+      const k = b.dataset.sub;
+      const on = evState.subs[k];
+      b.classList.toggle('ghost', !on);
+      b.textContent = `${on ? '-=' : '+='} ${labels[k]}`;
+    });
+
+    const safeBtn = evBtns.find(b => b.dataset.ev === 'safe');
+    if (safeBtn) {
+      safeBtn.textContent = evState.safeInvoke ? 'Raise: ?.Invoke' : 'Raise: ItemAdded(item)';
+      safeBtn.classList.toggle('ghost', evState.safeInvoke);
+    }
+
+    const active = activeSubscribers();
+    const n = active.length;
+    subCountEl.textContent = `${n} subscriber${n === 1 ? '' : 's'}`;
+    subCountEl.className = 'pill sim-sub-count ' + (n === 0 && !evState.safeInvoke ? 'bad' : 'ok');
+
+    const invokeExpr = evState.safeInvoke ? 'ItemAdded?.Invoke(item);' : 'ItemAdded(item); // NO null guard!';
+    const chain = n ? active.join(' -> ') : 'null (0 delegates attached)';
+    evStateEl.innerHTML = [
+      `<div><code>${esc(invokeExpr)}</code></div>`,
+      `<div>Invocation list: <b>${esc(chain)}</b></div>`,
+      `<div>Audit count: <b>${evState.auditCount}</b> · ISBN index: <b>${evState.indexed.length}</b></div>`
+    ].join('');
+
+    if (!evState.logs.length) {
+      evLogEl.innerHTML = `<span class="b">Click "Add next Book" to trace Catalog&lt;Book&gt;.Add(book). Toggle subscribers (+=/-=) to test 0, 1, or 3 listeners.</span>`;
+    } else {
+      evLogEl.innerHTML = evState.logs.slice(-6).join('\n');
+    }
+  }
+
+  function addBook() {
+    const b = books[evState.bookIdx % books.length];
+    evState.bookIdx++;
+    const active = activeSubscribers();
+    if (active.length === 0) {
+      if (evState.safeInvoke) {
+        evState.logs.push(`<span class="y">[Add] "${esc(b.title)}" stored in _items -> ItemAdded?.Invoke -> 0 listeners (safe no-op)</span>`);
+      } else {
+        evState.logs.push(`<span class="r">[CRASH] "${esc(b.title)}" stored -> ItemAdded(item) threw NullReferenceException (0 listeners)!</span>`);
+      }
+      renderEventBus();
+      return;
+    }
+
+    const events = [];
+    if (evState.subs.console) {
+      events.push(`<span class="g">  -> ConsoleLogger: [Catalog&lt;Book&gt;] Added: ${esc(b.title)} (${esc(b.isbn)})</span>`);
+    }
+    if (evState.subs.counter) {
+      evState.auditCount++;
+      events.push(`<span class="g">  -> AuditCounter: total notifications = ${evState.auditCount}</span>`);
+    }
+    if (evState.subs.index) {
+      if (!evState.indexed.includes(b.isbn)) evState.indexed.push(b.isbn);
+      events.push(`<span class="g">  -> IsbnIndex: indexed ${esc(b.isbn)} (${evState.indexed.length} unique)</span>`);
+    }
+    evState.logs.push(`<span class="b">[Add] "${esc(b.title)}" -> invoked ${active.length} listener(s):</span>\n${events.join('\n')}`);
+    renderEventBus();
+  }
+
+  colBtns.forEach(b => { b.onclick = () => { colState.col = b.dataset.col; renderCollection(); }; });
+  nBtns.forEach(b => { b.onclick = () => { colState.n = Number(b.dataset.n); renderCollection(); }; });
+  hitBtns.forEach(b => { b.onclick = () => { colState.hit = b.dataset.hit === '1'; renderCollection(); }; });
+
+  subBtns.forEach(b => {
+    b.onclick = () => {
+      const k = b.dataset.sub;
+      evState.subs[k] = !evState.subs[k];
+      evState.logs.push(`<span class="y">[${evState.subs[k] ? '+=' : '-='}] ${esc(k)} ${evState.subs[k] ? 'subscribed' : 'unsubscribed'}</span>`);
+      renderEventBus();
+    };
+  });
+
+  evBtns.forEach(b => {
+    b.onclick = () => {
+      const act = b.dataset.ev;
+      if (act === 'add') addBook();
+      else if (act === 'safe') { evState.safeInvoke = !evState.safeInvoke; renderEventBus(); }
+      else if (act === 'reset') {
+        evState.subs = { console: true, counter: false, index: false };
+        evState.safeInvoke = true;
+        evState.bookIdx = 0;
+        evState.auditCount = 0;
+        evState.indexed = [];
+        evState.logs = [];
+        colState.col = 'dict';
+        colState.n = 100;
+        colState.hit = true;
+        renderCollection();
+        renderEventBus();
+      }
+    };
+  });
+
+  renderCollection();
+  renderEventBus();
+};
+
+window.COURSE_WIDGETS = window.COURSE_WIDGETS || {};
+
+window.COURSE_WIDGETS.sim_06_linq_async = function(slide, { $, $$, esc }) {
+  const tabBtns = $$('[data-tab]', slide);
+  const badgeEl = $('.sim-badge', slide);
+  const paneLinq = $('.sim-pane-linq', slide);
+  const paneAsync = $('.sim-pane-async', slide);
+
+  const lBtns = $$('[data-lstep]', slide);
+  const lCode = $('.sim-linq-code', slide);
+  const lSource = $('.sim-linq-source', slide);
+  const lStage = $('.sim-linq-stage', slide);
+  const lOut = $('.sim-linq-out', slide);
+
+  const aModeBtns = $$('[data-amode]', slide);
+  const aActBtns = $$('[data-aact]', slide);
+  const aCode = $('.sim-async-code', slide);
+  const aOut = $('.sim-async-out', slide);
+  const aGantt = $('.sim-gantt-box', slide);
+
+  const baseBooks = [
+    { title: 'Clean Code', pages: 464 },
+    { title: 'Design Patterns', pages: 395 },
+    { title: 'Building Microservices', pages: 280 }
+  ];
+  const fourthBook = { title: 'Effective C#', pages: 320 };
+
+  const branches = [
+    { name: 'Huye', hasCopy: true, seqStart: 0, seqEnd: 150, concStart: 0, concEnd: 150 },
+    { name: 'Rukara', hasCopy: false, seqStart: 150, seqEnd: 300, concStart: 0, concEnd: 150 },
+    { name: 'Nyarugenge', hasCopy: true, seqStart: 300, seqEnd: 450, concStart: 0, concEnd: 150 }
+  ];
+
+  const state = {
+    tab: 'linq',
+    linq: {
+      defined: true,
+      mutated: false,
+      materialized: false,
+      emptyMode: false,
+      evalCount: 0,
+      lastLog: 'Query defined: Where -> OrderByDescending -> Select. 0 predicates evaluated yet!'
+    },
+    async: {
+      mode: 'seq',
+      ms: 0
+    }
+  };
+
+  function renderLinq() {
+    const l = state.linq;
+    const books = l.mutated ? [...baseBooks, fourthBook] : [...baseBooks];
+    const threshold = l.emptyMode ? 600 : 300;
+
+    badgeEl.textContent = l.materialized
+      ? `Evaluated (${l.evalCount} predicate checks)`
+      : 'Deferred · 0 executions yet';
+    badgeEl.className = `sim-badge pill ${l.materialized ? 'ok' : 'lt'}`;
+
+    const codeLines = l.emptyMode
+      ? [
+          `var query = books.Where(b => b.Pages > 600); // 0 matches`,
+          `// Unsafe: throws InvalidOperationException on empty sequence`,
+          `// var first = query.First();`,
+          `// Safe: returns null if no match, or guard with !query.Any()`,
+          `Book? safe = query.FirstOrDefault();`
+        ]
+      : [
+          `var query = books`,
+          `    .Where(b => b.Pages > 300)        // deferred`,
+          `    .OrderByDescending(b => b.Pages)  // deferred`,
+          `    .Select(b => b.Title);            // deferred`,
+          l.mutated ? `books.Add(new Book("Effective C#", ..., 320)); // before ToList()` : `// Source has ${books.length} books; query not enumerated yet`,
+          l.materialized ? `List<string> titles = query.ToList(); // EXECUTES NOW!` : `// Waiting for .ToList() or foreach...`
+        ];
+
+    const hlIdx = l.emptyMode ? 4 : (l.materialized ? 5 : (l.mutated ? 4 : 1));
+    lCode.innerHTML = codeLines.map((ln, i) => `<span class="ln${i === hlIdx ? ' hl' : ''}">${esc(ln)}</span>`).join('');
+
+    lSource.innerHTML = `<b>Catalog&lt;Book&gt;.All (${books.length} items — unmodified)</b><div>${books.map(b => `<span class="idcell" style="background:${b.pages > threshold ? 'var(--ur)' : '#546E7A'};margin:2px 4px 2px 0;font-size:12px">${esc(b.title)} (${b.pages}p)</span>`).join('')}</div>`;
+
+    if (l.emptyMode) {
+      lStage.innerHTML = [
+        `<div style="margin-bottom:4px"><b>Empty-Sequence Safety Check (Pages &gt; 600)</b></div>`,
+        `<div><code>query.Any()</code> ──▶ <span class="ok">false</span> (short-circuits safely)</div>`,
+        `<div><code>query.First()</code> ──▶ <span class="bad">throws InvalidOperationException</span></div>`,
+        `<div><code>query.FirstOrDefault()</code> ──▶ <span class="ok">null</span> (safe default)</div>`
+      ].join('');
+    } else {
+      const matched = books.filter(b => b.pages > 300).sort((a, b) => b.pages - a.pages);
+      const pipeStatus = l.materialized
+        ? `<span class="pill ok" style="font-size:11.5px;padding:1px 8px">MATERIALIZED</span>`
+        : `<span class="pill lt" style="font-size:11.5px;padding:1px 8px">DEFERRED RECIPE</span>`;
+      lStage.innerHTML = [
+        `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><b>Pipeline State</b>${pipeStatus}</div>`,
+        `<div>1. <code>Where(Pages &gt; 300)</code>: ${l.materialized ? `${matched.length} kept of ${books.length}` : 'queued (not run)'}</div>`,
+        `<div>2. <code>OrderByDescending</code>: ${l.materialized ? matched.map(b => `${b.pages}p`).join(' → ') : 'queued (not run)'}</div>`,
+        `<div>3. <code>Select(Title)</code>: ${l.materialized ? matched.map(b => esc(b.title)).join(', ') : 'waiting for consumer'}</div>`
+      ].join('');
+    }
+
+    lOut.textContent = l.lastLog;
+  }
+
+  function renderAsync() {
+    const a = state.async;
+    const isConc = a.mode === 'conc';
+    const targetMs = isConc ? 150 : 450;
+    const curMs = Math.min(a.ms, targetMs);
+
+    aModeBtns.forEach(b => b.classList.toggle('ghost', b.dataset.amode !== a.mode));
+    badgeEl.textContent = `Elapsed: ${curMs} ms / ${targetMs} ms`;
+    badgeEl.className = `sim-badge pill ${curMs >= targetMs ? 'ok' : 'lt'}`;
+
+    const codeLines = isConc
+      ? [
+          `// Concurrent: Select is lazy; Task.WhenAll starts all 3`,
+          `var checks = branches.Select(b => checker.IsAvailableAsync(b, target));`,
+          `bool[] results = await Task.WhenAll(checks); // ~150 ms total`
+        ]
+      : [
+          `// Sequential: loop suspends after each branch (~450 ms total)`,
+          `foreach (var branch in branches)`,
+          `    results.Add(await checker.IsAvailableAsync(branch, target));`
+        ];
+    aCode.innerHTML = codeLines.map((ln, i) => `<span class="ln${i === (isConc ? 2 : 2) ? ' hl' : ''}">${esc(ln)}</span>`).join('');
+
+    const rows = branches.map(b => {
+      const s = isConc ? b.concStart : b.seqStart;
+      const e = isConc ? b.concEnd : b.seqEnd;
+      const done = curMs >= e;
+      const running = curMs > s && curMs < e;
+      const fillPct = curMs <= s ? 0 : (curMs >= e ? 100 : Math.round(((curMs - s) / (e - s)) * 100));
+      const leftPct = Math.round((s / 450) * 100);
+      const widthPct = Math.round(((e - s) / 450) * 100);
+      const status = done
+        ? (b.hasCopy ? '<span class="ok">has copy (true)</span>' : '<span class="bad">no copy (false)</span>')
+        : (running ? '<span style="color:var(--ur);font-weight:700">awaiting I/O…</span>' : '<span class="tiny">queued</span>');
+      const barColor = done ? (b.hasCopy ? 'var(--ok)' : '#6E7276') : 'var(--ur-lt)';
+      return (
+        `<div style="margin-bottom:8px">` +
+          `<div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:2px"><b>${esc(b.name)} (${s}–${e} ms)</b><span>${status}</span></div>` +
+          `<div style="position:relative;height:18px;background:#EEF4F7;border:1px solid var(--line);border-radius:6px;overflow:hidden">` +
+            `<div style="position:absolute;left:${leftPct}%;width:${widthPct}%;top:0;bottom:0;background:rgba(0,98,139,.12)">` +
+              `<div style="height:100%;width:${fillPct}%;background:${barColor};transition:width .18s"></div>` +
+            `</div>` +
+          `</div>` +
+        `</div>`
+      );
+    }).join('');
+
+    const scaleMarks = `<div style="display:flex;justify-content:space-between;font:12px var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:4px;margin-top:4px"><span>0 ms</span><span>150 ms</span><span>300 ms</span><span>450 ms</span></div>`;
+    const summaryNote = curMs >= targetMs
+      ? (isConc
+        ? `<div class="note good" style="margin:8px 0 0;padding:6px 10px;font-size:13.5px"><strong>Done in ${targetMs} ms:</strong> <code>Task.WhenAll</code> overlapped all 3 I/O waits (3× faster) and preserved order <code>[true, false, true]</code>.</div>`
+        : `<div class="note warn" style="margin:8px 0 0;padding:6px 10px;font-size:13.5px"><strong>Done in ${targetMs} ms:</strong> awaiting inside <code>foreach</code> forced Rukara to wait for Huye, and Nyarugenge to wait for Rukara.</div>`)
+      : `<div class="note" style="margin:8px 0 0;padding:6px 10px;font-size:13.5px">Click <b>Step +50 ms</b> or <b>Run to finish</b> to advance the timeline. Thread is yielded during <code>Task.Delay(150)</code>.</div>`;
+
+    aGantt.innerHTML = `<b style="color:var(--ur);display:block;margin-bottom:6px">Millisecond Gantt Timeline (0–450 ms)</b>${rows}${scaleMarks}${summaryNote}`;
+
+    if (curMs === 0) {
+      aOut.textContent = isConc
+        ? 't = 0 ms: checks = branches.Select(...) created (lazy). Ready for Task.WhenAll.'
+        : 't = 0 ms: foreach ready to await Huye, then Rukara, then Nyarugenge sequentially.';
+    } else if (curMs < targetMs) {
+      const active = branches.filter(b => {
+        const s = isConc ? b.concStart : b.seqStart;
+        const e = isConc ? b.concEnd : b.seqEnd;
+        return curMs > s && curMs < e;
+      }).map(b => b.name);
+      aOut.textContent = `t = ${curMs} ms: awaiting [${active.join(', ') || 'continuing'}] — calling thread yielded (not blocked).`;
+    } else {
+      aOut.textContent = isConc
+        ? `All at once with Task.WhenAll: ${targetMs} ms -> [Huye: true, Rukara: false, Nyarugenge: true]`
+        : `One at a time (foreach + await): ${targetMs} ms -> [Huye: true, Rukara: false, Nyarugenge: true]`;
+    }
+  }
+
+  function render() {
+    tabBtns.forEach(b => b.classList.toggle('ghost', b.dataset.tab !== state.tab));
+    paneLinq.style.display = state.tab === 'linq' ? '' : 'none';
+    paneAsync.style.display = state.tab === 'async' ? '' : 'none';
+    if (state.tab === 'linq') renderLinq();
+    else renderAsync();
+  }
+
+  tabBtns.forEach(b => {
+    b.onclick = () => { state.tab = b.dataset.tab; render(); };
+  });
+
+  lBtns.forEach(b => {
+    b.onclick = () => {
+      const act = b.dataset.lstep;
+      const l = state.linq;
+      if (act === 'define') {
+        l.emptyMode = false; l.materialized = false; l.evalCount = 0;
+        l.lastLog = 'Query defined: 0 items scanned. Where/OrderByDescending/Select only hold the recipe.';
+      } else if (act === 'mutate') {
+        l.emptyMode = false; l.mutated = true;
+        l.lastLog = l.materialized
+          ? 'Added Effective C# (320p) to Catalog. Re-enumerating query will see it; a previous ToList() snapshot would not.'
+          : 'Added Effective C# (320p) AFTER defining query: still 0 evaluations, and query will include it when materialized!';
+      } else if (act === 'materialize') {
+        l.emptyMode = false; l.materialized = true;
+        const n = l.mutated ? 4 : 3;
+        l.evalCount = n;
+        l.lastLog = l.mutated
+          ? `ToList() enumerated ${n} books -> ["Clean Code", "Design Patterns", "Effective C#"] (saw the added book!).`
+          : `ToList() enumerated ${n} books -> ["Clean Code", "Design Patterns"] (Building Microservices 280p filtered out).`;
+      } else if (act === 'empty') {
+        l.emptyMode = true; l.materialized = true; l.evalCount = l.mutated ? 4 : 3;
+        l.lastLog = 'Empty match (Pages > 600): .First() throws InvalidOperationException; .FirstOrDefault() safely returns null.';
+      } else if (act === 'reset') {
+        l.defined = true; l.mutated = false; l.materialized = false; l.emptyMode = false; l.evalCount = 0;
+        l.lastLog = 'Query defined: Where -> OrderByDescending -> Select. 0 predicates evaluated yet!';
+      }
+      render();
+    };
+  });
+
+  aModeBtns.forEach(b => {
+    b.onclick = () => {
+      state.async.mode = b.dataset.amode;
+      state.async.ms = 0;
+      render();
+    };
+  });
+
+  aActBtns.forEach(b => {
+    b.onclick = () => {
+      const act = b.dataset.aact;
+      const target = state.async.mode === 'conc' ? 150 : 450;
+      if (act === 'step') state.async.ms = Math.min(target, state.async.ms + 50);
+      else if (act === 'finish') state.async.ms = target;
+      else if (act === 'reset') state.async.ms = 0;
+      render();
+    };
+  });
+
+  render();
+};
+
+window.COURSE_WIDGETS = window.COURSE_WIDGETS || {};
+
+window.COURSE_WIDGETS.sim_07_solid_workbench = function(slide, { $, $$, esc }) {
+  const reqBtns = $$('[data-req]', slide);
+  const modeBtns = $$('[data-mode]', slide);
+  const impactEl = $('.sim-impact', slide);
+  const summaryEl = $('.sim-summary', slide);
+  const codeEl = $('.sim-code', slide);
+  const logEl = $('.sim-log', slide);
+
+  const SCENARIOS = {
+    email: {
+      label: 'Add EmailNotificationSender',
+      principle: 'DIP + Strategy Pattern',
+      before: {
+        summary: '<b>Before (Tight Coupling):</b> <code>LibraryDesk</code> calls <code>new ConsoleNotificationSender()</code> directly, forcing edits inside core desk logic and breaking unit test isolation.',
+        cards: [
+          { name: 'LibraryDesk.cs', status: 'EDITED', cls: 'bad', why: 'Must add if/else for Email vs Console' },
+          { name: 'Program.cs', status: 'EDITED', cls: 'bad', why: 'Passes mode flag into LibraryDesk' },
+          { name: 'EmailNotificationSender.cs', status: 'NEW FILE', cls: 'lt', why: 'New transport class added' },
+          { name: 'DeskTests.cs', status: 'EDITED', cls: 'bad', why: 'Hard to isolate from Console/SMTP' }
+        ],
+        code: [
+          '<span class="r">// BEFORE: hidden concrete dependency in LibraryDesk.cs</span>',
+          'public class LibraryDesk {',
+          '    private readonly ConsoleNotificationSender _console = new();',
+          '    private readonly EmailNotificationSender _email = new();',
+          '    public void NotifyOverdue(List&lt;Member&gt; ms, bool useEmail) {',
+          '        if (useEmail) _email.Send(...); else _console.Send(...);',
+          '    }',
+          '}'
+        ],
+        log: [
+          '<span class="r">[Smell] LibraryDesk knows concrete Console &amp; Email classes.</span>',
+          '<span class="y">[Ripple] Every new channel forces edits + re-testing inside LibraryDesk.</span>'
+        ]
+      },
+      after: {
+        summary: '<b>After (DIP + Strategy):</b> <code>LibraryDesk</code> depends only on <code>INotificationSender</code>. Adding <code>EmailNotificationSender</code> leaves <code>LibraryDesk.cs</code> untouched.',
+        cards: [
+          { name: 'LibraryDesk.cs', status: 'UNTOUCHED', cls: 'ok', why: 'Depends only on INotificationSender' },
+          { name: 'Program.cs', status: 'EDITED', cls: 'lt', why: 'Wires new EmailNotificationSender()' },
+          { name: 'EmailNotificationSender.cs', status: 'NEW FILE', cls: 'lt', why: 'Implements INotificationSender' },
+          { name: 'DeskTests.cs', status: 'UNTOUCHED', cls: 'ok', why: 'Existing FakeNotificationSender tests stay green' }
+        ],
+        code: [
+          '<span class="g">// AFTER: Strategy injected at composition root</span>',
+          'public sealed class EmailNotificationSender : INotificationSender {',
+          '    public void Send(LoanNotice n) =&gt; /* send SMTP mail */;',
+          '}',
+          '// Program.cs (only wiring line changed):',
+          'var desk = new LibraryDesk(new EmailNotificationSender());'
+        ],
+        log: [
+          '<span class="g">[SOLID] LibraryDesk.cs: 0 lines modified (DIP + Strategy).</span>',
+          '<span class="b">[Verify] Existing xUnit tests with FakeNotificationSender pass unchanged.</span>'
+        ]
+      }
+    },
+    alumnus: {
+      label: 'Add Alumnus tier',
+      principle: 'OCP + Liskov Substitution',
+      before: {
+        summary: '<b>Before (Type-Check Smell):</b> Checking <code>if (member is Staff)</code> or <code>member.Kind == "staff"</code> forces edits in every report and checkout helper.',
+        cards: [
+          { name: 'LibraryDesk.cs', status: 'EDITED', cls: 'bad', why: 'Must edit ExtendedBorrowingReport & switch' },
+          { name: 'LibraryReports.cs', status: 'EDITED', cls: 'bad', why: 'Must update type-check branches' },
+          { name: 'Alumnus.cs', status: 'NEW FILE', cls: 'lt', why: 'New Member subclass' },
+          { name: 'Member.cs', status: 'UNTOUCHED', cls: 'ok', why: 'Missing HasExtendedBorrowing hook' }
+        ],
+        code: [
+          '<span class="r">// BEFORE: switch-on-type / is-check regression in LibraryDesk.cs</span>',
+          'foreach (var m in members) {',
+          '    if (m is Staff staff || m is Alumnus alum) // EDITED AGAIN!',
+          '        Console.WriteLine($"{m.Describe()}: {m.LoanPeriodDays}d");',
+          '}'
+        ],
+        log: [
+          '<span class="r">[Smell] Open/Closed violation: LibraryDesk inspects runtime types.</span>',
+          '<span class="y">[Risk] Forgetting one branch silently excludes Alumnus from reports.</span>'
+        ]
+      },
+      after: {
+        summary: '<b>After (OCP + LSP):</b> <code>Alumnus : Member</code> overrides <code>MaxBooksAllowed</code> and <code>HasExtendedBorrowing</code> while honoring <code>RecordCheckout()</code>.',
+        cards: [
+          { name: 'LibraryDesk.cs', status: 'UNTOUCHED', cls: 'ok', why: 'Calls member.HasExtendedBorrowing' },
+          { name: 'LibraryReports.cs', status: 'UNTOUCHED', cls: 'ok', why: 'Polymorphic properties work automatically' },
+          { name: 'Alumnus.cs', status: 'NEW FILE', cls: 'lt', why: 'Honors Member contract (5 books, 21 days)' },
+          { name: 'Program.cs', status: 'EDITED', cls: 'lt', why: 'Adds Alumnus sample to member list' }
+        ],
+        code: [
+          '<span class="g">// AFTER: Alumnus extends Member without touching LibraryDesk</span>',
+          'public sealed class Alumnus : Member {',
+          '    public Alumnus(string id, string name) : base(id, name) {}',
+          '    public override int MaxBooksAllowed =&gt; 5;',
+          '    public override int LoanPeriodDays =&gt; 21;',
+          '    public override bool HasExtendedBorrowing =&gt; true;',
+          '}'
+        ],
+        log: [
+          '<span class="g">[SOLID] LibraryDesk.ExtendedBorrowingReport: 0 lines modified.</span>',
+          '<span class="g">[LSP] RecordCheckout() works uniformly for Student, Staff, and Alumnus.</span>'
+        ]
+      }
+    },
+    storage: {
+      label: 'Swap Catalog storage',
+      principle: 'SRP + Repository Pattern',
+      before: {
+        summary: '<b>Before (Storage Coupled):</b> <code>Catalog&lt;Book&gt;</code> owns <code>private readonly List&lt;T&gt; _items</code> directly, mixing event logic with in-memory collection storage.',
+        cards: [
+          { name: 'Catalog.cs', status: 'EDITED', cls: 'bad', why: 'Rewrite List<T> calls to file/DB code' },
+          { name: 'LibraryReports.cs', status: 'EDITED', cls: 'bad', why: 'Depends on concrete Catalog<Book>' },
+          { name: 'JsonCatalogStore.cs', status: 'NEW FILE', cls: 'lt', why: 'Persistence logic added' },
+          { name: 'CatalogTests.cs', status: 'EDITED', cls: 'bad', why: 'Tests now touch real disk files' }
+        ],
+        code: [
+          '<span class="r">// BEFORE: concrete List&lt;T&gt; baked inside Catalog&lt;T&gt;</span>',
+          'public class Catalog&lt;T&gt; {',
+          '    private readonly List&lt;T&gt; _items = new(); // Must rip out for DB/JSON',
+          '    public void Add(T item) { _items.Add(item); ItemAdded?.Invoke(item); }',
+          '}'
+        ],
+        log: [
+          '<span class="r">[Smell] SRP violation: Catalog&lt;T&gt; mixes domain events with storage mechanics.</span>',
+          '<span class="y">[Impact] Unit tests become slow if storage writes to disk.</span>'
+        ]
+      },
+      after: {
+        summary: '<b>After (SRP + Repository):</b> Domain defines <code>ICatalogRepository&lt;T&gt;</code>; swap <code>InMemoryCatalogRepository</code> for <code>JsonCatalogRepository</code> at startup.',
+        cards: [
+          { name: 'Catalog.cs', status: 'UNTOUCHED', cls: 'ok', why: 'Delegates persistence to _repo' },
+          { name: 'LibraryReports.cs', status: 'UNTOUCHED', cls: 'ok', why: 'Reads IReadOnlyList<Book> / repo' },
+          { name: 'JsonCatalogRepository.cs', status: 'NEW FILE', cls: 'lt', why: 'Implements ICatalogRepository<T>' },
+          { name: 'CatalogTests.cs', status: 'UNTOUCHED', cls: 'ok', why: 'Keeps fast InMemoryCatalogRepository' }
+        ],
+        code: [
+          '<span class="g">// AFTER: Repository boundary keeps domain &amp; tests persistence-ignorant</span>',
+          'public class Catalog&lt;T&gt;(ICatalogRepository&lt;T&gt; repo) {',
+          '    public event Action&lt;T&gt;? ItemAdded;',
+          '    public void Add(T item) { repo.Add(item); ItemAdded?.Invoke(item); }',
+          '    public IReadOnlyList&lt;T&gt; All =&gt; repo.GetAll();',
+          '}'
+        ],
+        log: [
+          '<span class="g">[SOLID] Swap storage in Program.cs without touching Catalog&lt;T&gt; domain rules.</span>',
+          '<span class="b">[Verify] Tests still run in milliseconds using InMemoryCatalogRepository.</span>'
+        ]
+      }
+    },
+    audit: {
+      label: 'Add AuditLogger',
+      principle: 'OCP + Observer Pattern',
+      before: {
+        summary: '<b>Before (Rigid Side-Effect):</b> Calling <code>_auditLogger.Log(book)</code> inside <code>Catalog&lt;T&gt;.Add</code> couples the generic catalog to logging.',
+        cards: [
+          { name: 'Catalog.cs', status: 'EDITED', cls: 'bad', why: 'Must inject & call AuditLogger inside Add()' },
+          { name: 'Program.cs', status: 'EDITED', cls: 'bad', why: 'Must pass AuditLogger to every Catalog' },
+          { name: 'AuditLogger.cs', status: 'NEW FILE', cls: 'lt', why: 'New logging class' },
+          { name: 'CatalogTests.cs', status: 'EDITED', cls: 'bad', why: 'All tests must stub AuditLogger' }
+        ],
+        code: [
+          '<span class="r">// BEFORE: hard-wired logger inside generic Catalog&lt;T&gt;.Add</span>',
+          'public void Add(T item) {',
+          '    _items.Add(item);',
+          '    _auditLogger.Log($"Added {item}"); // Pollutes Catalog&lt;T&gt;!',
+          '}'
+        ],
+        log: [
+          '<span class="r">[Smell] Catalog&lt;T&gt; loses SRP &amp; forces every caller to construct a logger.</span>',
+          '<span class="y">[Ripple] Adding analytics next requires another constructor parameter.</span>'
+        ]
+      },
+      after: {
+        summary: '<b>After (OCP + Observer):</b> <code>AuditLogger</code> subscribes to <code>catalog.ItemAdded += ...</code> (and detaches with <code>-=</code>). <code>Catalog&lt;T&gt;</code> stays untouched.',
+        cards: [
+          { name: 'Catalog.cs', status: 'UNTOUCHED', cls: 'ok', why: 'Already raises ItemAdded?.Invoke(item)' },
+          { name: 'Program.cs', status: 'EDITED', cls: 'lt', why: 'Subscribes logger.OnItemAdded with +=' },
+          { name: 'AuditLogger.cs', status: 'NEW FILE', cls: 'lt', why: 'Handles Action<Book> callback' },
+          { name: 'CatalogTests.cs', status: 'UNTOUCHED', cls: 'ok', why: '0 subscribers needed when testing Add()' }
+        ],
+        code: [
+          '<span class="g">// AFTER: Observer attaches cleanly and detaches when done</span>',
+          'var logger = new AuditLogger();',
+          'bookCatalog.ItemAdded += logger.OnBookAdded;',
+          'bookCatalog.Add(new Book("978-0132350884", "Clean Code", 464));',
+          'bookCatalog.ItemAdded -= logger.OnBookAdded; // prevents leak'
+        ],
+        log: [
+          '<span class="g">[SOLID] Catalog&lt;T&gt;.cs: 0 lines edited — pure Observer decoupling.</span>',
+          '<span class="b">[Lifecycle] Null-safe ItemAdded?.Invoke(item) handles 0 or N listeners.</span>'
+        ]
+      }
+    }
+  };
+
+  let curReq = 'email';
+  let curMode = 'before';
+
+  function render() {
+    const sc = SCENARIOS[curReq];
+    const data = sc[curMode];
+
+    reqBtns.forEach(b => b.classList.toggle('ghost', b.dataset.req !== curReq));
+    modeBtns.forEach(b => {
+      const active = b.dataset.mode === curMode;
+      b.classList.toggle('ghost', !active);
+      if (active) {
+        b.style.background = b.dataset.mode === 'before' ? 'var(--bad)' : 'var(--ok)';
+        b.style.borderColor = 'transparent';
+        b.style.color = '#fff';
+      } else {
+        b.style.background = 'transparent';
+        b.style.borderColor = '';
+        b.style.color = '';
+      }
+    });
+
+    impactEl.innerHTML = data.cards.map(c => {
+      const border = c.cls === 'bad' ? 'var(--bad)' : (c.cls === 'ok' ? 'var(--ok)' : 'var(--ur)');
+      const pillCls = c.cls === 'bad' ? 'pill bad' : (c.cls === 'ok' ? 'pill ok' : 'pill lt');
+      return `<div class="box" style="text-align:left;padding:7px 9px;border-color:${border}">` +
+        `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px">` +
+        `<strong style="font-size:13.5px">${esc(c.name)}</strong>` +
+        `<span class="${pillCls}" style="font-size:11px;padding:1px 7px">${esc(c.status)}</span>` +
+        `</div>` +
+        `<div class="tiny" style="font-size:12.5px;line-height:1.25">${esc(c.why)}</div>` +
+        `</div>`;
+    }).join('');
+
+    summaryEl.className = `note sim-summary ${curMode === 'before' ? 'warn' : 'good'}`;
+    summaryEl.innerHTML = `<span class="pill" style="font-size:11px;padding:1px 8px;margin-right:6px">${esc(sc.principle)}</span>${data.summary}`;
+    codeEl.innerHTML = data.code.join('\n');
+    logEl.innerHTML = data.log.join('\n');
+  }
+
+  reqBtns.forEach(btn => {
+    btn.onclick = () => {
+      curReq = btn.dataset.req;
+      render();
+    };
+  });
+
+  modeBtns.forEach(btn => {
+    btn.onclick = () => {
+      curMode = btn.dataset.mode;
+      render();
+    };
+  });
+
+  render();
+};
+
+</script>
+</div></div>
+<nav id="nav" aria-label="Page navigation">
+<a id="b-home" href="../" title="Table of contents" aria-label="All sessions">⌂</a>
+<button id="b-out" title="Chapter outline (O)" aria-label="Outline">☰</button>
+<button id="b-prev" title="Previous page (←)" aria-label="Previous">‹</button>
+<button id="b-next" title="Next page (→ or Space)" aria-label="Next">›</button>
+<span id="count">Page 1 / 1</span>
+<div id="prog" title="Jump to page"><i></i></div>
+<span id="score">Checks: 0 answered</span>
+<button id="b-help" title="Keys (?)" aria-label="Help">?</button>
+<button id="b-full" title="Full screen (F)" aria-label="Full screen">⤢</button>
+</nav>
+<aside id="outline" aria-label="Outline"></aside>
+<div id="help" role="dialog" aria-label="How to use"><div>
+<h3>Reading this chapter</h3>
+<p><span class="kbd">→</span> <span class="kbd">Space</span> next step or page · <span class="kbd">←</span> back<br>
+<span class="kbd">Home</span> <span class="kbd">End</span> first and last page<br>
+<span class="kbd">O</span> chapter outline · <span class="kbd">F</span> full screen · <span class="kbd">?</span> this help</p>
+<p>Blue question boxes are checks: click an answer to see whether it is right and why. Buttons inside a page drive its interactive simulation. The address bar tracks your page number, so a link such as <code>#s12</code> opens page 12 directly.</p>
+<p class="small">On a phone the pages become one continuous scrolling reader.</p>
+<button class="btn" id="help-close">Close</button></div></div>
+<script>
+{
+const CFG = window.COURSE_CFG || { storagePrefix: 'course-deck', courseEyebrow: 'INTERACTIVE COURSE' };
+const PFX = CFG.storagePrefix || 'course-deck';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const slides = $$('.slide'), stage = $('#stage'), wrap = $('#wrap');
+let cur = 0;
+
+/* ---------- multi-language syntax colouring ---------- */
+const KW = {
+  cs: new Set('abstract as async await base bool break case catch class const continue decimal default delegate do double else enum event false finally for foreach get if in init int interface internal is lock long namespace new null object out override params partial private protected public readonly record ref required return sealed set static string struct switch this throw true try typeof using var virtual void when while with yield nameof not and or'.split(' ')),
+  py: new Set('False None True and as assert async await break case class continue def del elif else except finally for from global if import in is lambda match nonlocal not or pass raise return try while with yield'.split(' ')),
+  js: new Set('as async await break case catch class const continue debugger default delete do else enum export extends false finally for from function if implements import in instanceof interface let new null of package private protected public return static super switch this throw true try type typeof var void while with yield'.split(' ')),
+  go: new Set('break case chan const continue default defer else fallthrough for func go goto if import interface map package range return select struct switch type var nil true false'.split(' ')),
+  java: new Set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for if implements import instanceof int interface long new null package private protected public record return short static super switch synchronized this throw throws transient true false try var void volatile while'.split(' ')),
+  dart: new Set('abstract as assert async await base break case catch class const continue default deferred do dynamic else enum export extends extension external factory false final finally for get hide if implements import in interface is late library mixin new null on operator part required rethrow return sealed set show static super switch sync this throw true try typedef var void when while with yield'.split(' ')),
+  sql: new Set('SELECT FROM WHERE AND OR INSERT INTO VALUES UPDATE SET DELETE CREATE TABLE IF NOT EXISTS PRIMARY KEY AUTOINCREMENT CONSTRAINT INTEGER TEXT NULL COLLATE NOCASE BEGIN TRANSACTION COMMIT ORDER BY LIMIT RETURNING JOIN INNER LEFT RIGHT OUTER ON AS UNIQUE INDEX COUNT GROUP HAVING DISTINCT ALTER DROP'.split(' ')),
+  docker: new Set('FROM RUN CMD LABEL EXPOSE ENV ADD COPY ENTRYPOINT VOLUME USER WORKDIR ARG ONBUILD HEALTHCHECK AS'.split(' '))
+};
+function hlCode(line, lang) {
+  const kw = KW[lang] || KW.js;
+  const hashComment = lang === 'py' || lang === 'yaml' || lang === 'docker';
+  const re = hashComment
+    ? /(#.*$)|("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(@[A-Za-z_][A-Za-z0-9_.]*)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)(\s*\()?|([^A-Za-z_0-9"'#@]+|.)/g
+    : /(\/\/.*$)|(\$?@?"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`)|('(?:[^'\\]|\\.)*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)(\s*\()?|([^A-Za-z_0-9"'\/$`]+|.)/g;
+  return line.replace(re, (m, c, s, a, n, id, call) => {
+    if (c) return `<span class="tk-c">${esc(c)}</span>`;
+    if (s) return `<span class="tk-s">${esc(s)}</span>`;
+    if (a) return hashComment ? `<span class="tk-a">${esc(a)}</span>` : `<span class="tk-s">${esc(a)}</span>`;
+    if (n) return `<span class="tk-n">${n}</span>`;
+    if (id) {
+      const tail = call ? esc(call) : '';
+      if (kw.has(id)) return `<span class="tk-k">${id}</span>${tail}`;
+      if (call) return `<span class="tk-f">${id}</span>${tail}`;
+      if (/^[A-Z]/.test(id)) return `<span class="tk-t">${id}</span>`;
+      return id;
+    }
+    return esc(m);
+  });
+}
+function hlJson(line) {
+  return line.replace(/("(?:[^"\\]|\\.)*")(\s*:)?|(-?\b\d+(?:\.\d+)?\b)|\b(true|false|null)\b|([^"\d]+|.)/g, (m, s, colon, n, b) => {
+    if (s) return colon ? `<span class="tk-p">${esc(s)}</span>${colon}` : `<span class="tk-s">${esc(s)}</span>`;
+    if (n) return `<span class="tk-n">${n}</span>`;
+    if (b) return `<span class="tk-k">${b}</span>`;
+    return esc(m);
+  });
+}
+function hlSql(line) {
+  return line.replace(/(--.*$)|('(?:[^']|'')*')|("[^"]*")|(\b\d+\b)|([A-Za-z_]+)|([^A-Za-z_\d'"-]+|.)/g, (m, c, s, q, n, w) => {
+    if (c) return `<span class="tk-c">${esc(c)}</span>`;
+    if (s) return `<span class="tk-s">${esc(s)}</span>`;
+    if (q) return `<span class="tk-p">${esc(q)}</span>`;
+    if (n) return `<span class="tk-n">${n}</span>`;
+    if (w) return KW.sql.has(w.toUpperCase()) && w === w.toUpperCase() ? `<span class="tk-k">${w}</span>` : esc(w);
+    return esc(m);
+  });
+}
+function hlSh(line) {
+  if (/^\s*#/.test(line)) return `<span class="tk-c">${esc(line)}</span>`;
+  return esc(line).replace(/^(\$ )/, '<span class="tk-a">$1</span>').replace(/(&quot;[^&]*?&quot;|'[^']*')/g, '<span class="tk-s">$1</span>');
+}
+function hlHtml(line) {
+  return esc(line).replace(/(&lt;\/?[A-Za-z0-9-]+|\/?&gt;)/g, '<span class="tk-k">$1</span>').replace(/([a-zA-Z0-9:-]+)(=)(&quot;[^&]*?&quot;)/g, '<span class="tk-p">$1</span>$2<span class="tk-s">$3</span>');
+}
+function hlYaml(line) {
+  if (/^\s*#/.test(line)) return `<span class="tk-c">${esc(line)}</span>`;
+  return esc(line).replace(/^(\s*-?\s*)([A-Za-z0-9_.-]+)(:)/, '$1<span class="tk-p">$2</span>$3');
+}
+function fmtLang(lang) {
+  const l = (lang || 'txt').toLowerCase();
+  if (l === 'json') return hlJson;
+  if (l === 'sql') return hlSql;
+  if (l === 'sh' || l === 'bash' || l === 'zsh') return hlSh;
+  if (l === 'html' || l === 'xml' || l === 'jsx' || l === 'tsx') return hlHtml;
+  if (l === 'yaml' || l === 'yml') return hlYaml;
+  if (l === 'cs' || l === 'csharp') return x => hlCode(x, 'cs');
+  if (l === 'py' || l === 'python') return x => hlCode(x, 'py');
+  if (l === 'js' || l === 'ts' || l === 'javascript' || l === 'typescript') return x => hlCode(x, 'js');
+  if (l === 'go') return x => hlCode(x, 'go');
+  if (l === 'java') return x => hlCode(x, 'java');
+  if (l === 'dart') return x => hlCode(x, 'dart');
+  if (l === 'dockerfile' || l === 'docker') return x => hlCode(x, 'docker');
+  return esc;
+}
+function ranges(spec) {
+  const set = new Set();
+  (spec || '').split(',').filter(Boolean).forEach(p => {
+    const [a, b] = p.split('-').map(Number);
+    for (let i = a; i <= (b || a); i++) set.add(i);
+  });
+  return set;
+}
+$$('pre.code').forEach(pre => {
+  const f = fmtLang(pre.dataset.lang);
+  const lines = pre.textContent.replace(/^\n/, '').replace(/\s+$/, '').split('\n');
+  const hl = ranges(pre.dataset.hl), dim = pre.hasAttribute('data-dim');
+  const head = pre.dataset.file ? `<span class="file">${esc(pre.dataset.file)}</span>` : '';
+  pre.dataset.raw = lines.join('\n');
+  if (pre.classList.contains('bugcode')) {
+    pre.innerHTML = head + lines.map((l, i) => `<button type="button" class="ln bug-btn" data-line="${i + 1}"><span style="opacity:.45;margin-right:8px">${String(i + 1).padStart(2, ' ')}</span>${f(l) || ' '}</button>`).join('');
+  } else {
+    pre.innerHTML = head + lines.map((l, i) => `<span class="ln${hl.has(i + 1) ? ' hl' : (dim && hl.size ? ' dim' : '')}">${f(l) || ' '}</span>`).join('');
+  }
+  if (pre.hasAttribute('data-copy')) {
+    const cb = document.createElement('button'); cb.type = 'button'; cb.className = 'copy-btn'; cb.textContent = 'Copy';
+    cb.onclick = () => {
+      const t = pre.dataset.raw || '';
+      const ok = () => { cb.textContent = 'Copied!'; setTimeout(() => cb.textContent = 'Copy', 1200); };
+      const fb = () => { cb.textContent = 'Select text'; setTimeout(() => cb.textContent = 'Copy', 1400); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fb); else fb();
+    };
+    pre.appendChild(cb);
+  }
+});
+$$('pre.term').forEach(pre => {
+  const em = (pre.dataset.em || '').split('|').filter(Boolean);
+  const lines = pre.textContent.replace(/^\n/, '').replace(/\s+$/, '').split('\n');
+  pre.innerHTML = `<span class="bar"><i></i><i></i><i></i>${esc(pre.dataset.title || 'terminal')}</span><span class="body">` + lines.map(l => {
+    let cls = '';
+    if (/^\$ /.test(l)) cls = 'cmd';
+    else if (/^HTTP\/[\d.]+ 2/.test(l)) cls = 'st2';
+    else if (/^HTTP\/[\d.]+ [45]/.test(l)) cls = 'st4';
+    else if (/(Exception|Traceback|FAIL|fail:|Error|error)/.test(l)) cls = 'err';
+    else if (/^[A-Za-z-]+: /.test(l)) cls = 'hd';
+    if (em.some(e => l.includes(e))) cls = 'em';
+    if (/^(Passed!|OK|PASS\b|\d+ passed)/.test(l)) cls = 'st2';
+    return `<span class="${cls}">${esc(l) || ' '}</span>`;
+  }).join('\n') + '</span>';
+});
+
+/* ---------- footers, outline ---------- */
+const out = $('#outline');
+let outHtml = '<h3 style="color:#fff;margin:0 0 4px">Outline</h3><p class="tiny" style="color:#8FA5B1">Click any slide to jump.</p>';
+slides.forEach((s, i) => {
+  s.id = 's' + (i + 1);
+  const f = document.createElement('div'); f.className = 'foot';
+  let docsHtml = '';
+  try {
+    const ds = JSON.parse(s.dataset.docs || '[]');
+    if (ds.length) docsHtml = `<span class="foot-docs">Read more: ${ds.map(d => `<a href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.t)} ↗</a>`).join(' · ')}</span>`;
+  } catch (e) {}
+  f.innerHTML = `<span>${esc((CFG.courseEyebrow || 'COURSE').toUpperCase())}${s.dataset.unit ? ' · ' + esc(s.dataset.unit.toUpperCase()) : ''}</span>${docsHtml}<b>p. ${i + 1}</b>`;
+  s.appendChild(f);
+  const t = s.dataset.title || ($('h2,h1', s) || {}).textContent || ('Slide ' + (i + 1));
+  if (s.classList.contains('divider') || s.classList.contains('title')) outHtml += `<h4>${esc(t)}</h4>`;
+  else outHtml += `<a href="#s${i + 1}" data-i="${i}"><small>${i + 1}</small>${esc(t)}</a>`;
+});
+out.innerHTML = outHtml;
+
+/* ---------- persistence & flat editorial navigation ---------- */
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+function fit() {
+  if (innerWidth <= 760) { stage.style.transform = 'none'; return; }
+  const k = Math.min((wrap.clientWidth - 28) / 1280, (wrap.clientHeight - 20) / 720);
+  stage.style.transform = `scale(${Math.max(0.25, k)})`;
+}
+addEventListener('resize', fit); fit();
+function steps(s) { return $$('.step', s); }
+const widgetApi = { $, $$, esc, store, show: i => show(i, false, 'jump'), PFX };
+function initWidget(s) {
+  const w = s.dataset.widgetinit;
+  if (!w || s.dataset.ready) return;
+  const fn = inits[w] || (window.COURSE_WIDGETS && window.COURSE_WIDGETS[w]);
+  if (fn) { s.dataset.ready = 1; try { fn(s, widgetApi); } catch (e) { console.error(e); } }
+}
+const TRANS_CLS = ['enter-next', 'enter-prev', 'jump-in'];
+let transTimer = null;
+function clearTrans() {
+  if (transTimer) { clearTimeout(transTimer); transTimer = null; }
+  slides.forEach(sl => sl.classList.remove(...TRANS_CLS));
+}
+const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(i, fromBack, animMode) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  const prevIdx = cur;
+  clearTrans();
+  const changed = prevIdx !== i;
+  slides[prevIdx].classList.remove('on');
+  cur = i;
+  const s = slides[cur];
+  s.classList.add('on');
+  s.scrollTop = 0;
+  if (changed && innerWidth > 760 && !reduceMotion()) {
+    const cls = animMode === 'next' ? 'enter-next' : (animMode === 'prev' ? 'enter-prev' : (animMode === 'jump' ? 'jump-in' : ''));
+    if (cls) {
+      s.classList.add(cls);
+      transTimer = setTimeout(clearTrans, 200);
+    }
+  }
+  steps(s).forEach(x => x.classList.toggle('hide', !fromBack));
+  $('#count').textContent = `Page ${cur + 1} / ${slides.length}`;
+  $('#prog i').style.width = ((cur + 1) / slides.length * 100) + '%';
+  $$('#outline a').forEach(a => a.classList.toggle('cur', +a.dataset.i === cur));
+  initWidget(s);
+  try { if (location.hash !== '#s' + (cur + 1)) history.replaceState(null, '', '#s' + (cur + 1)); } catch (e) {}
+  if (window.DECK_META) {
+    const sid = window.DECK_META.sid, pkey = PFX + '-prog-' + sid;
+    let p = { last: 1, seen: [], total: slides.length };
+    try { const raw = store(pkey); if (raw) p = JSON.parse(raw); } catch (e) {}
+    p.last = cur + 1; p.total = slides.length;
+    if (!Array.isArray(p.seen)) p.seen = [];
+    if (!p.seen.includes(cur + 1)) p.seen.push(cur + 1);
+    store(pkey, JSON.stringify(p));
+    const st = s.dataset.title || ($('h2,h1', s) || {}).textContent || ('Slide ' + (cur + 1));
+    store(PFX + '-last', JSON.stringify({ sid, code: window.DECK_META.code, title: st, slide: cur + 1, total: slides.length }));
+  }
+}
+function next() { const h = steps(slides[cur]).find(x => x.classList.contains('hide')); if (h) { h.classList.remove('hide'); return; } if (cur < slides.length - 1) show(cur + 1, false, 'next'); }
+function prev() { if (cur > 0) show(cur - 1, true, 'prev'); }
+$('#b-next').onclick = next; $('#b-prev').onclick = prev;
+$('#b-out').onclick = () => out.classList.toggle('open');
+out.addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); show(+a.dataset.i, false, 'jump'); out.classList.remove('open'); } });
+$('#prog').onclick = e => { const r = e.currentTarget.getBoundingClientRect(); show(Math.floor((e.clientX - r.left) / r.width * slides.length), false, 'jump'); };
+const help = $('#help'); $('#b-help').onclick = () => help.classList.add('open'); $('#help-close').onclick = () => help.classList.remove('open');
+help.onclick = e => { if (e.target === help) help.classList.remove('open'); };
+function full() { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} }
+$('#b-full').onclick = full;
+addEventListener('keydown', e => {
+  if (e.target.closest('input,select,textarea')) return;
+  const k = e.key;
+  if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); next(); }
+  else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); prev(); }
+  else if (k === 'Home') show(0, false, 'jump'); else if (k === 'End') show(slides.length - 1, false, 'jump');
+  else if (k === 'o' || k === 'O') out.classList.toggle('open');
+  else if (k === '?') help.classList.toggle('open');
+  else if (k === 'f' || k === 'F') full();
+  else if (k === 'Escape') { out.classList.remove('open'); help.classList.remove('open'); }
+});
+addEventListener('hashchange', () => { const m = /^#s(\d+)$/.exec(location.hash); if (m && +m[1] - 1 !== cur) show(+m[1] - 1, false, 'instant'); });
+
+/* ---------- checks: quizzes, reveals, tabs ---------- */
+let answered = 0, right = 0; const totalQ = $$('.quiz').length;
+function score() { $('#score').textContent = `Checks: ${right} right of ${answered} answered (${totalQ} in deck)`; }
+score();
+document.addEventListener('click', e => {
+  const o = e.target.closest('.quiz button.o');
+  if (o) {
+    const q = o.closest('.quiz'); if (q.classList.contains('done')) return;
+    const ok = o.dataset.k === q.dataset.answer; q.classList.add('done'); if (ok) q.classList.add('ok'); answered++; if (ok) right++;
+    $$('button.o', q).forEach(b => { if (b.dataset.k === q.dataset.answer) { b.classList.add('right'); b.insertAdjacentHTML('beforeend', '<span class="mark">✓ right</span>'); } });
+    if (!ok) { o.classList.add('wrong'); o.insertAdjacentHTML('beforeend', '<span class="mark">✗ not this one</span>'); }
+    score(); if (q.dataset.set) setScore(q.dataset.set); return;
+  }
+  const r = e.target.closest('[data-reveal]');
+  if (r) { const box = document.getElementById(r.dataset.reveal); const open = box.classList.toggle('open'); r.textContent = open ? (r.dataset.hide || 'Hide') : (r.dataset.label || r.textContent); return; }
+  const rb = e.target.closest('.qs-retry');
+  if (rb) {
+    const set = rb.closest('.qs-bar').dataset.set;
+    $$(`.quiz[data-set="${set}"]`).forEach(q => {
+      if (!q.classList.contains('done')) return;
+      answered--; if (q.classList.contains('ok')) right--;
+      q.classList.remove('done', 'ok');
+      $$('button.o', q).forEach(b => { b.classList.remove('right', 'wrong'); $$('.mark', b).forEach(m => m.remove()); });
+    });
+    score(); setScore(set); return;
+  }
+  const g = e.target.closest('[data-goto]');
+  if (g) { const i = slides.findIndex(x => x.dataset.drill === g.dataset.goto); if (i >= 0) { show(i); return; } const t = (window.DRILLMAP || {})[g.dataset.goto]; if (t) location.href = '../' + t; return; }
+  const t = e.target.closest('.tabs button');
+  if (t) { const set = t.closest('.tabset'); $$('.tabs button', set).forEach(b => b.classList.toggle('on', b === t)); $$('.pane', set).forEach(p => p.classList.toggle('on', p.dataset.pane === t.dataset.pane)); }
+});
+$$('[data-reveal]').forEach(b => b.dataset.label = b.textContent);
+$$('[data-goto]').forEach(g => { if (!slides.some(x => x.dataset.drill === g.dataset.goto) && !(window.DRILLMAP || {})[g.dataset.goto]) { g.disabled = true; g.classList.add('off'); g.title = 'Not written yet'; } });
+function setScore(set) {
+  const qs = $$(`.quiz[data-set="${set}"]`), done = qs.filter(q => q.classList.contains('done')).length, ok = qs.filter(q => q.classList.contains('ok')).length;
+  const key = PFX + '-quiz-' + set; let best = +(store(key) || 0);
+  if (done === qs.length) {
+    store(PFX + '-quiz-last-' + set, String(ok));
+    if (ok > best) { best = ok; store(key, String(ok)); }
+  }
+  const label = /^d\d/i.test(set) ? `Drill quiz ${esc(set)}` : `Session ${esc(set.replace(/^s/i, '').toUpperCase())} quiz`;
+  $$(`.qs-bar[data-set="${set}"]`).forEach(b => {
+    b.innerHTML = `<b>${label}: ${ok} of ${qs.length} right</b><span>${done < qs.length ? `${qs.length - done} still to answer` : (ok === qs.length ? 'All right. Well done.' : 'Read the explanations, then try again.')}${best ? ` · best ${best}/${qs.length}` : ''}</span><button class="btn sm ghost qs-retry">Try again</button>`;
+  });
+}
+[...new Set($$('.qs-bar[data-set]').map(b => b.dataset.set))].forEach(setScore);
+
+/* ---------- built-in widgets (bugline, checklist) + pluggable window.COURSE_WIDGETS ---------- */
+const inits = {
+  bugline(s) {
+    const pre = $('pre.bugcode', s), box = $('.bug-out', s);
+    if (!pre || !box) return;
+    const target = Number(pre.dataset.bug), why = pre.dataset.why || '';
+    $$('.bug-btn', pre).forEach(b => b.onclick = () => {
+      const ln = Number(b.dataset.line);
+      if (ln === target) {
+        b.classList.add('ok');
+        box.innerHTML = `<b class="ok">Line ${ln} — found it!</b> ${why}`;
+      } else {
+        b.classList.add('no');
+        box.innerHTML = `<b class="bad">Line ${ln} is fine.</b> Look closer at which line breaks the rule or creates the trap.`;
+      }
+    });
+  },
+  checklist(s) {
+    const sid = s.dataset.cksid || (window.DECK_META && window.DECK_META.sid) || '';
+    const key = PFX + '-check-' + sid;
+    const boxes = $$('.ck-item input[type=checkbox]', s), bar = $('.ck-bar', s);
+    const set = new Set();
+    function load() {
+      set.clear();
+      try { const r = store(key); if (r) { const a = JSON.parse(r); if (Array.isArray(a)) a.forEach(i => set.add(i)); } } catch (e) {}
+    }
+    function sync() {
+      let done = 0;
+      boxes.forEach((cb, idx) => {
+        const on = set.has(idx); cb.checked = on;
+        cb.closest('.ck-item').classList.toggle('done', on);
+        if (on) done++;
+      });
+      const left = boxes.length - done;
+      if (bar) bar.innerHTML = `<b>Readiness: ${done} of ${boxes.length} skills checked</b><span>${left ? `${left} left — click "review →" on any gap to jump straight back to that slide.` : 'All skills checked. Ready for the next session.'}</span><button type="button" class="btn sm ghost ck-clear">Clear</button>`;
+      const clr = $('.ck-clear', s);
+      if (clr) clr.onclick = () => { set.clear(); store(key, '[]'); sync(); };
+    }
+    boxes.forEach((cb, idx) => {
+      cb.onchange = () => { if (cb.checked) set.add(idx); else set.delete(idx); store(key, JSON.stringify([...set])); sync(); };
+    });
+    $$('.ck-go', s).forEach(a => a.onclick = e => {
+      const m = /^#s(\d+)$/.exec(a.getAttribute('href') || '');
+      if (m) { e.preventDefault(); show(+m[1] - 1, false, 'jump'); }
+    });
+    load();
+    addEventListener('storage', e => { if (e.key === key) { load(); sync(); } });
+    addEventListener('pageshow', () => { load(); sync(); });
+    sync();
+  }
+};
+slides.forEach(sl => { const w = sl.querySelector('[data-widget]'); if (w) sl.dataset.widgetinit = w.dataset.widget; });
+if (innerWidth <= 760) slides.forEach(initWidget);
+let hashNow = ''; try { hashNow = location.hash; } catch (e) {}
+const m = /^#s(\d+)$/.exec(hashNow); show(m ? +m[1] - 1 : 0, false);
+}
+</script>
+</body>
+</html>
