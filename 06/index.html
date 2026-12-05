@@ -261,7 +261,7 @@ td{border-bottom:1px solid var(--line);padding:6px 10px;color:var(--ink2);vertic
 <div class="bar"></div>
 <p class="eyebrow">Interactive Self-Directed Course · .NET 10 · Session 06</p>
 <h1>LINQ &amp; Asynchronous Programming</h1>
-<p class="sub">~45 min · builds on Session 05 · Practice ref: Unit 06 · <a href="../" style="color:inherit">all sessions</a></p>
+<p class="sub">~45 min · builds on Session 05 · Practice ref: Drill 12, Drill 13 · <a href="../" style="color:inherit">all sessions</a></p>
 <p class="who">Pelin Mutanguha</p>
 </section>
 <section class="slide" data-unit="06 · LINQ Syntax" data-title="Query vs method syntax and non-mutating pipelines" data-docs="[{&quot;t&quot;: &quot;Introduction to LINQ Queries (Microsoft Learn)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/linq/get-started/introduction-to-linq-queries&quot;}, {&quot;t&quot;: &quot;Standard Query Operators Overview (Microsoft Learn)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/linq/standard-query-operators/&quot;}, {&quot;t&quot;: &quot;Sorting Data in LINQ (Microsoft Learn)&quot;, &quot;u&quot;: &quot;https://learn.microsoft.com/en-us/dotnet/csharp/linq/standard-query-operators/sorting-data&quot;}]">
@@ -584,7 +584,7 @@ var sw = Stopwatch.StartNew();
 var results = await Task.WhenAll(branches.Select(CheckAsync));
 Console.WriteLine($"Concurrent: {sw.ElapsedMilliseconds} ms ({results.Count(r =&gt; r)}/3)");
 </pre>
-    <div class="note" style="margin-bottom:0"><strong>Continuity note:</strong> these mechanics power the Kigali Campus Library Kiosk (Unit 06: <code>LibraryReports</code>, <code>BranchAvailabilityChecker</code>, and the concurrent capstone check).</div>
+    <div class="note" style="margin-bottom:0"><strong>Continuity note:</strong> these mechanics power Drills 12 &amp; 13 in the Kigali Campus Library Kiosk series (<code>ReportRecords</code> &amp; <code>LibraryReports</code> LINQ, plus <code>BranchAvailabilityChecker</code> &amp; <code>AvailabilityService</code>).</div>
   </div>
 </div>
 </section>
@@ -677,7 +677,7 @@ Console.WriteLine($"Concurrent: {sw.ElapsedMilliseconds} ms ({results.Count(r =&
 <p class="eyebrow">Session 06 · End</p>
 <h1>Questions?</h1>
 <p class="sub">Next: <a href="../07/" style="color:inherit">Session 07, SOLID Principles &amp; Foundational Design Patterns</a></p>
-<p class="who" style="margin-bottom:10px">Optional Classroom50 practice continuity: <a href="https://classroom50.org" target="_blank" rel="noopener" style="color:inherit">Unit 06 — LINQ &amp; Asynchronous Programming ↗</a></p>
+<p class="who" style="margin-bottom:10px">Optional Classroom50 practice continuity: <a href="https://classroom50.org" target="_blank" rel="noopener" style="color:inherit">Drill 12: LINQ reports and records ↗</a> · <a href="https://classroom50.org" target="_blank" rel="noopener" style="color:inherit">Drill 13: Async/await and concurrent Task.WhenAll ↗</a></p>
 <p class="who"><a href="../" style="color:inherit">Back to all sessions</a></p>
 </section>
 <script>window.COURSE_CFG={"storagePrefix": "oopcs_", "courseEyebrow": "Interactive Self-Directed Course \u00b7 .NET 10", "courseTitle": "OOP With C#"};window.DRILLMAP={};window.DECK_META={"sid": "06", "code": "06", "title": "LINQ & Asynchronous Programming"};</script>
